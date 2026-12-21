@@ -15485,6 +15485,8 @@
       eyebrow: "GRAPHIC DESIGNER \xB7 MOTION \xB7 VIDEO",
       heroName: "THOMAS DESIGNS",
       heroLine: "I make the poster, then make it move.",
+      heroChips: ["A poster", "A pack of posts", "A reel"],
+      heroChipsShort: ["A poster", "Posts", "A reel"],
       ctaWork: "VIEW MY WORK",
       ctaWhats: "WHATSAPP",
       scroll: "Scroll",
@@ -15551,15 +15553,17 @@
       noWhatsApp: "No WhatsApp? Copy the message above and send it any other way you like: email, Telegram, or a text message. Nothing is lost.",
       messageCopied: "Message copied",
       fromLabel: "from",
+      priceAgreed: "Price agreed per job",
+      priceAgreedLong: "The price is agreed per job, after I see the brief",
       payLabel: "How you can pay",
-      payNote: "The transfer and the brief travel together: send both on WhatsApp and the work starts the same day.",
+      payNote: "The transfer and the brief travel together: send both on WhatsApp and we agree the start when I have the brief.",
       notSet: "Not set yet",
       numberCopied: "Number copied",
       copyNumber: "Copy the number",
       sendTitle: "What to send me",
       sendItems: ["What you are selling, in one sentence", "Who has to stop and look at it", "Any photos, logos or files you already have", "The size you post in, or I will pick it"],
       nextTitle: "What happens next",
-      nextItems: ["I reply with a price and a date", "You pay half to start", "I send one still to approve", "Then the rest, and the files"],
+      nextItems: ["I reply with a price and a date", "You approve both before anything starts", "I send one still to approve", "Then the files, and the rest of the work"],
       contactKicker: "06 \u2014 Contact",
       contactTitle: "Say hello",
       contactBody: "WhatsApp is the fastest way to reach me. Send the kind of work and your budget, and I answer with a price and a date.",
@@ -15579,8 +15583,8 @@
       introReady: "Ready",
       introSound: "Sound on",
       availTitle: "Open for work",
-      availBody: "Taking on new projects now. You get a price and a date the same day you ask.",
-      availReply: "Most messages get an answer within a few hours.",
+      availBody: "Taking on new projects now. You get a price and a date when you ask.",
+      availReply: "Most messages get an answer.",
       availClock: "Cairo",
       availOpen: "Awake",
       availClosed: "Asleep",
@@ -15664,6 +15668,8 @@
       eyebrow: "\u0645\u0635\u0645\u0645 \u062C\u0631\u0627\u0641\u064A\u0643 \xB7 \u0645\u0648\u0634\u0646 \xB7 \u0641\u064A\u062F\u064A\u0648",
       heroName: "\u062A\u0648\u0645\u0627\u0633",
       heroLine: "\u0623\u0635\u0645\u0651\u0645 \u0627\u0644\u0628\u0648\u0633\u062A\u0631\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0623\u062E\u0644\u0651\u064A\u0647 \u064A\u062A\u062D\u0631\u0651\u0643.",
+      heroChips: ["\u0628\u0648\u0633\u062A\u0631", "\u0645\u062C\u0645\u0648\u0639\u0629 \u0628\u0648\u0633\u062A\u0627\u062A", "\u0631\u064A\u0644"],
+      heroChipsShort: ["\u0628\u0648\u0633\u062A\u0631", "\u0628\u0648\u0633\u062A\u0627\u062A", "\u0631\u064A\u0644"],
       ctaWork: "\u0634\u0648\u0641 \u0634\u063A\u0644\u064A",
       ctaWhats: "\u0648\u0627\u062A\u0633\u0627\u0628",
       scroll: "\u0627\u0646\u0632\u0644",
@@ -15730,15 +15736,17 @@
       noWhatsApp: "\u0645\u0641\u064A\u0634 \u0648\u0627\u062A\u0633\u0627\u0628\u061F \u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0644\u064A \u0641\u0648\u0642 \u0648\u0627\u0628\u0639\u062A\u0647\u0627 \u0628\u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0644\u064A \u062A\u0631\u064A\u062D\u0643 \u2014 \u0625\u064A\u0645\u064A\u0644 \u0623\u0648 \u062A\u0644\u064A\u062C\u0631\u0627\u0645 \u0623\u0648 \u0644\u062D\u062F \u0639\u0646\u062F\u0647 \u0648\u0627\u062A\u0633\u0627\u0628. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u0636\u064A\u0639.",
       messageCopied: "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u062A\u0646\u0633\u062E\u062A",
       fromLabel: "\u0628\u064A\u0628\u062F\u0623 \u0645\u0646",
+      priceAgreed: "\u0627\u0644\u0633\u0639\u0631 \u0628\u064A\u062A\u0641\u0642 \u0639\u0644\u064A\u0647 \u062D\u0633\u0628 \u0627\u0644\u0634\u063A\u0644",
+      priceAgreedLong: "\u0627\u0644\u0633\u0639\u0631 \u0628\u064A\u062A\u0651\u0641\u0642 \u0639\u0644\u064A\u0647 \u0628\u0639\u062F \u0645\u0627 \u0623\u0634\u0648\u0641 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644",
       payLabel: "\u062A\u0642\u062F\u0631 \u062A\u062F\u0641\u0639 \u0625\u0632\u0627\u064A",
-      payNote: "\u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0628\u064A\u0645\u0634\u0648\u0627 \u0645\u0639 \u0628\u0639\u0636: \u0627\u0628\u0639\u062A\u0647\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0627\u0644\u0634\u063A\u0644 \u064A\u0628\u062F\u0623 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u064A\u0648\u0645.",
+      payNote: "\u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0628\u064A\u0645\u0634\u0648\u0627 \u0645\u0639 \u0628\u0639\u0636: \u0627\u0628\u0639\u062A\u0647\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u0628\u062F\u0627\u064A\u0629 \u0644\u0645\u0627 \u0623\u0634\u0648\u0641 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644.",
       notSet: "\u0644\u0633\u0647 \u0645\u0634 \u0645\u062A\u0638\u0628\u0651\u0637",
       numberCopied: "\u0627\u0644\u0631\u0642\u0645 \u0627\u062A\u0646\u0633\u062E",
       copyNumber: "\u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0642\u0645",
       sendTitle: "\u0627\u0628\u0639\u062A\u0644\u064A \u0625\u064A\u0647",
       sendItems: ["\u0628\u062A\u0628\u064A\u0639 \u0625\u064A\u0647\u060C \u0641\u064A \u062C\u0645\u0644\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0645\u064A\u0646 \u0627\u0644\u0645\u0641\u0631\u0648\u0636 \u064A\u0642\u0641 \u0648\u064A\u0628\u0635", "\u0623\u064A \u0635\u0648\u0631 \u0623\u0648 \u0644\u0648\u062C\u0648 \u0623\u0648 \u0645\u0644\u0641\u0627\u062A \u0639\u0646\u062F\u0643", "\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u0646\u0632\u0644 \u0628\u064A\u0647\u060C \u0623\u0648 \u0623\u0646\u0627 \u0623\u062E\u062A\u0627\u0631"],
       nextTitle: "\u0628\u064A\u062D\u0635\u0644 \u0625\u064A\u0647 \u0628\u0639\u062F \u0643\u062F\u0647",
-      nextItems: ["\u0628\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0633\u0639\u0631 \u0648\u0645\u064A\u0639\u0627\u062F", "\u062A\u062F\u0641\u0639 \u0646\u0635 \u0627\u0644\u0645\u0628\u0644\u063A \u0639\u0634\u0627\u0646 \u0646\u0628\u062F\u0623", "\u0628\u0628\u0639\u062A\u0644\u0643 \u0635\u0648\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u062A\u0648\u0627\u0641\u0642 \u0639\u0644\u064A\u0647\u0627", "\u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u0628\u0627\u0642\u064A \u0648\u0627\u0644\u0645\u0644\u0641\u0627\u062A"],
+      nextItems: ["\u0628\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0633\u0639\u0631 \u0648\u0645\u064A\u0639\u0627\u062F", "\u062A\u0648\u0627\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u0627\u062A\u0646\u064A\u0646 \u0642\u0628\u0644 \u0645\u0627 \u0646\u0628\u062F\u0623", "\u0628\u0628\u0639\u062A\u0644\u0643 \u0635\u0648\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u062A\u0648\u0627\u0641\u0642 \u0639\u0644\u064A\u0647\u0627", "\u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0648\u0628\u0627\u0642\u064A \u0627\u0644\u0634\u063A\u0644"],
       contactKicker: "\u0660\u0666 \u2014 \u0643\u0644\u0651\u0645\u0646\u064A",
       contactTitle: "\u0642\u0648\u0644 \u0644\u064A \u0623\u0647\u0644\u0627\u064B",
       contactBody: "\u0627\u0644\u0648\u0627\u062A\u0633\u0627\u0628 \u0623\u0633\u0631\u0639 \u0637\u0631\u064A\u0642\u0629 \u062A\u0648\u0635\u0644\u0646\u064A. \u0627\u0628\u0639\u062A \u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644 \u0648\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629\u060C \u0648\u0623\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0633\u0639\u0631 \u0648\u0645\u064A\u0639\u0627\u062F.",
@@ -15758,8 +15766,8 @@
       introReady: "\u062C\u0627\u0647\u0632",
       introSound: "\u0627\u0644\u0635\u0648\u062A \u0634\u063A\u0627\u0644",
       availTitle: "\u0645\u062A\u0627\u062D \u0644\u0644\u0634\u063A\u0644",
-      availBody: "\u0628\u0633\u062A\u0642\u0628\u0644 \u0645\u0634\u0627\u0631\u064A\u0639 \u062C\u062F\u064A\u062F\u0629 \u062F\u0644\u0648\u0642\u062A\u064A. \u0648\u0628\u062A\u0628\u0639\u062A\u0644\u0643 \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0641\u064A \u0646\u0641\u0633 \u064A\u0648\u0645 \u0627\u0644\u0633\u0624\u0627\u0644.",
-      availReply: "\u0623\u063A\u0644\u0628 \u0627\u0644\u0631\u0633\u0627\u064A\u0644 \u0628\u062A\u0627\u062E\u062F \u0631\u062F \u0641\u064A \u0643\u0627\u0645 \u0633\u0627\u0639\u0629.",
+      availBody: "\u0628\u0633\u062A\u0642\u0628\u0644 \u0645\u0634\u0627\u0631\u064A\u0639 \u062C\u062F\u064A\u062F\u0629 \u062F\u0644\u0648\u0642\u062A\u064A. \u0648\u0628\u062A\u0628\u0639\u062A\u0644\u0643 \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0644\u0645\u0627 \u062A\u0633\u0623\u0644.",
+      availReply: "\u0623\u063A\u0644\u0628 \u0627\u0644\u0631\u0633\u0627\u064A\u0644 \u0628\u062A\u0627\u062E\u062F \u0631\u062F.",
       availClock: "\u0627\u0644\u0642\u0627\u0647\u0631\u0629",
       availOpen: "\u0635\u0627\u062D\u064A",
       availClosed: "\u0646\u0627\u064A\u0645",
@@ -17230,10 +17238,21 @@
   }
   function ChapterRail({ lang, items }) {
     const [active, setActive] = import_react3.default.useState(items[0]?.id ?? "");
+    const railRef = import_react3.default.useRef(null);
     import_react3.default.useEffect(() => {
       let frame2 = 0;
       const pick = () => {
         frame2 = 0;
+        const rail = railRef.current;
+        if (rail) {
+          const side = document.querySelector(".pg-enquiry-side");
+          if (side) {
+            const a = rail.getBoundingClientRect();
+            const b = side.getBoundingClientRect();
+            const overlap = b.bottom > a.top - 40 && b.top < a.bottom + 40;
+            rail.classList.toggle("is-yield", overlap);
+          }
+        }
         const line = window.innerHeight * 0.45;
         let current = items[0]?.id ?? "";
         for (const item of items) {
@@ -17255,7 +17274,7 @@
         if (frame2) cancelAnimationFrame(frame2);
       };
     }, [items]);
-    return (0, import_jsx_runtime3.jsx)("nav", { className: "pg-rail", "aria-label": lang === "ar" ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062D\u0629" : "Sections", children: items.map((item) => (0, import_jsx_runtime3.jsxs)("a", { href: `#${item.id}`, className: `pg-rail-item ${active === item.id ? "is-on" : ""}`, children: [
+    return (0, import_jsx_runtime3.jsx)("nav", { ref: railRef, className: "pg-rail", "aria-label": lang === "ar" ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062D\u0629" : "Sections", children: items.map((item) => (0, import_jsx_runtime3.jsxs)("a", { href: `#${item.id}`, className: `pg-rail-item ${active === item.id ? "is-on" : ""}`, children: [
       (0, import_jsx_runtime3.jsx)(RailMatrix, { on: active === item.id }),
       (0, import_jsx_runtime3.jsx)("span", { className: "pg-rail-label", children: item.label })
     ] }, item.id)) });
@@ -18024,6 +18043,28 @@
       return () => window.clearTimeout(timer);
     }, [previousId, activeId]);
     (0, import_react6.useEffect)(() => {
+      const tools = document.querySelector(".pg-world-tools");
+      if (!tools) return;
+      let frame2 = 0;
+      const run = () => {
+        frame2 = 0;
+        const bar = document.querySelector(".pg-bar");
+        const edge2 = bar ? bar.getBoundingClientRect().bottom : 0;
+        tools.classList.toggle("is-passing", tools.getBoundingClientRect().top < edge2 - 6);
+      };
+      const onScroll = () => {
+        if (!frame2) frame2 = window.requestAnimationFrame(run);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      run();
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        if (frame2) window.cancelAnimationFrame(frame2);
+      };
+    }, []);
+    (0, import_react6.useEffect)(() => {
       if (typeof window === "undefined") return;
       const open2 = () => {
         const hash = window.location.hash;
@@ -18599,28 +18640,28 @@
     {
       id: "poster",
       label: { en: "One poster", ar: "\u0628\u0648\u0633\u062A\u0631 \u0648\u0627\u062D\u062F" },
-      from: 700,
-      turnaround: { en: "2\u20133 days", ar: "\u0662\u2013\u0663 \u0623\u064A\u0627\u0645" },
+      from: 0,
+      turnaround: { en: "Timeline confirmed with the brief", ar: "\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0628\u064A\u062A\u062D\u062F\u062F \u0645\u0639 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644" },
       includes: {
-        en: ["One frame, two directions to choose from", "The post at the size you post in", "The story cut to fit", "Two rounds of changes"],
-        ar: ["\u0641\u0631\u064A\u0645 \u0648\u0627\u062D\u062F\u060C \u0648\u0627\u062A\u062C\u0627\u0647\u064A\u0646 \u062A\u062E\u062A\u0627\u0631 \u0645\u0646\u0647\u0645", "\u0627\u0644\u0628\u0648\u0633\u062A \u0628\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u0646\u0632\u0644 \u0628\u064A\u0647", "\u0627\u0644\u0633\u062A\u0648\u0631\u064A \u0645\u062A\u0642\u0637\u0651\u0639 \u0639\u0644\u0649 \u0642\u062F\u0651\u0647", "\u062C\u0648\u0644\u062A\u064A\u0646 \u062A\u0639\u062F\u064A\u0644"]
+        en: ["One frame, two directions to choose from", "The post at the size you post in", "The story cut to fit"],
+        ar: ["\u0641\u0631\u064A\u0645 \u0648\u0627\u062D\u062F\u060C \u0648\u0627\u062A\u062C\u0627\u0647\u064A\u0646 \u062A\u062E\u062A\u0627\u0631 \u0645\u0646\u0647\u0645", "\u0627\u0644\u0628\u0648\u0633\u062A \u0628\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u0646\u0632\u0644 \u0628\u064A\u0647", "\u0627\u0644\u0633\u062A\u0648\u0631\u064A \u0645\u062A\u0642\u0637\u0651\u0639 \u0639\u0644\u0649 \u0642\u062F\u0651\u0647"]
       }
     },
     {
       id: "set",
       label: { en: "A set of posts", ar: "\u0645\u062C\u0645\u0648\u0639\u0629 \u0628\u0648\u0633\u062A\u0627\u062A" },
-      from: 1800,
-      turnaround: { en: "4\u20136 days", ar: "\u0664\u2013\u0666 \u0623\u064A\u0627\u0645" },
+      from: 0,
+      turnaround: { en: "Timeline confirmed with the brief", ar: "\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0628\u064A\u062A\u062D\u062F\u062F \u0645\u0639 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644" },
       includes: {
-        en: ["Three to five frames that look like one family", "Every size each platform asks for", "A cover for the profile", "Three rounds of changes"],
-        ar: ["\u0645\u0646 \u062A\u0644\u0627\u062A \u0644\u062E\u0645\u0633 \u0641\u0631\u064A\u0645\u0627\u062A \u0634\u0643\u0644\u0647\u0645 \u0639\u064A\u0644\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0643\u0644 \u0645\u0642\u0627\u0633 \u0643\u0644 \u0645\u0646\u0635\u0629 \u0628\u062A\u0637\u0644\u0628\u0647", "\u063A\u0644\u0627\u0641 \u0644\u0644\u0628\u0631\u0648\u0641\u0627\u064A\u0644", "\u062A\u0644\u0627\u062A \u062C\u0648\u0644\u0627\u062A \u062A\u0639\u062F\u064A\u0644"]
+        en: ["Three to five frames that look like one family", "Every size each platform asks for", "A cover for the profile"],
+        ar: ["\u0645\u0646 \u062A\u0644\u0627\u062A \u0644\u062E\u0645\u0633 \u0641\u0631\u064A\u0645\u0627\u062A \u0634\u0643\u0644\u0647\u0645 \u0639\u064A\u0644\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0643\u0644 \u0645\u0642\u0627\u0633 \u0643\u0644 \u0645\u0646\u0635\u0629 \u0628\u062A\u0637\u0644\u0628\u0647", "\u063A\u0644\u0627\u0641 \u0644\u0644\u0628\u0631\u0648\u0641\u0627\u064A\u0644"]
       }
     },
     {
       id: "motion",
       label: { en: "A reel or motion piece", ar: "\u0631\u064A\u0644 \u0623\u0648 \u0645\u0648\u0634\u0646" },
-      from: 1500,
-      turnaround: { en: "3\u20135 days", ar: "\u0663\u2013\u0665 \u0623\u064A\u0627\u0645" },
+      from: 0,
+      turnaround: { en: "Timeline confirmed with the brief", ar: "\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0628\u064A\u062A\u062D\u062F\u062F \u0645\u0639 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644" },
       includes: {
         en: ["The frame designed first, then animated", "Cut for vertical and for feed", "Sound design, or your own track", "The project file on request"],
         ar: ["\u0627\u0644\u0641\u0631\u064A\u0645 \u0628\u064A\u062A\u0635\u0645\u0651\u0645 \u0627\u0644\u0623\u0648\u0644 \u0648\u0628\u0639\u062F\u064A\u0646 \u064A\u062A\u062D\u0631\u0651\u0643", "\u0645\u062A\u0642\u0637\u0651\u0639 \u0644\u0644\u0633\u062A\u0648\u0631\u064A \u0648\u0644\u0644\u0641\u064A\u062F", "\u062A\u0635\u0645\u064A\u0645 \u0635\u0648\u062A\u060C \u0623\u0648 \u062A\u0631\u0627\u0643 \u0628\u062A\u0627\u0639\u0643", "\u0645\u0644\u0641 \u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0644\u0648 \u0637\u0644\u0628\u062A\u0647"]
@@ -18629,8 +18670,8 @@
     {
       id: "identity",
       label: { en: "A full identity", ar: "\u0647\u0648\u064A\u0629 \u0643\u0627\u0645\u0644\u0629" },
-      from: 6e3,
-      turnaround: { en: "2\u20133 weeks", ar: "\u0662\u2013\u0663 \u0623\u0633\u0627\u0628\u064A\u0639" },
+      from: 0,
+      turnaround: { en: "Timeline confirmed with the brief", ar: "\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0628\u064A\u062A\u062D\u062F\u062F \u0645\u0639 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644" },
       includes: {
         en: ["Mark, type, colour and the rules that hold them", "Posters, packaging and social templates", "A moving version of the mark", "A file pack you can hand to any printer"],
         ar: ["\u0627\u0644\u0634\u0639\u0627\u0631 \u0648\u0627\u0644\u062E\u0637 \u0648\u0627\u0644\u0644\u0648\u0646 \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0627\u0644\u0644\u064A \u0628\u062A\u0645\u0633\u0643\u0647\u0645", "\u0628\u0648\u0633\u062A\u0631\u0627\u062A \u0648\u062A\u063A\u0644\u064A\u0641 \u0648\u0642\u0648\u0627\u0644\u0628 \u0633\u0648\u0634\u064A\u0627\u0644", "\u0646\u0633\u062E\u0629 \u0645\u062A\u062D\u0631\u0643\u0629 \u0645\u0646 \u0627\u0644\u0634\u0639\u0627\u0631", "\u0628\u0627\u0643\u062F\u062C \u0645\u0644\u0641\u0627\u062A \u062A\u0633\u0644\u0651\u0645\u0647 \u0644\u0623\u064A \u0645\u0637\u0628\u0639\u0629"]
@@ -18646,10 +18687,10 @@
   function defaultSettings() {
     const prices = {};
     for (const pack of PACKAGES) prices[pack.id] = pack.from;
-    const usd2 = {};
+    const usd3 = {};
     const wallets = {};
     for (const wallet of WALLETS) wallets[wallet.id] = wallet.number;
-    return { prices, usd: usd2, wallets };
+    return { prices, usd: usd3, wallets };
   }
   function loadSettings() {
     const base = defaultSettings();
@@ -18859,7 +18900,7 @@ Made from: ${poster.made}`);
       } },
       { n: 36, group: "Money", label: "Rate card", note: "A text file you can send", run: () => {
         const settings = loadSettings();
-        const lines = PACKAGES.map((pack) => `${pack.label.en} \u2014 from ${money(settings.prices[pack.id] ?? pack.from, "en")} \xB7 ${pack.turnaround.en}`);
+        const lines = PACKAGES.map((pack) => `${pack.label.en} \u2014 price agreed per job \xB7 ${pack.turnaround.en}`);
         downloadText("thomas-rate-card.txt", `THOMAS \u2014 graphic design and motion
 WhatsApp +20 127 959 5316
 
@@ -18876,9 +18917,8 @@ Half to start, half on delivery.`);
         const settings = loadSettings();
         const pack = PACKAGES[0];
         await copyText(`JOB: ${pack.label.en}
-PRICE: ${money(settings.prices[pack.id] ?? pack.from, "en")}
+PRICE: agreed per job
 PAID: Orange Cash ${settings.wallets.orange ?? ""}
-TERMS: half to start, half on delivery
 BY: Thomas \u2014 graphic design and motion`);
         toast("Invoice summary copied");
       } },
@@ -18995,29 +19035,22 @@ BY: Thomas \u2014 graphic design and motion`);
         await copyText("New work: " + poster.title + ". Swipe up.");
         toast("Copied");
       } },
-      { n: 51, group: "Writing", label: "A reply to \u201Chow much?\u201D", note: "Says the price without a fight", run: async () => {
-        const poster = current();
-        const ar = posterAr[poster.id];
-        const s51 = loadSettings();
-        const p51 = (id, fallback) => {
-          const value = s51.prices[id] ?? fallback;
-          return value > 0 ? money(value, "en") : "price on request";
-        };
-        const text = `Posters start at ${p51("poster", 0)}, a set at ${p51("set", 0)}, motion at ${p51("motion", 0)}. Tell me the deadline and I will give you an exact number today.`;
+      { n: 51, group: "Writing", label: "A reply to \u201Chow much?\u201D", note: "Names the job, asks for the brief", run: async () => {
+        const text = "Posters, sets and motion are priced per job, not off a list: send me the brief and the deadline and I will send you a number.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 52, group: "Writing", label: "A \u201Cnot available\u201D reply", note: "Polite, keeps the door open", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "I am booked until the end of the week. If you send the brief now I can start Monday and have it to you in three days.";
+        const text = "I am booked at the moment. If you send the brief now I will tell you the first date I can start.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 53, group: "Writing", label: "A follow-up message", note: "For a quiet client", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Hi \u2014 just checking you saw the frame. If anything needs changing, tell me and I will send a new version today.";
+        const text = "Hi \u2014 just checking you saw the frame. If anything needs changing, tell me and I will send a new version.";
         await copyText(text);
         toast("Copied");
       } },
@@ -19110,24 +19143,22 @@ BY: Thomas \u2014 graphic design and motion`);
         await copyText(text);
         toast("Copied");
       } },
-      { n: 67, group: "Money", label: "A deposit message", note: "Half to start", run: async () => {
-        const poster = current();
-        const ar = posterAr[poster.id];
-        const text = "Half to start and half on delivery. Once the deposit lands I put you in the calendar and send the first frame in two days.";
+      { n: 67, group: "Money", label: "A deposit message", note: "Agree the split with him first", run: async () => {
+        const text = "Once we agree the amount and the split, I put you in the calendar and send the first frame.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 68, group: "Money", label: "A rush surcharge note", note: "When it is needed tomorrow", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Under 48 hours is a rush: plus 35% on the package price.";
+        const text = "Under 48 hours is a rush. The rush price is set with the brief: tell me the date and I will send the number.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 69, group: "Money", label: "A revisions rule", note: "So it does not drift", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Two rounds of changes are included. After that each round is 10% of the package price.";
+        const text = "Changes are part of the job: tell me what needs to move and I will fold it in before we agree the number.";
         await copyText(text);
         toast("Copied");
       } },
@@ -19136,14 +19167,14 @@ BY: Thomas \u2014 graphic design and motion`);
         const ar = posterAr[poster.id];
         const s70 = loadSettings();
         const p70 = s70.prices["set"] ?? 0;
-        const text = p70 > 0 ? `Three posts that look like one family: ${money(p70, "en")}, four to six days.` : "Three posts that look like one family, four to six days. Tell me the deadline and I will send the number today.";
+        const text = "Three posts that look like one family. Tell me the deadline and I will send the number and the date.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 71, group: "Money", label: "A retainer line", note: "For a monthly client", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Six posts a month, one video, priority turnaround. Tell me the month you want to start and I will send the monthly number today.";
+        const text = "Six posts a month, one video, priority turnaround. Tell me the month you want to start and I will send the monthly number.";
         await copyText(text);
         toast("Copied");
       } },
@@ -19439,10 +19470,11 @@ BY: Thomas \u2014 graphic design and motion`);
     }, [title, tag, what, file]);
     const quote = (0, import_react9.useMemo)(() => {
       const base = settings.prices[PACKAGES[pack].id] ?? PACKAGES[pack].from;
-      const rushFee = rush ? Math.round(base * 0.35) : 0;
-      const revisionFee = revisions * Math.round(base * 0.1);
+      const rushFee = 0;
+      const revisionFee = 0;
       return { base, rushFee, revisionFee, total: base + rushFee + revisionFee };
     }, [settings, pack, rush, revisions]);
+    const agreed = lang === "ar" ? "\u0627\u0644\u0633\u0639\u0631 \u0628\u064A\u062A\u0641\u0642 \u0639\u0644\u064A\u0647 \u062D\u0633\u0628 \u0627\u0644\u0634\u063A\u0644" : "Price agreed per job";
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-ot", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-ot-block", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-ot-title", children: "A poster that writes its own entry" }),
@@ -19529,7 +19561,7 @@ BY: Thomas \u2014 graphic design and motion`);
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-ot-check", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("input", { type: "checkbox", checked: rush, onChange: (event) => setRush(event.target.checked) }),
-          " Rush, plus 35%"
+          " Rush (no rate set: he has not given one)"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: "Extra revision rounds" }),
@@ -19538,23 +19570,23 @@ BY: Thomas \u2014 graphic design and motion`);
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("ul", { className: "pg-ot-quote", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Base" }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: money(quote.base, lang) })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: quote.base ? money(quote.base, lang) : agreed })
           ] }),
-          rush && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { children: [
+          rush && quote.rushFee > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Rush" }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: money(quote.rushFee, lang) })
           ] }),
-          revisions > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { children: [
+          revisions > 0 && quote.revisionFee > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Revisions" }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: money(quote.revisionFee, lang) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { className: "is-total", children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "Total" }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: money(quote.total, lang) })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: quote.total ? money(quote.total, lang) : agreed })
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
-          const text = lang === "ar" ? `${PACKAGES[pack].label.ar}: ${money(quote.total, "ar")}${rush ? " (\u0645\u0633\u062A\u0639\u062C\u0644)" : ""}.` : `${PACKAGES[pack].label.en}: ${money(quote.total, "en")}${rush ? " (rush)" : ""}.`;
+          const text = lang === "ar" ? `${PACKAGES[pack].label.ar}: ${quote.total ? money(quote.total, "ar") : agreed}${rush && quote.rushFee > 0 ? " (\u0645\u0633\u062A\u0639\u062C\u0644)" : ""}.` : `${PACKAGES[pack].label.en}: ${quote.total ? money(quote.total, "en") : agreed}${rush && quote.rushFee > 0 ? " (rush)" : ""}.`;
           await copyText(text);
           toast("Quote copied");
         }, children: "Copy the quote" })
@@ -19628,14 +19660,14 @@ Thomas \u2014 graphic design and motion
     const message = (0, import_react10.useMemo)(() => {
       const lines = lang === "ar" ? [
         name.trim() ? `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0623\u0646\u0627 ${name.trim()}.` : "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644.",
-        price > 0 ? `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)} (\u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ${money(price, "ar")}).` : `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)}.`,
+        `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)}.`,
         `\u0627\u0644\u0645\u064A\u0639\u0627\u062F: ${t.waits[wait]}.`,
         budget.trim() ? `\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A: ${budget.trim()}.` : "",
         active ? active.number ? `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}: ${active.number}.` : `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}\u060C \u0627\u0628\u0639\u062A\u0644\u064A \u0627\u0644\u0631\u0642\u0645.` : "",
         note2.trim() ? `\u0645\u0644\u0627\u062D\u0638\u0627\u062A: ${note2.trim()}` : ""
       ] : [
         name.trim() ? `Hi Thomas, I'm ${name.trim()}.` : "Hi Thomas, I saw your site and I would like to talk about work.",
-        price > 0 ? `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)} (from ${money(price, "en")}).` : `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)}.`,
+        `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)}.`,
         `When: ${t.waits[wait].toLowerCase()}.`,
         budget.trim() ? `Budget in mind: ${budget.trim()}.` : "",
         active ? active.number ? `I'll send the transfer by ${active.name} to ${active.number}.` : `I'd like to pay by ${active.name} \u2014 send me the number.` : "",
@@ -19667,7 +19699,7 @@ Thomas \u2014 graphic design and motion
                 },
                 children: [
                   /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-name", children: lang === "ar" ? item.label.ar : item.label.en }),
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-price", children: (settings.prices[item.id] ?? item.from) > 0 ? `${t.fromLabel} ${money(settings.prices[item.id] ?? item.from, lang)}` : usd(0, lang) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-price", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-amount", children: t.priceAgreed }) }),
                   (settings.usd?.[item.id] ?? 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
                   /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
                 ]
@@ -20101,6 +20133,20 @@ Thomas \u2014 graphic design and motion
         window.removeEventListener("hashchange", toRoom);
       };
     }, []);
+    (0, import_react11.useEffect)(() => {
+      if (typeof window === "undefined") return;
+      const bar = document.querySelector(".pg-bar");
+      if (!bar) return;
+      const publish = () => document.documentElement.style.setProperty("--pg-bar-h", `${Math.round(bar.getBoundingClientRect().height)}px`);
+      publish();
+      const observer = typeof ResizeObserver === "function" ? new ResizeObserver(publish) : null;
+      observer?.observe(bar);
+      window.addEventListener("resize", publish);
+      return () => {
+        observer?.disconnect();
+        window.removeEventListener("resize", publish);
+      };
+    }, []);
     const bootHash = (0, import_react11.useRef)(typeof window === "undefined" ? "" : window.location.hash);
     (0, import_react11.useEffect)(() => {
       if (/^#\/?(video|motion)$/.test(bootHash.current)) {
@@ -20468,6 +20514,30 @@ Thomas \u2014 graphic design and motion
     { name: "TikTok", key: "tt", colour: "#25f4ee", handle: "@tomcruisb", href: () => "https://www.tiktok.com/@tomcruisb" },
     { name: "Facebook", key: "fb", colour: "#1877f2", handle: "Share link", href: () => "https://www.facebook.com/share/18nek4R674/" }
   ];
+  var HERO_CHIPS = ["poster", "set", "motion"];
+  function PriceChips({ lang }) {
+    const t = copy[lang];
+    const [settings] = (0, import_react11.useState)(() => typeof window === "undefined" ? { prices: {} } : loadSettings());
+    const hello = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "pg-hero-prices", children: HERO_CHIPS.map((id, index) => {
+      const pack = PACKAGES.find((item) => item.id === id);
+      if (!pack) return null;
+      const label = t.heroChips[index] ?? pack.label[lang];
+      const need = lang === "ar" ? `\u0645\u062D\u062A\u0627\u062C: ${pack.label.ar}. \u0644\u0648 \u064A\u0646\u0641\u0639 \u0646\u0628\u062F\u0623\u060C \u0642\u0648\u0644 \u0644\u064A \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u064A\u0639\u0627\u062F.` : `I need: ${pack.label.en.toLowerCase()}. If you can take it on, send me the price and the date.`;
+      return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+        "a",
+        {
+          className: "pg-price-chip",
+          href: waLink(`${hello}${lang === "ar" ? " " : "\n"}${need}`),
+          target: "_blank",
+          rel: "noreferrer",
+          onClick: () => click(),
+          children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-price-chip-label", children: label })
+        },
+        id
+      );
+    }) });
+  }
   function Hero({ lang }) {
     const t = copy[lang];
     const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
@@ -20485,6 +20555,7 @@ Thomas \u2014 graphic design and motion
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-eyebrow", children: t.eyebrow }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h1", { className: "pg-name", children: t.heroName }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-hero-line", children: t.heroLine }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(PriceChips, { lang }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-hero-cta", children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("a", { className: "pg-btn pg-btn-solid", href: "#work", children: [
             t.ctaWork,
@@ -20581,6 +20652,7 @@ Thomas \u2014 graphic design and motion
   function Clip({ clip, index, lang, labels, pageSound, name }) {
     const ref = (0, import_react11.useRef)(null);
     const [loud, setLoud] = (0, import_react11.useState)(false);
+    const [loaded, setLoaded] = (0, import_react11.useState)(false);
     const audible = loud && pageSound;
     (0, import_react11.useEffect)(() => {
       const element = ref.current;
@@ -20599,11 +20671,12 @@ Thomas \u2014 graphic design and motion
       const observer = new IntersectionObserver((entries) => {
         for (const entry2 of entries) {
           if (entry2.isIntersecting) {
+            setLoaded(true);
             const play = video.play();
             if (play && play.catch) play.catch(() => void 0);
           } else video.pause();
         }
-      }, { rootMargin: "120px" });
+      }, { rootMargin: "240px" });
       observer.observe(element);
       return () => observer.disconnect();
     }, []);
@@ -20615,7 +20688,7 @@ Thomas \u2014 graphic design and motion
         onClick: () => setLoud((current) => !current),
         "aria-label": name,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("video", { ref, src: loaded ? clip.src : void 0, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "none" }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-index", children: lang === "ar" ? String(index + 1).padStart(2, "0").replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(index + 1).padStart(2, "0") }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-name", children: name }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
