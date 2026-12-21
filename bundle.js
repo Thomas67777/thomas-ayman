@@ -15640,6 +15640,7 @@
         { value: "2", label: "languages, Arabic and English" }
       ],
       helpTitle: "Keyboard",
+      helpValue: "Open",
       shortcuts: [
         { keys: "\u2190 \u2192", what: "Previous or next poster" },
         { keys: "Esc", what: "Close whatever is open" },
@@ -15818,6 +15819,7 @@
         { value: "\u0662", label: "\u0644\u063A\u062A\u064A\u0646\u060C \u0639\u0631\u0628\u064A \u0648\u0625\u0646\u062C\u0644\u064A\u0632\u064A" }
       ],
       helpTitle: "\u0627\u0644\u0643\u064A\u0628\u0648\u0631\u062F",
+      helpValue: "\u0627\u0641\u062A\u062D",
       shortcuts: [
         { keys: "\u2190 \u2192", what: "\u0627\u0644\u0628\u0648\u0633\u062A\u0631 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647 \u0623\u0648 \u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647" },
         { keys: "Esc", what: "\u064A\u0642\u0641\u0644 \u0623\u064A \u062D\u0627\u062C\u0629 \u0645\u0641\u062A\u0648\u062D\u0629" },
@@ -17292,7 +17294,7 @@
             onClose();
           },
           children: [
-            (0, import_jsx_runtime3.jsx)("span", { className: "pg-sheet-n", children: String(index + 1).padStart(2, "0") }),
+            (0, import_jsx_runtime3.jsx)("span", { className: "pg-sheet-n", children: item.num || String(index + 1).padStart(2, "0") }),
             item.label
           ]
         },
@@ -17332,7 +17334,7 @@
           onHelp();
         }, children: [
           (0, import_jsx_runtime3.jsx)("span", { children: t.helpTitle }),
-          (0, import_jsx_runtime3.jsx)("b", { children: "?" })
+          (0, import_jsx_runtime3.jsx)("b", { children: t.helpValue })
         ] })
       ] }),
       (0, import_jsx_runtime3.jsx)("div", { className: "pg-sheet-foot", children: (0, import_jsx_runtime3.jsx)(ShareRow, { lang }) })
@@ -18044,6 +18046,8 @@
     }, []);
     const writeHash = (0, import_react6.useCallback)((id) => {
       if (typeof window === "undefined" || !window.history?.replaceState) return;
+      const current2 = window.location.hash;
+      if (current2 && !current2.startsWith("#/work/")) return;
       const next = `${window.location.pathname}${window.location.search}#/work/${id}`;
       window.history.replaceState(null, "", next);
     }, []);
@@ -18724,7 +18728,7 @@
       { n: 8, group: "The page", label: "Day or night", note: `Now ${theme === "dark" ? "night" : "day"}`, run: () => setTheme(theme === "dark" ? "light" : "dark") },
       { n: 9, group: "The page", label: "Calm motion", note: calm ? "On" : "Off", run: () => setCalm(!calm) },
       { n: 10, group: "The page", label: "Sound", note: sound ? "On" : "Off", run: () => setSound2(!sound) },
-      { n: 11, group: "The page", label: "Keyboard shortcuts", note: "Arrows, /, L, M, P, ?", run: () => {
+      { n: 11, group: "The page", label: "Keyboard shortcuts", note: "Arrows, Esc, and letter keys", run: () => {
         onClose();
         onHelp();
       } },
@@ -18994,7 +18998,12 @@ BY: Thomas \u2014 graphic design and motion`);
       { n: 51, group: "Writing", label: "A reply to \u201Chow much?\u201D", note: "Says the price without a fight", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Posters start at 700 EGP, a set at 1,800, motion at 1,500. Tell me the deadline and I will give you an exact number today.";
+        const s51 = loadSettings();
+        const p51 = (id, fallback) => {
+          const value = s51.prices[id] ?? fallback;
+          return value > 0 ? money(value, "en") : "price on request";
+        };
+        const text = `Posters start at ${p51("poster", 0)}, a set at ${p51("set", 0)}, motion at ${p51("motion", 0)}. Tell me the deadline and I will give you an exact number today.`;
         await copyText(text);
         toast("Copied");
       } },
@@ -19125,14 +19134,16 @@ BY: Thomas \u2014 graphic design and motion`);
       { n: 70, group: "Money", label: "A price for a set of three", note: "The usual bundle", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Three posts that look like one family: 1,800 EGP, four to six days.";
+        const s70 = loadSettings();
+        const p70 = s70.prices["set"] ?? 0;
+        const text = p70 > 0 ? `Three posts that look like one family: ${money(p70, "en")}, four to six days.` : "Three posts that look like one family, four to six days. Tell me the deadline and I will send the number today.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 71, group: "Money", label: "A retainer line", note: "For a monthly client", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Six posts a month, one video, priority turnaround: 9,000 EGP a month.";
+        const text = "Six posts a month, one video, priority turnaround. Tell me the month you want to start and I will send the monthly number today.";
         await copyText(text);
         toast("Copied");
       } },
@@ -19413,17 +19424,18 @@ BY: Thomas \u2014 graphic design and motion`);
     };
     const entry2 = (0, import_react9.useMemo)(() => {
       const id = (title || file?.name || "new-poster").toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "new-poster";
-      return JSON.stringify({
+      const block = {
         id,
         title: title || "Untitled",
-        tag,
-        what: what || "Written when it goes on the wall",
-        width: file?.width ?? null,
-        height: file?.height ?? null,
-        format: file ? file.width === file.height ? "Square, 1:1" : file.width > file.height ? "Landscape" : "Portrait" : "",
-        made: "",
-        note: ""
-      }, null, 2);
+        what: what || "Written when it goes on the wall"
+      };
+      if (tag) block.tag = tag;
+      if (file) {
+        block.width = file.width;
+        block.height = file.height;
+        block.format = file.width === file.height ? "Square, 1:1" : file.width > file.height ? "Landscape" : "Portrait";
+      }
+      return JSON.stringify(block, null, 2);
     }, [title, tag, what, file]);
     const quote = (0, import_react9.useMemo)(() => {
       const base = settings.prices[PACKAGES[pack].id] ?? PACKAGES[pack].from;
@@ -19924,13 +19936,15 @@ Thomas \u2014 graphic design and motion
     const [help, setHelp] = (0, import_react11.useState)(false);
     const [toolkit, setToolkit] = (0, import_react11.useState)(false);
     const [scrollY, setScrollY] = (0, import_react11.useState)(0);
+    const arNum = (value) => value.replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]);
+    const sectionNum = (value) => lang === "ar" ? arNum(value) : value;
     const sections = [
-      { id: "work", label: t.navWork },
-      { id: "about", label: t.navAbout },
-      { id: "motion", label: t.navVideo },
-      { id: "process", label: t.navProcess },
-      { id: "request", label: lang === "ar" ? "\u0627\u0644\u0637\u0644\u0628" : "Request" },
-      { id: "contact", label: t.navContact }
+      { id: "work", label: t.navWork, num: sectionNum("02") },
+      { id: "about", label: t.navAbout, num: sectionNum("01") },
+      { id: "motion", label: t.navVideo, num: sectionNum("03") },
+      { id: "process", label: t.navProcess, num: sectionNum("04") },
+      { id: "request", label: lang === "ar" ? "\u0627\u0644\u0637\u0644\u0628" : "Request", num: sectionNum("05") },
+      { id: "contact", label: t.navContact, num: sectionNum("06") }
     ];
     const [cardClear, setCardClear] = (0, import_react11.useState)(false);
     const [compassClear, setCompassClear] = (0, import_react11.useState)(false);
@@ -20065,6 +20079,23 @@ Thomas \u2014 graphic design and motion
     };
     const bootHash = (0, import_react11.useRef)(typeof window === "undefined" ? "" : window.location.hash);
     (0, import_react11.useEffect)(() => {
+      if (/^#\/?(video|motion)$/.test(bootHash.current)) {
+        let tries2 = 0;
+        const toRoom = () => {
+          const intro = document.querySelector(".pg-intro");
+          const target = document.getElementById("motion");
+          if (!intro && target) {
+            window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 90);
+            return;
+          }
+          if (tries2 < 20) {
+            tries2 += 1;
+            window.setTimeout(toRoom, 200);
+          }
+        };
+        toRoom();
+        return;
+      }
       const match = /^#\/work\/(p\d{2})$/.exec(bootHash.current);
       if (!match) return;
       let tries = 0;
@@ -20558,20 +20589,25 @@ Thomas \u2014 graphic design and motion
         ref: figureRef,
         className: `pg-clip ${loud ? "is-loud" : ""}`,
         onClick: () => setLoud((current) => !current),
-        role: "button",
-        tabIndex: 0,
-        onKeyDown: (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            setLoud((current) => !current);
-          }
-        },
-        "aria-label": `${name} \u2014 ${audible ? labels[0] : labels[1]}`,
+        "aria-label": name,
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-index", children: lang === "ar" ? String(index + 1).padStart(2, "0").replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(index + 1).padStart(2, "0") }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-name", children: name }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: audible ? labels[0] : labels[1] })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "pg-clip-sound",
+              "aria-pressed": audible,
+              "aria-label": `${name} \u2014 ${audible ? labels[0] : labels[1]}`,
+              onClick: (event) => {
+                event.stopPropagation();
+                setLoud((current) => !current);
+              },
+              children: audible ? labels[0] : labels[1]
+            }
+          )
         ]
       }
     );
@@ -20720,18 +20756,15 @@ Thomas \u2014 graphic design and motion
       ["what", "What it is", "Leave blank and it gets written for you"],
       ["note", "Anything to flag", "Leave blank if nothing"]
     ];
-    const entry2 = JSON.stringify({
-      poster: {
-        title: draft.title || "Untitled",
-        tag: draft.tag || "",
-        what: draft.what || "",
-        width: Number(draft.width) || null,
-        height: Number(draft.height) || null,
-        format: draft.format || "",
-        made: draft.made || "",
-        note: draft.note || ""
-      }
-    }, null, 2);
+    const poster = { title: draft.title || "Untitled" };
+    if (draft.tag) poster.tag = draft.tag;
+    if (draft.what) poster.what = draft.what;
+    if (Number(draft.width) > 0) poster.width = Number(draft.width);
+    if (Number(draft.height) > 0) poster.height = Number(draft.height);
+    if (draft.format) poster.format = draft.format;
+    if (draft.made) poster.made = draft.made;
+    if (draft.note) poster.note = draft.note;
+    const entry2 = JSON.stringify({ poster }, null, 2);
     return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner", children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-open", ref: openRef, "aria-expanded": open2, "aria-controls": "pg-owner-panel", onClick: () => setOpen((value) => !value), children: lang === "ar" ? "\u0627\u0644\u0645\u0627\u0644\u0643" : "Owner" }),
       open2 && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner-panel", id: "pg-owner-panel", ref: panelRef, role: "dialog", "aria-modal": "false", "aria-label": "Owner tools", children: [
