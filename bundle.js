@@ -17090,23 +17090,34 @@
   }
   function Palette({ lang, swatches }) {
     const t = copy[lang];
+    const [picked, setPicked] = (0, import_react3.useState)(null);
     if (!swatches.length) return null;
+    const pick = async (hex) => {
+      tick();
+      setPicked(hex);
+      const root = document.querySelector(".pg-site");
+      if (root) {
+        root.style.setProperty("--flow-a", hex);
+        root.style.setProperty("--flow-b", hex);
+      }
+      await copyText(hex);
+      toast(`${t.hexCopied} ${hex}`);
+      window.setTimeout(() => setPicked((now) => now === hex ? null : now), 900);
+    };
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-palette", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-palette-label", children: t.paletteLabel }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-palette-row", children: swatches.map((swatch) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
         "button",
         {
           type: "button",
-          className: "pg-swatch",
+          className: `pg-swatch ${picked === swatch.hex ? "is-picked" : ""}`,
           style: { ["--sw"]: swatch.hex },
           title: `${swatch.hex} \u2014 ${t.paletteCopy}`,
-          onClick: async () => {
-            tick();
-            await copyText(swatch.hex);
-            toast(`${t.hexCopied} ${swatch.hex}`);
-          },
+          "aria-label": `${swatch.hex} \u2014 ${t.paletteCopy}`,
+          onClick: () => pick(swatch.hex),
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-swatch-chip", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-pipette", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 16 16", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M10.4 2.6l3 3M9 4l3 3M11.6 6.4l-6 6H3.4v-2.2l6-6", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-swatch-hex", children: swatch.hex })
           ]
         },
