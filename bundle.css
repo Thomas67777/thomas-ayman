@@ -6175,6 +6175,32 @@ body {
 .pg-light .pg-pack-usd {
   color: rgb(17 17 17 / .45);
 }
+.pg-pull {
+  overflow: visible;
+}
+.pg-pull > span {
+  animation: pg-pull-lift 7s cubic-bezier(.22, .9, .24, 1) infinite !important;
+}
+@keyframes pg-pull-lift {
+  0%, 54% {
+    transform: translateY(0);
+  }
+  63% {
+    transform: translateY(-34%);
+  }
+  76%, 100% {
+    transform: translateY(0);
+  }
+}
+.pg-btn:hover .pg-pull > span {
+  animation-duration: 2.6s !important;
+}
+.pg-btn-glass {
+  color: #fff;
+}
+.pg-light .pg-btn-glass {
+  color: #111;
+}
 
 /* src/style.css */
 .th-site {
