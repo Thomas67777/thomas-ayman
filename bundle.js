@@ -15548,6 +15548,7 @@
       requestCta: "OPEN WHATSAPP",
       requestHint: "The message opens ready to send. Nothing goes out until you press send.",
       copyMessage: "COPY THE MESSAGE",
+      noWhatsApp: "No WhatsApp? Copy the message above and send it however you like \u2014 email, Telegram, or a message to a friend who has it. Nothing is lost.",
       messageCopied: "Message copied",
       fromLabel: "from",
       payLabel: "How you can pay",
@@ -15725,6 +15726,7 @@
       requestCta: "\u0627\u0641\u062A\u062D \u0648\u0627\u062A\u0633\u0627\u0628",
       requestHint: "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062A\u0641\u062A\u062D \u062C\u0627\u0647\u0632\u0629. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u063A\u064A\u0631 \u0644\u0645\u0627 \u062A\u062F\u0648\u0633 \u0625\u0631\u0633\u0627\u0644.",
       copyMessage: "\u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0633\u0627\u0644\u0629",
+      noWhatsApp: "\u0645\u0641\u064A\u0634 \u0648\u0627\u062A\u0633\u0627\u0628\u061F \u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0644\u064A \u0641\u0648\u0642 \u0648\u0627\u0628\u0639\u062A\u0647\u0627 \u0628\u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0644\u064A \u062A\u0631\u064A\u062D\u0643 \u2014 \u0625\u064A\u0645\u064A\u0644 \u0623\u0648 \u062A\u0644\u064A\u062C\u0631\u0627\u0645 \u0623\u0648 \u0644\u062D\u062F \u0639\u0646\u062F\u0647 \u0648\u0627\u062A\u0633\u0627\u0628. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u0636\u064A\u0639.",
       messageCopied: "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u062A\u0646\u0633\u062E\u062A",
       fromLabel: "\u0628\u064A\u0628\u062F\u0623 \u0645\u0646",
       payLabel: "\u062A\u0642\u062F\u0631 \u062A\u062F\u0641\u0639 \u0625\u0632\u0627\u064A",
@@ -17794,7 +17796,7 @@
         document.querySelectorAll(".pg-world-icon")[1]?.click();
         onClose();
       } },
-      { n: 24, group: "Owner", label: "The owner panel", note: "Behind the code TOMMY-2026", run: () => {
+      { n: 24, group: "Owner", label: "The owner panel", note: "Your own panel, behind your code", run: () => {
         go("contact");
         window.setTimeout(() => document.querySelector(".pg-owner-open")?.click(), 700);
       } },
@@ -18714,7 +18716,8 @@ Thomas \u2014 graphic design and motion
               success();
             }, children: t.copyMessage })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-hint", children: t.requestHint })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-hint", children: t.requestHint }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-hint pg-hint-fallback", children: t.noWhatsApp })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("aside", { className: "pg-enquiry-side", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-side-card", children: [
@@ -18756,7 +18759,8 @@ Thomas \u2014 graphic design and motion
     { mono: "Fg", name: "Figma", colour: "#f24e1e" },
     { mono: "Cv", name: "Canva", colour: "#00c4cc" }
   ];
-  var OWNER_CODE = "TOMMY-2026";
+  var OWNER_HASH = "dec7380c526dea9566ae9678eb17df6daa5b2b3a672969f1657727d1bbdc9487";
+  var OWNER_TRIES = { count: 0, until: 0 };
   function App() {
     const [lang, setLang] = (0, import_react8.useState)(() => {
       try {
@@ -19459,10 +19463,30 @@ Thomas \u2014 graphic design and motion
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "Code" }),
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: code, onChange: (event) => setCode(event.target.value), placeholder: "Your code" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: () => {
-          if (code.trim().toUpperCase() === OWNER_CODE) {
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: async () => {
+          if (Date.now() < OWNER_TRIES.until) {
+            setError("Too many tries. Wait a minute.");
+            return;
+          }
+          let digest = "";
+          try {
+            const bytes = new TextEncoder().encode(code.trim().toUpperCase());
+            const buffer = await crypto.subtle.digest("SHA-256", bytes);
+            digest = Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+          } catch {
+            digest = "";
+          }
+          if (digest === OWNER_HASH) {
             setUnlocked(true);
             setError("");
+            OWNER_TRIES.count = 0;
+            return;
+          }
+          OWNER_TRIES.count += 1;
+          if (OWNER_TRIES.count >= 5) {
+            OWNER_TRIES.until = Date.now() + 6e4;
+            OWNER_TRIES.count = 0;
+            setError("Too many tries. Wait a minute.");
           } else setError("That code does not open it.");
         }, children: "Unlock" }),
         error && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-owner-error", children: error })
