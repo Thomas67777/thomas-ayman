@@ -16312,7 +16312,23 @@
   var master = null;
   var tone = null;
   var noise = null;
+  var space = null;
   var on = false;
+  function makeRoom(context) {
+    const seconds = 2.6;
+    const length = Math.floor(context.sampleRate * seconds);
+    const impulse = context.createBuffer(2, length, context.sampleRate);
+    for (let channel = 0; channel < 2; channel += 1) {
+      const data = impulse.getChannelData(channel);
+      for (let i = 0; i < length; i += 1) {
+        const decay = Math.pow(1 - i / length, 2.6);
+        data[i] = (Math.random() * 2 - 1) * decay * (channel === 0 ? 1 : 0.92);
+      }
+    }
+    const convolver = context.createConvolver();
+    convolver.buffer = impulse;
+    return convolver;
+  }
   function unlock() {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -16328,6 +16344,11 @@
       comp.threshold.value = -20;
       comp.knee.value = 18;
       comp.ratio.value = 2.4;
+      const room = makeRoom(ctx);
+      space = ctx.createGain();
+      space.gain.value = 0.5;
+      space.connect(room);
+      room.connect(tone);
       master.connect(tone);
       tone.connect(comp);
       comp.connect(ctx.destination);
@@ -16349,7 +16370,7 @@
     if (value && !was) chime();
     if (!value && was) fall();
   }
-  function note(freq, length, level, type = "sine", delay = 0, glideTo) {
+  function note(freq, length, level, type = "sine", delay = 0, glideTo, pan = 0) {
     if (!on || !ctx || !master) return;
     const t0 = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
@@ -16360,10 +16381,25 @@
     gain.gain.setValueAtTime(0, t0);
     gain.gain.linearRampToValueAtTime(level, t0 + Math.min(0.03, length * 0.25));
     gain.gain.exponentialRampToValueAtTime(1e-4, t0 + length);
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = Math.max(-1, Math.min(1, pan));
+    const sheen = ctx.createOscillator();
+    const sheenGain = ctx.createGain();
+    sheen.type = "sine";
+    sheen.frequency.setValueAtTime(freq * 2, t0);
+    sheenGain.gain.setValueAtTime(0, t0);
+    sheenGain.gain.linearRampToValueAtTime(level * 0.16, t0 + Math.min(0.04, length * 0.3));
+    sheenGain.gain.exponentialRampToValueAtTime(1e-4, t0 + length * 0.9);
+    sheen.connect(sheenGain);
+    sheenGain.connect(panner);
     osc.connect(gain);
-    gain.connect(master);
+    gain.connect(panner);
+    panner.connect(master);
+    if (space) panner.connect(space);
     osc.start(t0);
-    osc.stop(t0 + length + 0.04);
+    sheen.start(t0);
+    osc.stop(t0 + length + 0.05);
+    sheen.stop(t0 + length + 0.05);
   }
   function breath(from, to, length, level, delay = 0) {
     if (!on || !ctx || !master || !noise) return;
@@ -16379,11 +16415,15 @@
     gain.gain.setValueAtTime(0, t0);
     gain.gain.linearRampToValueAtTime(level, t0 + length * 0.35);
     gain.gain.exponentialRampToValueAtTime(1e-4, t0 + length);
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = delay % 0.1 > 0.05 ? 0.25 : -0.25;
     src.connect(band);
     band.connect(gain);
-    gain.connect(master);
+    gain.connect(panner);
+    panner.connect(master);
+    if (space) panner.connect(space);
     src.start(t0);
-    src.stop(t0 + length + 0.04);
+    src.stop(t0 + length + 0.05);
   }
   function click() {
     if (!on) return;
@@ -16477,6 +16517,48 @@
     unlock();
     [523.25, 659.25].forEach((freq, index) => note(freq, 0.26, 0.075, "sine", index * 0.09));
   }
+  function menuOpen() {
+    if (!on) return;
+    unlock();
+    breath(700, 2600, 0.34, 0.09);
+    note(261.63, 0.42, 0.07, "sine", 0, 329.63, -0.2);
+    note(392, 0.5, 0.05, "sine", 0.05, 523.25, 0.2);
+  }
+  function menuClose() {
+    if (!on) return;
+    unlock();
+    breath(2200, 700, 0.3, 0.08);
+    note(329.63, 0.36, 0.06, "sine", 0, 261.63, 0.2);
+  }
+  function themeShift(toLight) {
+    if (!on) return;
+    unlock();
+    if (toLight) {
+      note(523.25, 0.5, 0.07, "sine", 0, 783.99, -0.15);
+      note(659.25, 0.46, 0.05, "sine", 0.06, 987.77, 0.15);
+    } else {
+      note(659.25, 0.5, 0.07, "sine", 0, 440, 0.15);
+      note(440, 0.46, 0.05, "sine", 0.06, 329.63, -0.15);
+    }
+  }
+  function filterTick(index = 0) {
+    if (!on) return;
+    unlock();
+    const scale = [392, 440, 493.88, 523.25, 587.33, 659.25, 698.46, 783.99];
+    note(scale[index % scale.length], 0.2, 0.08, "sine", 0, void 0, (index % 5 - 2) / 4);
+  }
+  function typeTick() {
+    if (!on) return;
+    unlock();
+    note(1568, 0.03, 0.028, "sine");
+  }
+  function confirm() {
+    if (!on) return;
+    unlock();
+    note(587.33, 0.24, 0.07, "sine", 0, void 0, -0.1);
+    note(880, 0.3, 0.05, "sine", 0.07, void 0, 0.1);
+    breath(1600, 2400, 0.2, 0.03, 0.02);
+  }
 
   // src/ui.tsx
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
@@ -16504,10 +16586,11 @@
   function QRCard({ lang }) {
     const t = copy[lang];
     const [url, setUrl] = (0, import_react2.useState)("");
+    const water = useWater();
     (0, import_react2.useEffect)(() => {
       setUrl(siteUrl());
     }, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-qr-card", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-qr-card pg-water", ref: water, children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-qr-frame", children: url ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(QRCode, { text: url, label: `${t.qrTitle} \u2014 ${url}` }) : null }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-qr-copy", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-qr-title", children: t.qrTitle }),
@@ -16561,8 +16644,9 @@
     const copyLink = async () => {
       click();
       const url = poster ? poster.url : siteUrl();
-      if (await copyText(url)) toast(t.shareCopied);
-      else toast(t.shareCopied);
+      await copyText(url);
+      confirm();
+      toast(t.shareCopied);
     };
     const send = async () => {
       click();
@@ -16578,6 +16662,7 @@
     const save = () => {
       click();
       downloadText("thomas.vcf", vcard(lang), "text/vcard;charset=utf-8");
+      confirm();
       toast(t.savedToast);
     };
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-share", children: [
@@ -16698,7 +16783,10 @@
       if (!open2) return;
       first.current?.focus();
       const onKey = (event) => {
-        if (event.key === "Escape") onClose();
+        if (event.key === "Escape") {
+          menuClose();
+          onClose();
+        }
       };
       document.addEventListener("keydown", onKey);
       return () => document.removeEventListener("keydown", onKey);
@@ -16707,7 +16795,10 @@
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-sheet", role: "dialog", "aria-modal": "true", "aria-label": t.menuLabel, children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-sheet-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-sheet-title", children: t.menuLabel }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: onClose, "aria-label": t.closeLabel, children: "\u2715" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
+          menuClose();
+          onClose();
+        }, "aria-label": t.closeLabel, children: "\u2715" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("nav", { className: "pg-sheet-nav", children: items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
         "a",
@@ -16727,7 +16818,7 @@
       )) }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-sheet-rows", children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
-          tick();
+          themeShift(theme === "dark");
           setTheme(theme === "dark" ? "light" : "dark");
         }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
@@ -16916,6 +17007,43 @@
     if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children: text });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-letter", style: { ["--i"]: index }, "aria-hidden": "true", children: char === " " ? "\xA0" : char }, index)) });
   }
+  function useWater(strength = 1) {
+    const ref = (0, import_react2.useRef)(null);
+    (0, import_react2.useEffect)(() => {
+      const element = ref.current;
+      if (!element) return;
+      let frame = 0;
+      const move = (event) => {
+        const rect = element.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          element.style.setProperty("--wx", (x * strength).toFixed(3));
+          element.style.setProperty("--wy", (y * strength).toFixed(3));
+          element.style.setProperty("--wgx", `${(50 + x * 60).toFixed(1)}%`);
+          element.style.setProperty("--wgy", `${(50 + y * 60).toFixed(1)}%`);
+        });
+      };
+      const rest = () => {
+        element.style.setProperty("--wx", "0");
+        element.style.setProperty("--wy", "0");
+        element.style.setProperty("--wgx", "50%");
+        element.style.setProperty("--wgy", "50%");
+      };
+      element.addEventListener("pointermove", move, { passive: true });
+      element.addEventListener("pointerleave", rest);
+      element.addEventListener("pointercancel", rest);
+      return () => {
+        element.removeEventListener("pointermove", move);
+        element.removeEventListener("pointerleave", rest);
+        element.removeEventListener("pointercancel", rest);
+        if (frame) cancelAnimationFrame(frame);
+      };
+    }, [strength]);
+    return ref;
+  }
 
   // src/Posters.tsx
   var import_jsx_runtime3 = __toESM(require_jsx_runtime());
@@ -16962,6 +17090,7 @@
     const drag = (0, import_react3.useRef)(null);
     const sectionRef = (0, import_react3.useRef)(null);
     const searchRef = (0, import_react3.useRef)(null);
+    const stageWater = useWater(1);
     const dotsRef = (0, import_react3.useRef)(null);
     const tagsRef = (0, import_react3.useRef)(null);
     const coloursRef = (0, import_react3.useRef)(null);
@@ -17180,7 +17309,7 @@
                     className: `pg-filter ${tag === item ? "is-on" : ""}`,
                     "aria-pressed": tag === item,
                     onClick: () => {
-                      tick();
+                      filterTick(tags.indexOf(item) + 1);
                       setTag(tag === item ? "all" : item);
                     },
                     children: lang === "ar" ? tagAr[item] ?? item : item
@@ -17202,7 +17331,7 @@
                     className: `pg-filter pg-filter-colour is-${item} ${family === item ? "is-on" : ""}`,
                     "aria-pressed": family === item,
                     onClick: () => {
-                      tick();
+                      filterTick(colourList.indexOf(item));
                       setFamily(family === item ? "all" : item);
                     },
                     children: [
@@ -17226,7 +17355,10 @@
                     type: "search",
                     value: query,
                     placeholder: t.searchPlaceholder,
-                    onChange: (event) => setQuery(event.target.value),
+                    onChange: (event) => {
+                      setQuery(event.target.value);
+                      typeTick();
+                    },
                     "aria-label": t.searchLabel
                   }
                 ),
@@ -17240,7 +17372,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: t.noResults }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pg-share-btn", onClick: reset, children: t.clearFilters })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pg-world-stage ${direction > 0 ? "is-fwd" : "is-back"} ${calm ? "is-calm" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pg-world-stage pg-water ${direction > 0 ? "is-fwd" : "is-back"} ${calm ? "is-calm" : ""}`, ref: stageWater, children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("img", { className: "pg-world-bloom", src: poster.src, alt: "", "aria-hidden": "true" }, `bloom-${poster.id}`),
               previousPoster && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("img", { className: "pg-world-img is-out", src: previousPoster.src, width: previousPoster.width, height: previousPoster.height, alt: "", "aria-hidden": "true" }, `img-${previousPoster.id}`),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
@@ -17283,17 +17415,16 @@
                     className: "pg-world-icon",
                     "aria-label": t.downloadPoster,
                     title: t.downloadPoster,
-                    onClick: async () => {
+                    onClick: () => {
                       tick();
-                      try {
-                        const response = await fetch(poster.src);
-                        const blob = await response.blob();
-                        downloadBlob(`thomas-${poster.id}.jpg`, blob);
-                        success();
-                        toast(t.downloadedToast);
-                      } catch {
-                        toast(t.downloadedToast);
-                      }
+                      const link = document.createElement("a");
+                      link.href = poster.src;
+                      link.download = `thomas-${poster.id}.jpg`;
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      success();
+                      toast(t.downloadedToast);
                     },
                     children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M8 2v8M8 10L5 7M8 10l3-3", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
@@ -17309,7 +17440,7 @@
                     "aria-label": t.linkToPoster,
                     title: t.linkToPoster,
                     onClick: async () => {
-                      tick();
+                      confirm();
                       await copyText(posterUrl);
                       toast(t.shareCopied);
                     },
@@ -17726,11 +17857,13 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
           const poster = posters.find((item) => item.id === exportId) ?? posters[0];
-          try {
-            const response = await fetch(poster.src);
-            const blob = await response.blob();
-            downloadBlob(`thomas-${poster.id}.jpg`, blob);
-            downloadText(`thomas-${poster.id}.txt`, `${poster.title}
+          const link = document.createElement("a");
+          link.href = poster.src;
+          link.download = `thomas-${poster.id}.jpg`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          downloadText(`thomas-${poster.id}.txt`, `${poster.title}
 ${poster.tag} \xB7 ${poster.width} \xD7 ${poster.height} \xB7 ${poster.format}
 
 ${poster.what}
@@ -17739,11 +17872,8 @@ Made from: ${poster.made}
 
 Thomas \u2014 graphic design and motion
 +201279595316`);
-            success();
-            toast("Poster and caption downloaded");
-          } catch {
-            toast("Could not fetch that file");
-          }
+          success();
+          toast("Poster and caption downloaded");
         }, children: "Download both" })
       ] })
     ] });
@@ -17761,6 +17891,7 @@ Thomas \u2014 graphic design and motion
     const [name, setName] = (0, import_react6.useState)("");
     const [note2, setNote] = (0, import_react6.useState)("");
     const [wallet, setWallet] = (0, import_react6.useState)("orange");
+    const water = useWater(0.8);
     (0, import_react6.useEffect)(() => {
       const onChange = () => setSettings(loadSettings());
       window.addEventListener(SETTINGS_EVENT, onChange);
@@ -17801,7 +17932,7 @@ Thomas \u2014 graphic design and motion
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "pg-h2", children: t.requestTitle }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-lede", children: t.requestBody }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-enquiry", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-enquiry-main", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-enquiry-main pg-water", ref: water, children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.kindLabel }),
             /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-packs", role: "group", "aria-label": t.kindLabel, children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
@@ -18046,7 +18177,10 @@ Thomas \u2014 graphic design and motion
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SideProgress, { progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-halo", "aria-hidden": "true" }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-progress", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TopBar, { lang, setLang, sound, setSound: setSoundState, onMenu: () => setMenu(true), theme, setTheme, calm, setCalm }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TopBar, { lang, setLang, sound, setSound: setSoundState, onMenu: () => {
+        menuOpen();
+        setMenu(true);
+      }, theme, setTheme, calm, setCalm }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Hero, { lang }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(About, { lang }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Archive, { lang, calm }),
@@ -18297,7 +18431,10 @@ Thomas \u2014 graphic design and motion
             ] })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-pill pg-pill-theme", onClick: () => setTheme(theme === "dark" ? "light" : "dark"), "aria-label": theme === "dark" ? t.themeLight : t.themeDark, title: theme === "dark" ? t.themeLight : t.themeDark, children: theme === "dark" ? "\u263E" : "\u2600" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-pill pg-pill-theme", onClick: () => {
+          themeShift(theme === "dark");
+          setTheme(theme === "dark" ? "light" : "dark");
+        }, "aria-label": theme === "dark" ? t.themeLight : t.themeDark, title: theme === "dark" ? t.themeLight : t.themeDark, children: theme === "dark" ? "\u263E" : "\u2600" }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: `pg-pill pg-pill-motion ${calm ? "" : "is-on"}`, onClick: () => setCalm(!calm), "aria-pressed": !calm, "aria-label": calm ? t.motionFull : t.motionCalm, title: calm ? t.motionFull : t.motionCalm, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: calm ? "\u2248" : "\u224B" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-pill pg-pill-menu", onClick: onMenu, "aria-label": t.menuLabel, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-menu-lines", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", {}),
