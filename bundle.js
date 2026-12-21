@@ -16721,6 +16721,7 @@
     const t = copy[lang];
     const [held, setHeld] = (0, import_react2.useState)(false);
     const grab = (0, import_react2.useRef)(null);
+    const dragged = (0, import_react2.useRef)(false);
     const level = sound ? volume2 : 0;
     const arc = 2 * Math.PI * 13;
     const span = arc * 0.75;
@@ -16729,12 +16730,14 @@
       {
         type: "button",
         className: `pg-dial ${sound ? "is-on" : ""} ${held ? "is-held" : ""}`,
-        role: "slider",
-        "aria-valuemin": 0,
-        "aria-valuemax": 100,
-        "aria-valuenow": Math.round(level * 100),
-        "aria-label": sound ? t.soundOn : t.soundOff,
-        title: sound ? t.soundOn : t.soundOff,
+        role: "button",
+        "aria-pressed": sound,
+        "aria-label": `${sound ? t.soundOn : t.soundOff}${sound ? ` \u2014 ${Math.round(level * 100)}%` : ""}`,
+        title: `${sound ? t.soundOn : t.soundOff}${sound ? ` \u2014 ${Math.round(level * 100)}%` : ""}`,
+        onClick: () => {
+          if (dragged.current) return;
+          onToggle();
+        },
         onPointerDown: (event) => {
           const start2 = { y: event.clientY, from: sound ? volume2 : 0, moved: false };
           grab.current = start2;
@@ -16750,6 +16753,10 @@
             window.removeEventListener("pointercancel", end);
             grab.current = null;
             setHeld(false);
+            dragged.current = true;
+            window.setTimeout(() => {
+              dragged.current = false;
+            }, 0);
             if (!start2.moved) onToggle();
           };
           window.addEventListener("pointermove", move);
@@ -18651,7 +18658,7 @@
       const element = document.getElementById(id);
       if (!element) return;
       tick();
-      window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 6, behavior: "smooth" });
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
       onClose();
     };
     const current = () => {
