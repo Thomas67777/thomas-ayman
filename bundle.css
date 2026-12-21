@@ -8724,6 +8724,31 @@ body:has(.pg-owner-panel) .pg-compass {
 .pg-calm .pg-fmt-bar {
   transition: none;
 }
+.pg-compass:not(.is-on) {
+  visibility: hidden;
+}
+@media (max-width: 899px) {
+  .pg-float {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    inset-inline-start: 14px;
+    bottom: 14px;
+  }
+  .pg-float span {
+    display: none;
+  }
+  .pg-float svg {
+    width: 19px;
+    height: 19px;
+  }
+  .pg-top {
+    inset-inline-end: 14px;
+    bottom: 14px;
+  }
+}
 
 /* src/style.css */
 .th-site {

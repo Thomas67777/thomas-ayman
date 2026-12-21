@@ -19744,6 +19744,7 @@ Thomas \u2014 graphic design and motion
       { id: "contact", label: t.navContact }
     ];
     const [cardClear, setCardClear] = (0, import_react11.useState)(false);
+    const [compassClear, setCompassClear] = (0, import_react11.useState)(false);
     (0, import_react11.useEffect)(() => {
       let frame2 = 0;
       const measure = () => {
@@ -19755,10 +19756,41 @@ Thomas \u2014 graphic design and motion
           if (box.bottom > 8 && box.top < window.innerHeight - 8) inside = true;
         });
         setCardClear((current) => current === inside ? current : inside);
+        const compass = document.querySelector(".pg-compass");
+        let overText = false;
+        if (compass && compass.getBoundingClientRect().width > 0) {
+          const box = compass.getBoundingClientRect();
+          const top = box.top - 58;
+          const spots = [
+            [box.left + box.width / 2, top + box.height * 0.4],
+            [box.left + box.width / 2, top + box.height * 0.8],
+            [box.left + box.width / 2, box.bottom - 10],
+            [box.right - 6, box.bottom - 10]
+          ];
+          for (const [x, y] of spots) {
+            const under = document.elementsFromPoint(x, y);
+            const hit = under.some((node) => {
+              if (compass.contains(node)) return false;
+              const el = node;
+              if (el.closest(".pg-compass")) return false;
+              if (el.closest(".pg-motes, .pg-halo, .pg-grain, .pg-props")) return false;
+              const text = (el.textContent || "").trim();
+              return text.length > 2 && /^(P|H1|H2|H3|H4|LI|A|BUTTON|SPAN|DD|DT|LABEL|BLOCKQUOTE)$/.test(el.tagName);
+            });
+            if (hit) {
+              overText = true;
+              break;
+            }
+          }
+        }
+        setCompassClear((current) => current === overText ? current : overText);
       };
+      let settle = 0;
       const onScroll = () => {
         setScrollY(window.scrollY);
         if (!frame2) frame2 = requestAnimationFrame(measure);
+        window.clearTimeout(settle);
+        settle = window.setTimeout(measure, 620);
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", measure);
@@ -19768,6 +19800,7 @@ Thomas \u2014 graphic design and motion
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", measure);
         if (frame2) cancelAnimationFrame(frame2);
+        window.clearTimeout(settle);
       };
     }, []);
     (0, import_react11.useEffect)(() => {
@@ -19887,7 +19920,7 @@ Thomas \u2014 graphic design and motion
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(About, { lang }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Archive, { lang, calm }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Motes, { count: 110 }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Compass, { lang, show: entered && scrollY > 520, lifted: scrollY > 700 }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Compass, { lang, show: entered && scrollY > 520 && !compassClear, lifted: scrollY > 700 }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Venetians, {}),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Motion, { lang }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Clapper, { lang }),
