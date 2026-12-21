@@ -19676,6 +19676,56 @@ Thomas \u2014 graphic design and motion
   // src/App.tsx
   var import_jsx_runtime13 = __toESM(require_jsx_runtime());
   var MASKED = false;
+  var IGNORE = ".pg-compass, .pg-float, .pg-top, .pg-motes, .pg-halo, .pg-grain, .pg-props, .pg-flow, .pg-press, .pg-world-arrow, .pg-bar, .pg-progress, .pg-rail, .pg-side, .pg-press-ring";
+  var textLines = [];
+  function buildTextLines() {
+    const lines = [];
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const seen = /* @__PURE__ */ new WeakSet();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node) {
+      const data = node.textContent || "";
+      if (data.trim().length > 1) {
+        const host = node.parentElement;
+        if (host && !host.closest(IGNORE) && !seen.has(host)) {
+          const style = getComputedStyle(host);
+          if (style.visibility === "hidden" || style.display === "none" || parseFloat(style.opacity) < 0.1) {
+            seen.add(host);
+          } else {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects()) {
+              if (rect.width < 2 || rect.height < 2) continue;
+              lines.push({ l: rect.left + scrollX, t: rect.top + scrollY, r: rect.right + scrollX, b: rect.bottom + scrollY });
+            }
+          }
+        }
+      }
+      node = walker.nextNode();
+    }
+    textLines = lines;
+  }
+  function overText(control, lift = 0) {
+    if (!control || !textLines.length) return false;
+    const box = control.getBoundingClientRect();
+    if (box.width < 1 || box.height < 1) return false;
+    const top = box.top - lift;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    for (const line of textLines) {
+      const left = line.l - scrollX;
+      const right = line.r - scrollX;
+      const lineTop = line.t - scrollY;
+      const lineBottom = line.b - scrollY;
+      if (right < box.left || left > box.right || lineBottom < top || lineTop > box.bottom) continue;
+      const across = Math.min(box.right, right) - Math.max(box.left, left);
+      const down = Math.min(box.bottom, lineBottom) - Math.max(top, lineTop);
+      if (across > 1.5 && down > 1.5) return true;
+    }
+    return false;
+  }
   var PORTRAITS = [
     { src: print_night_default, mask: null, slot: "main", alt: "Thomas at night in front of a lit tower, looking up" },
     { src: print_green_default, mask: portrait_green_default, slot: "a", alt: "Thomas in a green hoodie" },
@@ -19745,10 +19795,16 @@ Thomas \u2014 graphic design and motion
     ];
     const [cardClear, setCardClear] = (0, import_react11.useState)(false);
     const [compassClear, setCompassClear] = (0, import_react11.useState)(false);
+    const [floatClear, setFloatClear] = (0, import_react11.useState)(false);
+    const [topClear, setTopClear] = (0, import_react11.useState)(false);
+    const restoreCompass = (0, import_react11.useRef)(0);
+    const restoreFloat = (0, import_react11.useRef)(0);
+    const restoreTop = (0, import_react11.useRef)(0);
     (0, import_react11.useEffect)(() => {
       let frame2 = 0;
       const measure = () => {
         frame2 = 0;
+        if (!textLines.length) buildTextLines();
         const guarded = document.querySelectorAll(".pg-world-copy, #contact");
         let inside = false;
         guarded.forEach((node) => {
@@ -19756,51 +19812,60 @@ Thomas \u2014 graphic design and motion
           if (box.bottom > 8 && box.top < window.innerHeight - 8) inside = true;
         });
         setCardClear((current) => current === inside ? current : inside);
-        const compass = document.querySelector(".pg-compass");
-        let overText = false;
-        if (compass && compass.getBoundingClientRect().width > 0) {
-          const box = compass.getBoundingClientRect();
-          const top = box.top - 58;
-          const spots = [
-            [box.left + box.width / 2, top + box.height * 0.4],
-            [box.left + box.width / 2, top + box.height * 0.8],
-            [box.left + box.width / 2, box.bottom - 10],
-            [box.right - 6, box.bottom - 10]
-          ];
-          for (const [x, y] of spots) {
-            const under = document.elementsFromPoint(x, y);
-            const hit = under.some((node) => {
-              if (compass.contains(node)) return false;
-              const el = node;
-              if (el.closest(".pg-compass")) return false;
-              if (el.closest(".pg-motes, .pg-halo, .pg-grain, .pg-props")) return false;
-              const text = (el.textContent || "").trim();
-              return text.length > 2 && /^(P|H1|H2|H3|H4|LI|A|BUTTON|SPAN|DD|DT|LABEL|BLOCKQUOTE)$/.test(el.tagName);
-            });
-            if (hit) {
-              overText = true;
-              break;
-            }
+        const settle = (setter, over, slot) => {
+          if (over) {
+            window.clearTimeout(slot.current);
+            slot.current = 0;
+            setter(true);
+            return;
           }
-        }
-        setCompassClear((current) => current === overText ? current : overText);
+          if (!slot.current) {
+            slot.current = window.setTimeout(() => {
+              slot.current = 0;
+              setter(false);
+            }, 620);
+          }
+        };
+        settle(setCompassClear, overText(document.querySelector(".pg-compass"), 58), restoreCompass);
+        settle(setFloatClear, overText(document.querySelector(".pg-float"), 18), restoreFloat);
+        settle(setTopClear, overText(document.querySelector(".pg-top"), 16), restoreTop);
       };
-      let settle = 0;
+      let settleTimer = 0;
       const onScroll = () => {
         setScrollY(window.scrollY);
         if (!frame2) frame2 = requestAnimationFrame(measure);
-        window.clearTimeout(settle);
-        settle = window.setTimeout(measure, 620);
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          buildTextLines();
+          measure();
+        }, 620);
       };
+      const rebuild = () => {
+        buildTextLines();
+        measure();
+      };
+      let mutation = 0;
+      const watcher = new MutationObserver(() => {
+        window.clearTimeout(mutation);
+        mutation = window.setTimeout(rebuild, 400);
+      });
+      watcher.observe(document.body, { childList: true, subtree: true, characterData: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild).catch(() => {
+      });
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", measure);
+      window.addEventListener("resize", rebuild);
       onScroll();
-      measure();
+      rebuild();
       return () => {
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", measure);
         if (frame2) cancelAnimationFrame(frame2);
-        window.clearTimeout(settle);
+        watcher.disconnect();
+        window.clearTimeout(mutation);
+        window.clearTimeout(settleTimer);
+        window.clearTimeout(restoreCompass.current);
+        window.clearTimeout(restoreFloat.current);
+        window.clearTimeout(restoreTop.current);
       };
     }, []);
     (0, import_react11.useEffect)(() => {
@@ -19945,8 +20010,8 @@ Thomas \u2014 graphic design and motion
           onHelp: () => setHelp(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 && !cardClear }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BackToTop, { lang, show: scrollY > 900 && !cardClear, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 && !cardClear && !floatClear }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BackToTop, { lang, show: scrollY > 900 && !cardClear && !topClear, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
         MobileMenu,
         {
