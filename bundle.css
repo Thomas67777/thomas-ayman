@@ -3975,7 +3975,7 @@ body {
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    color: rgb(246 242 238 / .34);
+    color: rgb(246 242 238 / .72);
     font-family: var(--th-display);
     font-size: 9px;
     letter-spacing: .2em;
@@ -3989,8 +3989,8 @@ body {
     transition: transform 240ms ease, background 240ms ease;
   }
   .pg-rail-label {
-    opacity: 0;
-    transform: translateX(6px);
+    opacity: 1;
+    transform: none;
     transition: opacity 240ms ease, transform 240ms ease;
   }
   .pg-rail:hover .pg-rail-label,

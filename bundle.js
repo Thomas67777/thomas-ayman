@@ -20077,6 +20077,30 @@ Thomas \u2014 graphic design and motion
       }
       setEntered(true);
     };
+    (0, import_react11.useEffect)(() => {
+      if (typeof window === "undefined") return;
+      let tries = 0;
+      let timer = 0;
+      const toRoom = () => {
+        if (!/^#\/?(video|motion)$/.test(window.location.hash)) return;
+        const intro = document.querySelector(".pg-intro");
+        const target = document.getElementById("motion");
+        if (!intro && target) {
+          window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 90);
+          tries = 0;
+          return;
+        }
+        if (tries < 20) {
+          tries += 1;
+          timer = window.setTimeout(toRoom, 200);
+        }
+      };
+      window.addEventListener("hashchange", toRoom);
+      return () => {
+        window.clearTimeout(timer);
+        window.removeEventListener("hashchange", toRoom);
+      };
+    }, []);
     const bootHash = (0, import_react11.useRef)(typeof window === "undefined" ? "" : window.location.hash);
     (0, import_react11.useEffect)(() => {
       if (/^#\/?(video|motion)$/.test(bootHash.current)) {
