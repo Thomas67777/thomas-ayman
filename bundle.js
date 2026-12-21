@@ -17687,7 +17687,6 @@
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-field pg-fmt ${live ? "is-live" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { className: "pg-field-label", htmlFor: id, children: label }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-fmt-box", children: [
-        multiline ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { ...shared, rows, ref }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { ...shared, ref }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "pg-fmt-bar", role: "toolbar", "aria-label": labels.bar, "aria-hidden": !live, children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", tabIndex: live ? 0 : -1, onMouseDown: (event) => event.preventDefault(), onClick: () => apply("title"), "aria-label": labels.title, title: labels.title, children: "Aa" }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", tabIndex: live ? 0 : -1, onMouseDown: (event) => event.preventDefault(), onClick: () => apply("upper"), "aria-label": labels.upper, title: labels.upper, children: "AA" }),
@@ -17699,6 +17698,7 @@
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-fmt-notch", "aria-hidden": "true" })
         ] }),
+        multiline ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { ...shared, rows, ref }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { ...shared, ref }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `pg-fmt-flash ${flash ? "is-on" : ""}`, "aria-hidden": "true" }, flash)
       ] })
     ] });
@@ -19743,11 +19743,32 @@ Thomas \u2014 graphic design and motion
       { id: "process", label: t.navProcess },
       { id: "contact", label: t.navContact }
     ];
+    const [cardClear, setCardClear] = (0, import_react11.useState)(false);
     (0, import_react11.useEffect)(() => {
-      const onScroll = () => setScrollY(window.scrollY);
+      let frame2 = 0;
+      const measure = () => {
+        frame2 = 0;
+        const guarded = document.querySelectorAll(".pg-world-copy, #contact");
+        let inside = false;
+        guarded.forEach((node) => {
+          const box = node.getBoundingClientRect();
+          if (box.bottom > 8 && box.top < window.innerHeight - 8) inside = true;
+        });
+        setCardClear((current) => current === inside ? current : inside);
+      };
+      const onScroll = () => {
+        setScrollY(window.scrollY);
+        if (!frame2) frame2 = requestAnimationFrame(measure);
+      };
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", measure);
       onScroll();
-      return () => window.removeEventListener("scroll", onScroll);
+      measure();
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", measure);
+        if (frame2) cancelAnimationFrame(frame2);
+      };
     }, []);
     (0, import_react11.useEffect)(() => {
       const onKey = (event) => {
@@ -19891,8 +19912,8 @@ Thomas \u2014 graphic design and motion
           onHelp: () => setHelp(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BackToTop, { lang, show: scrollY > 900, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 && !cardClear }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BackToTop, { lang, show: scrollY > 900 && !cardClear, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
         MobileMenu,
         {
