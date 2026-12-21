@@ -18905,8 +18905,7 @@ Made from: ${poster.made}`);
 WhatsApp +20 127 959 5316
 
 ${lines.join("\n")}
-
-Half to start, half on delivery.`);
+`);
         toast("Rate card downloaded");
       } },
       { n: 37, group: "Money", label: "Quote builder", note: "Package, rush, revisions", run: () => {
