@@ -6029,6 +6029,54 @@ body {
     animation: none;
   }
 }
+@media (min-width: 900px) {
+  .pg-motes span {
+    display: block;
+  }
+}
+@media (max-width: 899px) {
+  .pg-motes span:nth-child(n+2) {
+    display: none;
+  }
+}
+.pg-step,
+.pg-deliver-list li,
+.pg-side-card,
+.pg-wallet,
+.pg-pack,
+.pg-share-btn,
+.pg-filter,
+.pg-swatch,
+.pg-stat,
+.pg-tool,
+.pg-world-arrow,
+.pg-qr-card,
+.pg-clip,
+.pg-social,
+.pg-pill,
+.pg-letter,
+.pg-motes span {
+  animation-play-state: paused !important;
+}
+.is-live .pg-step,
+.is-live .pg-deliver-list li,
+.is-live .pg-side-card,
+.is-live .pg-wallet,
+.is-live .pg-pack,
+.is-live .pg-share-btn,
+.is-live .pg-filter,
+.is-live .pg-swatch,
+.is-live .pg-stat,
+.is-live .pg-tool,
+.is-live .pg-world-arrow,
+.is-live .pg-qr-card,
+.is-live .pg-clip,
+.is-live .pg-social,
+.is-live .pg-pill,
+.is-live .pg-letter,
+.is-live .pg-motes span {
+  animation-play-state: running !important;
+}
 
 /* src/style.css */
 .th-site {

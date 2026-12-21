@@ -15646,6 +15646,7 @@
         { keys: "L", what: "Switch between Arabic and English" },
         { keys: "M", what: "Turn the sound on or off" },
         { keys: "P", what: "Print the one-page sheet" },
+        { keys: "T", what: "Open the toolkit" },
         { keys: "?", what: "This list" }
       ]
     },
@@ -15822,6 +15823,7 @@
         { keys: "L", what: "\u064A\u0628\u062F\u0651\u0644 \u0628\u064A\u0646 \u0627\u0644\u0639\u0631\u0628\u064A \u0648\u0627\u0644\u0625\u0646\u062C\u0644\u064A\u0632\u064A" },
         { keys: "M", what: "\u064A\u0634\u063A\u0651\u0644 \u0623\u0648 \u064A\u0642\u0641\u0644 \u0627\u0644\u0635\u0648\u062A" },
         { keys: "P", what: "\u064A\u0637\u0628\u0639 \u0648\u0631\u0642\u0629 \u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0648\u0627\u062D\u062F\u0629" },
+        { keys: "T", what: "\u0627\u0641\u062A\u062D \u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0623\u062F\u0648\u0627\u062A" },
         { keys: "?", what: "\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u062F\u064A" }
       ]
     }
@@ -16345,8 +16347,9 @@
       comp.knee.value = 18;
       comp.ratio.value = 2.4;
       const room = makeRoom(ctx);
+      room.buffer = null;
       space = ctx.createGain();
-      space.gain.value = 0.5;
+      space.gain.value = 0;
       space.connect(room);
       room.connect(tone);
       master.connect(tone);
@@ -16381,25 +16384,23 @@
     gain.gain.setValueAtTime(0, t0);
     gain.gain.linearRampToValueAtTime(level, t0 + Math.min(0.03, length * 0.25));
     gain.gain.exponentialRampToValueAtTime(1e-4, t0 + length);
-    const panner = ctx.createStereoPanner();
-    panner.pan.value = Math.max(-1, Math.min(1, pan));
-    const sheen = ctx.createOscillator();
-    const sheenGain = ctx.createGain();
-    sheen.type = "sine";
-    sheen.frequency.setValueAtTime(freq * 2, t0);
-    sheenGain.gain.setValueAtTime(0, t0);
-    sheenGain.gain.linearRampToValueAtTime(level * 0.16, t0 + Math.min(0.04, length * 0.3));
-    sheenGain.gain.exponentialRampToValueAtTime(1e-4, t0 + length * 0.9);
-    sheen.connect(sheenGain);
-    sheenGain.connect(panner);
-    osc.connect(gain);
-    gain.connect(panner);
-    panner.connect(master);
-    if (space) panner.connect(space);
-    osc.start(t0);
-    sheen.start(t0);
-    osc.stop(t0 + length + 0.05);
-    sheen.stop(t0 + length + 0.05);
+    const sheen = null;
+    if (false) {
+      const sheen2 = ctx.createOscillator();
+      const sheenGain = ctx.createGain();
+      sheen.type = "sine";
+      sheen.frequency.setValueAtTime(freq * 2, t0);
+      sheenGain.gain.setValueAtTime(0, t0);
+      sheenGain.gain.linearRampToValueAtTime(level * 0.16, t0 + Math.min(0.04, length * 0.3));
+      sheenGain.gain.exponentialRampToValueAtTime(1e-4, t0 + length * 0.9);
+      sheen2.connect(sheenGain);
+      sheenGain.connect(panner);
+      osc.connect(gain);
+      gain.connect(master);
+      panner.connect(master);
+      osc.start(t0);
+      osc.stop(t0 + length + 0.05);
+    }
   }
   function breath(from, to, length, level, delay = 0) {
     if (!on || !ctx || !master || !noise) return;
@@ -16415,13 +16416,12 @@
     gain.gain.setValueAtTime(0, t0);
     gain.gain.linearRampToValueAtTime(level, t0 + length * 0.35);
     gain.gain.exponentialRampToValueAtTime(1e-4, t0 + length);
-    const panner = ctx.createStereoPanner();
-    panner.pan.value = delay % 0.1 > 0.05 ? 0.25 : -0.25;
+    const panner2 = ctx.createStereoPanner();
+    panner2.pan.value = delay % 0.1 > 0.05 ? 0.25 : -0.25;
     src.connect(band);
     band.connect(gain);
-    gain.connect(panner);
-    panner.connect(master);
-    if (space) panner.connect(space);
+    gain.connect(master);
+    panner2.connect(master);
     src.start(t0);
     src.stop(t0 + length + 0.05);
   }
@@ -17712,6 +17712,10 @@
       window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 6, behavior: "smooth" });
       onClose();
     };
+    const current = () => {
+      const id = location.hash.match(/p\d{2}/)?.[0];
+      return posters.find((item) => item.id === id) ?? posters[0];
+    };
     const tools = (0, import_react5.useMemo)(() => [
       { n: 1, group: "Go", label: "The archive", note: "Every poster, one world at a time", run: () => go("work") },
       { n: 2, group: "Go", label: "About", note: "The plain-words version", run: () => go("about") },
@@ -17825,7 +17829,7 @@ Thomas \u2014 graphic design and motion`);
         toast("Caption copied");
       } },
       { n: 30, group: "Writing", label: "Alt text for the poster", note: "For screen readers and search", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         await copyText(`${poster.title} \u2014 ${poster.what}`);
         toast("Alt text copied");
       } },
@@ -17838,13 +17842,13 @@ Thomas \u2014 graphic design and motion`);
         toast("Brief copied");
       } },
       { n: 33, group: "Files", label: "Filename for this poster", note: "Consistent, no spaces", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const slug = poster.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         await copyText(`thomas-${slug}-${poster.width}x${poster.height}.jpg`);
         toast("Filename copied");
       } },
       { n: 34, group: "Files", label: "Spec sheet", note: "Size, ratio, materials", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         await copyText(`${poster.title}
 Size: ${poster.width} \xD7 ${poster.height}
 Format: ${poster.format}
@@ -17982,164 +17986,164 @@ BY: Thomas \u2014 graphic design and motion`);
         toast("Toolkit list downloaded");
       } },
       { n: 49, group: "Writing", label: "A post caption, short", note: "One line for a feed post", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         await copyText("" + poster.title + " \u2014 one frame, one idea.");
         toast("Copied");
       } },
       { n: 50, group: "Writing", label: "A story caption", note: "Fits a story sticker", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         await copyText("New work: " + poster.title + ". Swipe up.");
         toast("Copied");
       } },
       { n: 51, group: "Writing", label: "A reply to \u201Chow much?\u201D", note: "Says the price without a fight", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Posters start at 700 EGP, a set at 1,800, motion at 1,500. Tell me the deadline and I will give you an exact number today.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 52, group: "Writing", label: "A \u201Cnot available\u201D reply", note: "Polite, keeps the door open", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "I am booked until the end of the week. If you send the brief now I can start Monday and have it to you in three days.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 53, group: "Writing", label: "A follow-up message", note: "For a quiet client", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Hi \u2014 just checking you saw the frame. If anything needs changing, tell me and I will send a new version today.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 54, group: "Writing", label: "A delivery message", note: "What you send with the files", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Here are the files: the post, the story and the print file. Everything is named so you can find it. Tell me if you need another size.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 55, group: "Writing", label: "A thank-you note", note: "After a job lands", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Thank you \u2014 it was a good one to work on. If you post it, tag me and I will share it.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 56, group: "Writing", label: "Bio, 150 characters", note: "For any profile", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Thomas \u2014 graphic designer and motion editor. I make the poster, then make it move. Egypt, working worldwide.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 57, group: "Writing", label: "Bio, 300 characters", note: "For a site or a pitch", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Thomas is a graphic designer and motion editor working from Egypt. He designs posters, brand graphics and social campaigns, then animates the same frame so the video looks like the poster. Arabic and English.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 58, group: "Writing", label: "A one-line pitch", note: "For a cold message", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "I design posters and then animate them, so one idea works as a still and as a video.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 59, group: "Writing", label: "Arabic caption", note: "For the same poster", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         await copyText("" + (ar ? ar.title : poster.title) + " \u2014 \u062A\u0635\u0645\u064A\u0645 \u0648\u062A\u0646\u0641\u064A\u0630 \u062A\u0648\u0645\u0627\u0633.");
         toast("Copied");
       } },
       { n: 60, group: "Writing", label: "A question set for a new client", note: "Five things to ask", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "What are you selling? Who has to stop and look? What size and where? When do you need it? What is the budget?";
         await copyText(text);
         toast("Copied");
       } },
       { n: 61, group: "Files", label: "A folder name for this job", note: "Date first, then the client", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         await copyText("2026-" + poster.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
         toast("Copied");
       } },
       { n: 62, group: "Files", label: "A file naming rule", note: "The pattern you keep", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "thomas-{client}-{piece}-{width}x{height}-v{n}.jpg";
         await copyText(text);
         toast("Copied");
       } },
       { n: 63, group: "Files", label: "All sizes for one poster", note: "What to export", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "1080\xD71350 (4:5 feed)\n1080\xD71920 (story)\n1080\xD71080 (square)\n1200\xD7628 (link)\n2480\xD73508 (A4 print, 300dpi)";
         await copyText(text);
         toast("Copied");
       } },
       { n: 64, group: "Files", label: "Print checklist", note: "Before it goes to press", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "300dpi \xB7 CMYK \xB7 3mm bleed \xB7 crop marks on \xB7 text as outlines \xB7 black at 40/0/0/100 \xB7 PDF/X-4";
         await copyText(text);
         toast("Copied");
       } },
       { n: 65, group: "Files", label: "Social sizes, 2026", note: "The list you always look up", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Feed 1080\xD71350 \xB7 Story/Reel 1080\xD71920 \xB7 Square 1080\xD71080 \xB7 Profile 400\xD7400 \xB7 Cover 1500\xD7500";
         await copyText(text);
         toast("Copied");
       } },
       { n: 66, group: "Files", label: "A handover note", note: "For the client folder", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "In this folder: the post, the story, the print file with bleed, and the video with and without sound. Editable files on request.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 67, group: "Money", label: "A deposit message", note: "Half to start", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Half to start and half on delivery. Once the deposit lands I put you in the calendar and send the first frame in two days.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 68, group: "Money", label: "A rush surcharge note", note: "When it is needed tomorrow", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Under 48 hours is a rush: plus 35% on the package price.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 69, group: "Money", label: "A revisions rule", note: "So it does not drift", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Two rounds of changes are included. After that each round is 10% of the package price.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 70, group: "Money", label: "A price for a set of three", note: "The usual bundle", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Three posts that look like one family: 1,800 EGP, four to six days.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 71, group: "Money", label: "A retainer line", note: "For a monthly client", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Six posts a month, one video, priority turnaround: 9,000 EGP a month.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 72, group: "Money", label: "A payment reminder", note: "Gentle, second time", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "A small reminder about the balance on this job \u2014 the files are ready and go out as soon as it lands.";
         await copyText(text);
@@ -18158,23 +18162,23 @@ BY: Thomas \u2014 graphic design and motion`);
         go("work");
       } },
       { n: 75, group: "The archive", label: "Copy the poster count", note: "For a message", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "36 posters, 6 cuts, one pair of hands.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 76, group: "The archive", label: "The Arabic title of this poster", note: "Ready to paste", run: async () => {
-        const ar = posterAr[posters[0].id];
-        await copyText(ar ? ar.title : posters[0].title);
+        const ar = posterAr[current().id];
+        await copyText(ar ? ar.title : current().title);
         toast("Copied");
       } },
       { n: 77, group: "The archive", label: "The English title of this poster", note: "Ready to paste", run: async () => {
-        await copyText(posters[0].title);
+        await copyText(current().title);
         toast("Copied");
       } },
       { n: 78, group: "The archive", label: "Its dimensions only", note: "1080 \xD7 1350 style", run: async () => {
-        await copyText(posters[0].width + " \xD7 " + posters[0].height);
+        await copyText(current().width + " \xD7 " + current().height);
         toast("Copied");
       } },
       { n: 79, group: "The page", label: "Turn the streak off", note: "For a quiet look", run: () => {
@@ -18196,14 +18200,14 @@ BY: Thomas \u2014 graphic design and motion`);
         document.querySelector(".pg-site")?.classList.toggle("pg-norail");
       } },
       { n: 85, group: "The page", label: "Copy the page title", note: "For a browser tab", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "THOMAS \u2014 graphic design and motion";
         await copyText(text);
         toast("Copied");
       } },
       { n: 86, group: "The page", label: "Copy the meta description", note: "For a link", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Posters, brand graphics and the edits that move them. Thomas, graphic designer and motion editor, working from Egypt.";
         await copyText(text);
@@ -18244,28 +18248,28 @@ BY: Thomas \u2014 graphic design and motion`);
         toast("Copied");
       } },
       { n: 94, group: "Owner", label: "Copy the WhatsApp number", note: "International form", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "+201279595316";
         await copyText(text);
         toast("Copied");
       } },
       { n: 95, group: "Owner", label: "Copy the Arabic bio", note: "For an Arabic profile", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "\u062A\u0648\u0645\u0627\u0633 \u2014 \u0645\u0635\u0645\u0645 \u062C\u0631\u0627\u0641\u064A\u0643 \u0648\u0645\u0648\u0646\u062A\u064A\u0631 \u0645\u0648\u0634\u0646. \u0623\u0635\u0645\u0651\u0645 \u0627\u0644\u0628\u0648\u0633\u062A\u0631 \u0648\u0628\u0639\u062F\u064A\u0646 \u0623\u062E\u0644\u0651\u064A\u0647 \u064A\u062A\u062D\u0631\u0651\u0643.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 96, group: "Owner", label: "A \u201Cclosed for now\u201D line", note: "When you are full", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "I am not taking new work this week. Send the brief and I will come back to you the moment a slot opens.";
         await copyText(text);
         toast("Copied");
       } },
       { n: 97, group: "Owner", label: "A checklist for a new poster", note: "Before it goes on the wall", run: async () => {
-        const poster = posters[0];
+        const poster = current();
         const ar = posterAr[poster.id];
         const text = "Title \xB7 type \xB7 what it is \xB7 size \xB7 format \xB7 made from \xB7 anything to flag \xB7 file named \xB7 alt text written";
         await copyText(text);
@@ -18279,14 +18283,14 @@ BY: Thomas \u2014 graphic design and motion`);
         toast(document.querySelectorAll(".pg-toolkit-item").length + " tools on this page");
       } },
       { n: 99, group: "Owner", label: "A poster entry, ready to paste", note: "Title, type, size, made from", run: async () => {
-        const p0 = posters[0];
+        const p0 = current();
         await copyText(JSON.stringify({ id: p0.id, title: p0.title, tag: p0.tag, what: p0.what, width: p0.width, height: p0.height, format: p0.format, made: p0.made }, null, 2));
         toast("Entry copied");
       } }
     ], [lang, theme, calm, sound, t.shareCopied, t.savedToast, onClose, onHelp, setTheme, setCalm, setSound2]);
     if (!open2) return null;
     const needle = query.trim().toLowerCase();
-    const shown = needle ? tools.filter((tool) => `${tool.label} ${tool.note} ${tool.group}`.toLowerCase().includes(needle)) : tools;
+    const shown = (needle ? tools.filter((tool) => `${tool.label} ${tool.note} ${tool.group}`.toLowerCase().includes(needle)) : tools).slice().sort((a, b) => a.n - b.n);
     const groups = shown.reduce((acc, tool) => {
       acc[tool.group] = acc[tool.group] ?? [];
       acc[tool.group].push(tool);
@@ -18296,10 +18300,10 @@ BY: Thomas \u2014 graphic design and motion`);
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-title", children: "Toolkit" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pg-toolkit-sub", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-sub", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { dir: "ltr", children: [
             tools.length,
             " tools on this page"
-          ] })
+          ] }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
           menuClose();
@@ -18330,7 +18334,7 @@ BY: Thomas \u2014 graphic design and motion`);
                 tool.run();
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-n", children: String(tool.n).padStart(2, "0") }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-n", dir: "ltr", children: String(tool.n).padStart(2, "0") }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-label", children: tool.label }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-note", children: tool.note })
               ]
@@ -18825,6 +18829,19 @@ Thomas \u2014 graphic design and motion
         image.src = url;
       });
     }, []);
+    const enterSite = async () => {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const image = new Image();
+          image.src = hero_portrait_default;
+          if (typeof image.decode === "function") await image.decode();
+          break;
+        } catch {
+          await new Promise((resolve) => setTimeout(resolve, 260));
+        }
+      }
+      setEntered(true);
+    };
     (0, import_react8.useEffect)(() => {
       document.body.style.overflow = entered ? "" : "hidden";
       return () => {
@@ -18904,7 +18921,9 @@ Thomas \u2014 graphic design and motion
           }
         }
       ),
-      !entered && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Intro, { lang, progress, calm, onDone: () => setEntered(true) })
+      !entered && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Intro, { lang, progress, calm, onDone: () => {
+        enterSite();
+      } })
     ] });
   }
   function PullWord({ text, lang }) {
@@ -18980,6 +18999,15 @@ Thomas \u2014 graphic design and motion
         if (frame) window.cancelAnimationFrame(frame);
       };
     }, []);
+    (0, import_react8.useEffect)(() => {
+      const sections = Array.from(document.querySelectorAll(".pg-site section, .pg-site footer"));
+      if (!sections.length || !("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry2 of entries) entry2.target.classList.toggle("is-live", entry2.isIntersecting);
+      }, { rootMargin: "10% 0px" });
+      sections.forEach((section) => observer.observe(section));
+      return () => observer.disconnect();
+    }, [lang]);
     (0, import_react8.useEffect)(() => {
       const bar = document.querySelector(".pg-progress");
       const media = document.querySelector(".pg-hero-media");
