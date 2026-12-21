@@ -8623,6 +8623,9 @@ body:has(.pg-owner-panel) .pg-compass {
     transform: translate3d(0, var(--sy, 0px), 0) scale(1.02);
   }
 }
+.th-site {
+  overflow: clip !important;
+}
 
 /* src/style.css */
 .th-site {
