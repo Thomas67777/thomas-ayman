@@ -15990,6 +15990,7 @@
 
   // src/ui.tsx
   var import_react3 = __toESM(require_react());
+  var import_jsx_runtime3 = __toESM(require_jsx_runtime());
 
   // src/qr.ts
   var ECC = {
@@ -16894,7 +16895,7 @@
   }
 
   // src/ui.tsx
-  var import_jsx_runtime3 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime4 = __toESM(require_jsx_runtime());
   var push = null;
   function toast(text) {
     if (push) push({ id: Date.now() + Math.random(), text });
@@ -16910,11 +16911,11 @@
         push = null;
       };
     }, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-toasts", role: "status", "aria-live": "polite", children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-toast", children: item.text }, item.id)) });
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-toasts", role: "status", "aria-live": "polite", children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-toast", children: item.text }, item.id)) });
   }
   function QRCode({ text, label }) {
     const matrix = (0, import_react3.useMemo)(() => qrMatrix(text), [text]);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { className: "pg-qr-svg", viewBox: `-2 -2 ${matrix.size + 4} ${matrix.size + 4}`, role: "img", "aria-label": label, shapeRendering: "crispEdges", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: qrPath(matrix), fill: "#08080a" }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("svg", { className: "pg-qr-svg", viewBox: `-2 -2 ${matrix.size + 4} ${matrix.size + 4}`, role: "img", "aria-label": label, shapeRendering: "crispEdges", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: qrPath(matrix), fill: "#08080a" }) });
   }
   function QRCard({ lang }) {
     const t = copy[lang];
@@ -16923,12 +16924,12 @@
     (0, import_react3.useEffect)(() => {
       setUrl(siteUrl());
     }, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-qr-card pg-water", ref: water, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-qr-frame", children: url ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(QRCode, { text: url, label: `${t.qrTitle} \u2014 ${url}` }) : null }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-qr-copy", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-qr-title", children: t.qrTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-qr-body", children: t.qrBody }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-qr-hint", children: t.qrHint })
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pg-qr-card pg-water", ref: water, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-qr-frame", children: url ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(QRCode, { text: url, label: `${t.qrTitle} \u2014 ${url}` }) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pg-qr-copy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pg-qr-title", children: t.qrTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pg-qr-body", children: t.qrBody }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pg-qr-hint", children: t.qrHint })
       ] })
     ] });
   }
@@ -16959,10 +16960,10 @@
       }
     }, [now]);
     const awake = hour >= 10 && hour < 25;
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pg-avail ${awake ? "is-awake" : "is-asleep"}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-avail-dot", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-avail-main", children: t.availTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pg-avail-time", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pg-avail ${awake ? "is-awake" : "is-asleep"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-avail-dot", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-avail-main", children: t.availTitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pg-avail-time", children: [
         t.availClock,
         " ",
         time,
@@ -16974,6 +16975,7 @@
   function ShareRow({ lang, poster }) {
     const t = copy[lang];
     const [busy, setBusy] = (0, import_react3.useState)(false);
+    const [open2, setOpen] = (0, import_react3.useState)(false);
     const copyLink = async () => {
       click();
       const url = poster ? poster.url : siteUrl();
@@ -16998,351 +17000,51 @@
       confirm();
       toast(t.savedToast);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-share", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-share-btn", onClick: copyLink, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M6.4 9.6a2.6 2.6 0 0 0 3.7 0l2.3-2.3a2.6 2.6 0 0 0-3.7-3.7l-.9.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M9.6 6.4a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 0 0 3.7 3.7l.9-.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pg-split ${open2 ? "is-open" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "pg-split-main", onClick: copyLink, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { viewBox: "0 0 16 16", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M6.4 9.6a2.6 2.6 0 0 0 3.7 0l2.3-2.3a2.6 2.6 0 0 0-3.7-3.7l-.9.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M9.6 6.4a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 0 0 3.7 3.7l.9-.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
         ] }) }),
-        poster ? t.linkToPoster : t.shareCopy
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-split-word", children: poster ? t.linkToPoster : t.shareCopy })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-share-btn", onClick: send, disabled: busy, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M8 2v8M8 2L5 5M8 2l3 3", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M3 9v4h10V9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
-        ] }) }),
-        t.shareSend
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-share-btn", onClick: save, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: "8", cy: "6", r: "2.6", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M3.2 13.2c.6-2.4 2.5-3.6 4.8-3.6s4.2 1.2 4.8 3.6", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
-        ] }) }),
-        t.saveContact
-      ] })
-    ] });
-  }
-  function PrintButton({ lang, wide }) {
-    const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: `pg-share-btn ${wide ? "is-wide" : ""}`, onClick: () => {
-      click();
-      window.print();
-    }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M4.5 6V2.5h7V6", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("rect", { x: "2.5", y: "6", width: "11", height: "5.5", rx: "1.2", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M4.5 10.5h7v3h-7z", fill: "none", stroke: "currentColor", strokeWidth: "1.3" })
-      ] }) }),
-      t.printLabel
-    ] });
-  }
-  function Stats({ lang }) {
-    const t = copy[lang];
-    const host = import_react3.default.useRef(null);
-    const [run, setRun] = import_react3.default.useState(false);
-    import_react3.default.useEffect(() => {
-      const element = host.current;
-      if (!element || !("IntersectionObserver" in window)) {
-        setRun(true);
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry2) => entry2.isIntersecting)) {
-          setRun(true);
-          observer.disconnect();
-        }
-      }, { threshold: 0.4 });
-      observer.observe(element);
-      return () => observer.disconnect();
-    }, []);
-    const charset = import_react3.default.useMemo(() => {
-      const seen = /* @__PURE__ */ new Set();
-      for (const stat of t.stats) for (const char of stat.value) if (/[0-9]/.test(char)) seen.add(char);
-      return seen.size ? Array.from(seen).join("") : "0123456789";
-    }, [t.stats]);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { className: "pg-stats", ref: host, children: t.stats.map((stat, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { className: "pg-stat", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-stat-value", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SplitFlap, { value: stat.value, charset, index, run, lang }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-stat-label", children: stat.label })
-    ] }, stat.label)) });
-  }
-  function Process({ lang }) {
-    const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { className: "pg-process", id: "process", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-kicker", children: t.processKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Letters, { text: t.processTitle, lang }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-lede", children: t.processBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ol", { className: "pg-steps", children: t.processSteps.map((step, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { className: "pg-step", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-step-n", "aria-hidden": "true", children: String(index + 1).padStart(2, "0") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { className: "pg-step-title", children: step.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-step-body", children: step.body })
-      ] }, step.title)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-deliver", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-kicker", children: t.deliverKicker }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { className: "pg-h3", children: t.deliverTitle })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { className: "pg-deliver-list", children: t.deliverItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 12 12", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
-          item
-        ] }, item)) })
-      ] })
-    ] }) });
-  }
-  function Palette({ lang, swatches }) {
-    const t = copy[lang];
-    const [picked, setPicked] = (0, import_react3.useState)(null);
-    if (!swatches.length) return null;
-    const pick = async (hex) => {
-      tick();
-      setPicked(hex);
-      const root = document.querySelector(".pg-site");
-      if (root) {
-        root.style.setProperty("--flow-a", hex);
-        root.style.setProperty("--flow-b", hex);
-      }
-      await copyText(hex);
-      toast(`${t.hexCopied} ${hex}`);
-      window.setTimeout(() => setPicked((now) => now === hex ? null : now), 900);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-palette", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-palette-label", children: t.paletteLabel }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-palette-row", children: swatches.map((swatch) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
         "button",
         {
           type: "button",
-          className: `pg-swatch ${picked === swatch.hex ? "is-picked" : ""}`,
-          style: { ["--sw"]: swatch.hex },
-          title: `${swatch.hex} \u2014 ${t.paletteCopy}`,
-          "aria-label": `${swatch.hex} \u2014 ${t.paletteCopy}`,
-          onClick: () => pick(swatch.hex),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-swatch-chip", "aria-hidden": "true" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-pipette", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 16 16", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M10.4 2.6l3 3M9 4l3 3M11.6 6.4l-6 6H3.4v-2.2l6-6", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-swatch-hex", children: swatch.hex })
-          ]
-        },
-        swatch.hex
-      )) })
-    ] });
-  }
-  function ChapterRail({ lang, items }) {
-    const [active, setActive] = (0, import_react3.useState)(items[0]?.id ?? "");
-    (0, import_react3.useEffect)(() => {
-      const elements = items.map((item) => document.getElementById(item.id)).filter((element) => Boolean(element));
-      if (!elements.length || !("IntersectionObserver" in window)) return;
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((entry2) => entry2.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      }, { threshold: [0.18, 0.5], rootMargin: "-20% 0px -30% 0px" });
-      elements.forEach((element) => observer.observe(element));
-      return () => observer.disconnect();
-    }, [items]);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("nav", { className: "pg-rail", "aria-label": lang === "ar" ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062D\u0629" : "Sections", children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { href: `#${item.id}`, className: `pg-rail-item ${active === item.id ? "is-on" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(RailMatrix, { on: active === item.id }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-rail-label", children: item.label })
-    ] }, item.id)) });
-  }
-  function MobileMenu({ lang, open: open2, onClose, items, theme, setTheme, motion, setMotion, sound, setSound: setSound2, onHelp }) {
-    const t = copy[lang];
-    const first = (0, import_react3.useRef)(null);
-    (0, import_react3.useEffect)(() => {
-      if (!open2) return;
-      first.current?.focus();
-      const onKey = (event) => {
-        if (event.key === "Escape") {
-          menuClose();
-          onClose();
-        }
-      };
-      document.addEventListener("keydown", onKey);
-      return () => document.removeEventListener("keydown", onKey);
-    }, [open2, onClose]);
-    if (!open2) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-sheet", role: "dialog", "aria-modal": "true", "aria-label": t.menuLabel, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-sheet-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-sheet-title", children: t.menuLabel }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
-          menuClose();
-          onClose();
-        }, "aria-label": t.closeLabel, children: "\u2715" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("nav", { className: "pg-sheet-nav", children: items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-        "a",
-        {
-          ref: index === 0 ? first : void 0,
-          href: `#${item.id}`,
+          className: "pg-split-toggle",
+          "aria-expanded": open2,
+          "aria-controls": "pg-split-more",
+          "aria-label": lang === "ar" ? "\u0637\u0631\u0642 \u062A\u0627\u0646\u064A\u0629 \u0644\u0644\u0645\u0634\u0627\u0631\u0643\u0629" : "More ways to share",
           onClick: () => {
             tick();
-            onClose();
+            setOpen(!open2);
           },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-sheet-n", children: String(index + 1).padStart(2, "0") }),
-            item.label
-          ]
-        },
-        item.id
-      )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-sheet-rows", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
-          themeShift(theme === "dark");
-          setTheme(theme === "dark" ? "light" : "dark");
-        }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-            t.themeDark,
-            " / ",
-            t.themeLight
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: theme === "dark" ? t.themeDark : t.themeLight })
+          children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("svg", { viewBox: "0 0 12 12", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M2.5 4.5L6 8l3.5-3.5", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round" }) })
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pg-split-more", id: "pg-split-more", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", onClick: send, disabled: busy, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { viewBox: "0 0 16 16", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M8 2v8M8 2L5 5M8 2l3 3", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M3 9v4h10V9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
+          ] }) }),
+          t.shareSend
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
-          tick();
-          setMotion(motion === "full" ? "calm" : "full");
-        }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-            t.motionFull,
-            " / ",
-            t.motionCalm
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: motion === "full" ? t.motionFull : t.motionCalm })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
-          setSound2(!sound);
-        }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t.soundLabel }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: sound ? t.soundOn : t.soundOff })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
-          tick();
-          onHelp();
-        }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t.helpTitle }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "?" })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", onClick: save, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { viewBox: "0 0 16 16", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: "8", cy: "6", r: "2.6", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M3.2 13.2c.6-2.4 2.5-3.6 4.8-3.6s4.2 1.2 4.8 3.6", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
+          ] }) }),
+          t.saveContact
         ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-sheet-foot", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ShareRow, { lang }) })
+      ] })
     ] });
   }
-  function HelpOverlay({ lang, open: open2, onClose }) {
-    const t = copy[lang];
-    const closeRef = (0, import_react3.useRef)(null);
-    (0, import_react3.useEffect)(() => {
-      if (!open2) return;
-      closeRef.current?.focus();
-      const onKey = (event) => {
-        if (event.key === "Escape") onClose();
-      };
-      document.addEventListener("keydown", onKey);
-      return () => document.removeEventListener("keydown", onKey);
-    }, [open2, onClose]);
-    if (!open2) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-modal", role: "dialog", "aria-modal": "true", "aria-label": t.helpTitle, onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-modal-card", onClick: (event) => event.stopPropagation(), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-modal-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-modal-title", children: t.helpTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { ref: closeRef, type: "button", className: "pg-sheet-close", onClick: onClose, "aria-label": t.closeLabel, children: "\u2715" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dl", { className: "pg-keys", children: t.shortcuts.map((shortcut) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dt", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("kbd", { children: shortcut.keys }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("dd", { children: shortcut.what })
-      ] }, shortcut.keys)) })
-    ] }) });
-  }
-  function FloatingWhatsApp({ lang, show }) {
-    const t = copy[lang];
-    const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-      "a",
-      {
-        className: `pg-float ${show ? "is-on" : ""}`,
-        href: `https://wa.me/201279595316?text=${encodeURIComponent(message)}`,
-        target: "_blank",
-        rel: "noreferrer",
-        onClick: soundWhatsApp,
-        "aria-label": t.contactCta,
-        tabIndex: show ? 0 : -1,
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M12 3.2a8.6 8.6 0 0 0-7.3 13.1L3.4 21l4.9-1.3A8.6 8.6 0 1 0 12 3.2z", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M9 8.6c.4-.9 1-.9 1.3 0l.5 1.2-.8.9c.6 1.3 1.6 2.2 2.9 2.8l.9-.8 1.2.5c.9.4.9 1 0 1.4-1 .5-2.3.3-3.7-.6-1.5-1-2.6-2.4-3.1-4-.2-.6-.1-1.1.3-1.4z", fill: "currentColor" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t.ctaWhats })
-        ]
-      }
-    );
-  }
-  function BackToTop({ lang, show, progress }) {
-    const t = copy[lang];
-    const circumference = 2 * Math.PI * 15;
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-      "button",
-      {
-        type: "button",
-        className: `pg-top ${show ? "is-on" : ""}`,
-        onClick: () => {
-          tick();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        },
-        "aria-label": lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
-        title: lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
-        tabIndex: show ? 0 : -1,
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 36 36", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: "18", cy: "18", r: "15", fill: "none", stroke: "rgb(255 255 255 / .18)", strokeWidth: "1.4" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-              "circle",
-              {
-                cx: "18",
-                cy: "18",
-                r: "15",
-                fill: "none",
-                stroke: "currentColor",
-                strokeWidth: "1.4",
-                strokeDasharray: circumference,
-                strokeDashoffset: circumference * (1 - Math.max(0, Math.min(1, progress))),
-                transform: "rotate(-90 18 18)",
-                strokeLinecap: "round"
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-top-arrow", "aria-hidden": "true", children: "\u2191" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-sr", children: t.scroll })
-        ]
-      }
-    );
-  }
-  function useGlass(hostRef, index, selector = "[data-glass]") {
-    const [style, setStyle] = (0, import_react3.useState)({ opacity: 0 });
-    (0, import_react3.useEffect)(() => {
-      const host = hostRef.current;
-      if (!host) return;
-      const place = () => {
-        const items = host.querySelectorAll(selector);
-        const target = items[index];
-        if (!target) {
-          setStyle({ opacity: 0 });
-          return;
-        }
-        setStyle({
-          opacity: 1,
-          width: target.offsetWidth,
-          height: target.offsetHeight,
-          transform: `translate(${target.offsetLeft}px, ${target.offsetTop}px)`
-        });
-      };
-      place();
-      const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
-      observer?.observe(host);
-      window.addEventListener("resize", place);
-      return () => {
-        observer?.disconnect();
-        window.removeEventListener("resize", place);
-      };
-    }, [hostRef, index, selector]);
-    return style;
-  }
   function SideProgress({ progress }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-side", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "pg-side-track", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-side-fill", style: { transform: `scaleY(${Math.max(0.02, Math.min(1, progress))})` } }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-side-streak" })
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-side", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pg-side-track", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-side-fill", style: { transform: `scaleY(${Math.max(0.02, Math.min(1, progress))})` } }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-side-streak" })
     ] }) });
   }
   function Motes({ count = 54 }) {
@@ -17354,7 +17056,7 @@
       delay: -(index * 1.37 % 18),
       duration: 16 + index * 3.1 % 14
     })), [count]);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-motes", "aria-hidden": "true", children: items.map((mote) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-motes", "aria-hidden": "true", children: items.map((mote) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
       "span",
       {
         style: {
@@ -17370,8 +17072,8 @@
     )) });
   }
   function Letters({ text, lang }) {
-    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: text });
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-letter", style: { ["--i"]: index }, "aria-hidden": "true", children: char === " " ? "\xA0" : char }, index)) });
+    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: text });
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-letter", style: { ["--i"]: index }, "aria-hidden": "true", children: char === " " ? "\xA0" : char }, index)) });
   }
   function useWater(strength = 1) {
     const ref = (0, import_react3.useRef)(null);
@@ -17410,10 +17112,327 @@
     }, [strength]);
     return ref;
   }
+  function PrintButton({ lang, wide }) {
+    const t = copy[lang];
+    return (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: `pg-share-btn ${wide ? "is-wide" : ""}`, onClick: () => {
+      click();
+      window.print();
+    }, children: [
+      (0, import_jsx_runtime3.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", children: [
+        (0, import_jsx_runtime3.jsx)("path", { d: "M4.5 6V2.5h7V6", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
+        (0, import_jsx_runtime3.jsx)("rect", { x: "2.5", y: "6", width: "11", height: "5.5", rx: "1.2", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
+        (0, import_jsx_runtime3.jsx)("path", { d: "M4.5 10.5h7v3h-7z", fill: "none", stroke: "currentColor", strokeWidth: "1.3" })
+      ] }) }),
+      t.printLabel
+    ] });
+  }
+  function Stats({ lang }) {
+    const t = copy[lang];
+    const host = import_react3.default.useRef(null);
+    const [run, setRun] = import_react3.default.useState(false);
+    import_react3.default.useEffect(() => {
+      const element = host.current;
+      if (!element || !("IntersectionObserver" in window)) {
+        setRun(true);
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry2) => entry2.isIntersecting)) {
+          setRun(true);
+          observer.disconnect();
+        }
+      }, { threshold: 0.4 });
+      observer.observe(element);
+      return () => observer.disconnect();
+    }, []);
+    const charset = import_react3.default.useMemo(() => {
+      const seen = /* @__PURE__ */ new Set();
+      for (const stat of t.stats) for (const char of stat.value) if (/[0-9]/.test(char)) seen.add(char);
+      return seen.size ? Array.from(seen).join("") : "0123456789";
+    }, [t.stats]);
+    return (0, import_jsx_runtime3.jsx)("ul", { className: "pg-stats", ref: host, children: t.stats.map((stat, index) => (0, import_jsx_runtime3.jsxs)("li", { className: "pg-stat", children: [
+      (0, import_jsx_runtime3.jsx)("span", { className: "pg-stat-value", children: (0, import_jsx_runtime3.jsx)(SplitFlap, { value: stat.value, charset, index, run, lang }) }),
+      (0, import_jsx_runtime3.jsx)("span", { className: "pg-stat-label", children: stat.label })
+    ] }, stat.label)) });
+  }
+  function Process({ lang }) {
+    const t = copy[lang];
+    return (0, import_jsx_runtime3.jsx)("section", { className: "pg-process", id: "process", children: (0, import_jsx_runtime3.jsxs)("div", { className: "pg-wrap", children: [
+      (0, import_jsx_runtime3.jsx)("p", { className: "pg-kicker", children: t.processKicker }),
+      (0, import_jsx_runtime3.jsx)("h2", { className: "pg-h2", children: (0, import_jsx_runtime3.jsx)(Letters, { text: t.processTitle, lang }) }),
+      (0, import_jsx_runtime3.jsx)("p", { className: "pg-lede", children: t.processBody }),
+      (0, import_jsx_runtime3.jsx)("ol", { className: "pg-steps", children: t.processSteps.map((step, index) => (0, import_jsx_runtime3.jsxs)("li", { className: "pg-step", children: [
+        (0, import_jsx_runtime3.jsx)("span", { className: "pg-step-n", "aria-hidden": "true", children: String(index + 1).padStart(2, "0") }),
+        (0, import_jsx_runtime3.jsx)("h3", { className: "pg-step-title", children: step.title }),
+        (0, import_jsx_runtime3.jsx)("p", { className: "pg-step-body", children: step.body })
+      ] }, step.title)) }),
+      (0, import_jsx_runtime3.jsxs)("div", { className: "pg-deliver", children: [
+        (0, import_jsx_runtime3.jsxs)("div", { children: [
+          (0, import_jsx_runtime3.jsx)("p", { className: "pg-kicker", children: t.deliverKicker }),
+          (0, import_jsx_runtime3.jsx)("h3", { className: "pg-h3", children: t.deliverTitle })
+        ] }),
+        (0, import_jsx_runtime3.jsx)("ul", { className: "pg-deliver-list", children: t.deliverItems.map((item) => (0, import_jsx_runtime3.jsxs)("li", { children: [
+          (0, import_jsx_runtime3.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 12 12", children: (0, import_jsx_runtime3.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+          item
+        ] }, item)) })
+      ] })
+    ] }) });
+  }
+  function Palette({ lang, swatches }) {
+    const t = copy[lang];
+    const [picked, setPicked] = import_react3.default.useState(null);
+    if (!swatches.length) return null;
+    const pick = async (hex) => {
+      tick();
+      setPicked(hex);
+      const root = document.querySelector(".pg-site");
+      if (root) {
+        root.style.setProperty("--flow-a", hex);
+        root.style.setProperty("--flow-b", hex);
+      }
+      await copyText(hex);
+      toast(`${t.hexCopied} ${hex}`);
+      window.setTimeout(() => setPicked((now) => now === hex ? null : now), 900);
+    };
+    return (0, import_jsx_runtime3.jsxs)("div", { className: "pg-palette", children: [
+      (0, import_jsx_runtime3.jsx)("span", { className: "pg-palette-label", children: t.paletteLabel }),
+      (0, import_jsx_runtime3.jsx)("div", { className: "pg-palette-row", children: swatches.map((swatch) => (0, import_jsx_runtime3.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: `pg-swatch ${picked === swatch.hex ? "is-picked" : ""}`,
+          style: { ["--sw"]: swatch.hex },
+          title: `${swatch.hex} \u2014 ${t.paletteCopy}`,
+          "aria-label": `${swatch.hex} \u2014 ${t.paletteCopy}`,
+          onClick: () => pick(swatch.hex),
+          children: [
+            (0, import_jsx_runtime3.jsx)("span", { className: "pg-swatch-chip", "aria-hidden": "true" }),
+            (0, import_jsx_runtime3.jsx)("span", { className: "pg-pipette", "aria-hidden": "true", children: (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 16 16", children: (0, import_jsx_runtime3.jsx)("path", { d: "M10.4 2.6l3 3M9 4l3 3M11.6 6.4l-6 6H3.4v-2.2l6-6", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+            (0, import_jsx_runtime3.jsx)("span", { className: "pg-swatch-hex", children: swatch.hex })
+          ]
+        },
+        swatch.hex
+      )) })
+    ] });
+  }
+  function ChapterRail({ lang, items }) {
+    const [active, setActive] = import_react3.default.useState(items[0]?.id ?? "");
+    import_react3.default.useEffect(() => {
+      const elements = items.map((item) => document.getElementById(item.id)).filter((element) => Boolean(element));
+      if (!elements.length || !("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry2) => entry2.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      }, { threshold: [0.18, 0.5], rootMargin: "-20% 0px -30% 0px" });
+      elements.forEach((element) => observer.observe(element));
+      return () => observer.disconnect();
+    }, [items]);
+    return (0, import_jsx_runtime3.jsx)("nav", { className: "pg-rail", "aria-label": lang === "ar" ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062D\u0629" : "Sections", children: items.map((item) => (0, import_jsx_runtime3.jsxs)("a", { href: `#${item.id}`, className: `pg-rail-item ${active === item.id ? "is-on" : ""}`, children: [
+      (0, import_jsx_runtime3.jsx)(RailMatrix, { on: active === item.id }),
+      (0, import_jsx_runtime3.jsx)("span", { className: "pg-rail-label", children: item.label })
+    ] }, item.id)) });
+  }
+  function MobileMenu({ lang, open: open2, onClose, items, theme, setTheme, motion, setMotion, sound, setSound: setSound2, onHelp }) {
+    const t = copy[lang];
+    const first = import_react3.default.useRef(null);
+    import_react3.default.useEffect(() => {
+      if (!open2) return;
+      first.current?.focus();
+      const onKey = (event) => {
+        if (event.key === "Escape") {
+          menuClose();
+          onClose();
+        }
+      };
+      document.addEventListener("keydown", onKey);
+      return () => document.removeEventListener("keydown", onKey);
+    }, [open2, onClose]);
+    if (!open2) return null;
+    return (0, import_jsx_runtime3.jsxs)("div", { className: "pg-sheet", role: "dialog", "aria-modal": "true", "aria-label": t.menuLabel, children: [
+      (0, import_jsx_runtime3.jsxs)("div", { className: "pg-sheet-head", children: [
+        (0, import_jsx_runtime3.jsx)("span", { className: "pg-sheet-title", children: t.menuLabel }),
+        (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
+          menuClose();
+          onClose();
+        }, "aria-label": t.closeLabel, children: "\u2715" })
+      ] }),
+      (0, import_jsx_runtime3.jsx)("nav", { className: "pg-sheet-nav", children: items.map((item, index) => (0, import_jsx_runtime3.jsxs)(
+        "a",
+        {
+          ref: index === 0 ? first : void 0,
+          href: `#${item.id}`,
+          onClick: () => {
+            tick();
+            onClose();
+          },
+          children: [
+            (0, import_jsx_runtime3.jsx)("span", { className: "pg-sheet-n", children: String(index + 1).padStart(2, "0") }),
+            item.label
+          ]
+        },
+        item.id
+      )) }),
+      (0, import_jsx_runtime3.jsxs)("div", { className: "pg-sheet-rows", children: [
+        (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
+          themeShift(theme === "dark");
+          setTheme(theme === "dark" ? "light" : "dark");
+        }, children: [
+          (0, import_jsx_runtime3.jsxs)("span", { children: [
+            t.themeDark,
+            " / ",
+            t.themeLight
+          ] }),
+          (0, import_jsx_runtime3.jsx)("b", { children: theme === "dark" ? t.themeDark : t.themeLight })
+        ] }),
+        (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
+          tick();
+          setMotion(motion === "full" ? "calm" : "full");
+        }, children: [
+          (0, import_jsx_runtime3.jsxs)("span", { children: [
+            t.motionFull,
+            " / ",
+            t.motionCalm
+          ] }),
+          (0, import_jsx_runtime3.jsx)("b", { children: motion === "full" ? t.motionFull : t.motionCalm })
+        ] }),
+        (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
+          setSound2(!sound);
+        }, children: [
+          (0, import_jsx_runtime3.jsx)("span", { children: t.soundLabel }),
+          (0, import_jsx_runtime3.jsx)("b", { children: sound ? t.soundOn : t.soundOff })
+        ] }),
+        (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
+          tick();
+          onHelp();
+        }, children: [
+          (0, import_jsx_runtime3.jsx)("span", { children: t.helpTitle }),
+          (0, import_jsx_runtime3.jsx)("b", { children: "?" })
+        ] })
+      ] }),
+      (0, import_jsx_runtime3.jsx)("div", { className: "pg-sheet-foot", children: (0, import_jsx_runtime3.jsx)(ShareRow, { lang }) })
+    ] });
+  }
+  function HelpOverlay({ lang, open: open2, onClose }) {
+    const t = copy[lang];
+    const closeRef = import_react3.default.useRef(null);
+    import_react3.default.useEffect(() => {
+      if (!open2) return;
+      closeRef.current?.focus();
+      const onKey = (event) => {
+        if (event.key === "Escape") onClose();
+      };
+      document.addEventListener("keydown", onKey);
+      return () => document.removeEventListener("keydown", onKey);
+    }, [open2, onClose]);
+    if (!open2) return null;
+    return (0, import_jsx_runtime3.jsx)("div", { className: "pg-modal", role: "dialog", "aria-modal": "true", "aria-label": t.helpTitle, onClick: onClose, children: (0, import_jsx_runtime3.jsxs)("div", { className: "pg-modal-card", onClick: (event) => event.stopPropagation(), children: [
+      (0, import_jsx_runtime3.jsxs)("div", { className: "pg-modal-head", children: [
+        (0, import_jsx_runtime3.jsx)("span", { className: "pg-modal-title", children: t.helpTitle }),
+        (0, import_jsx_runtime3.jsx)("button", { ref: closeRef, type: "button", className: "pg-sheet-close", onClick: onClose, "aria-label": t.closeLabel, children: "\u2715" })
+      ] }),
+      (0, import_jsx_runtime3.jsx)("dl", { className: "pg-keys", children: t.shortcuts.map((shortcut) => (0, import_jsx_runtime3.jsxs)("div", { children: [
+        (0, import_jsx_runtime3.jsx)("dt", { children: (0, import_jsx_runtime3.jsx)("kbd", { children: shortcut.keys }) }),
+        (0, import_jsx_runtime3.jsx)("dd", { children: shortcut.what })
+      ] }, shortcut.keys)) })
+    ] }) });
+  }
+  function FloatingWhatsApp({ lang, show }) {
+    const t = copy[lang];
+    const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
+    return (0, import_jsx_runtime3.jsxs)(
+      "a",
+      {
+        className: `pg-float ${show ? "is-on" : ""}`,
+        href: `https://wa.me/201279595316?text=${encodeURIComponent(message)}`,
+        target: "_blank",
+        rel: "noreferrer",
+        onClick: soundWhatsApp,
+        "aria-label": t.contactCta,
+        tabIndex: show ? 0 : -1,
+        children: [
+          (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
+            (0, import_jsx_runtime3.jsx)("path", { d: "M12 3.2a8.6 8.6 0 0 0-7.3 13.1L3.4 21l4.9-1.3A8.6 8.6 0 1 0 12 3.2z", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+            (0, import_jsx_runtime3.jsx)("path", { d: "M9 8.6c.4-.9 1-.9 1.3 0l.5 1.2-.8.9c.6 1.3 1.6 2.2 2.9 2.8l.9-.8 1.2.5c.9.4.9 1 0 1.4-1 .5-2.3.3-3.7-.6-1.5-1-2.6-2.4-3.1-4-.2-.6-.1-1.1.3-1.4z", fill: "currentColor" })
+          ] }),
+          (0, import_jsx_runtime3.jsx)("span", { children: t.ctaWhats })
+        ]
+      }
+    );
+  }
+  function BackToTop({ lang, show, progress }) {
+    const t = copy[lang];
+    const circumference = 2 * Math.PI * 15;
+    return (0, import_jsx_runtime3.jsxs)(
+      "button",
+      {
+        type: "button",
+        className: `pg-top ${show ? "is-on" : ""}`,
+        onClick: () => {
+          tick();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        "aria-label": lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
+        title: lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
+        tabIndex: show ? 0 : -1,
+        children: [
+          (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 36 36", "aria-hidden": "true", children: [
+            (0, import_jsx_runtime3.jsx)("circle", { cx: "18", cy: "18", r: "15", fill: "none", stroke: "rgb(255 255 255 / .18)", strokeWidth: "1.4" }),
+            (0, import_jsx_runtime3.jsx)(
+              "circle",
+              {
+                cx: "18",
+                cy: "18",
+                r: "15",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: "1.4",
+                strokeDasharray: circumference,
+                strokeDashoffset: circumference * (1 - Math.max(0, Math.min(1, progress))),
+                transform: "rotate(-90 18 18)",
+                strokeLinecap: "round"
+              }
+            )
+          ] }),
+          (0, import_jsx_runtime3.jsx)("span", { className: "pg-top-arrow", "aria-hidden": "true", children: "\u2191" }),
+          (0, import_jsx_runtime3.jsx)("span", { className: "pg-sr", children: t.scroll })
+        ]
+      }
+    );
+  }
+  function useGlass(hostRef, index, selector = "[data-glass]") {
+    const [style, setStyle] = import_react3.default.useState({ opacity: 0 });
+    import_react3.default.useEffect(() => {
+      const host = hostRef.current;
+      if (!host) return;
+      const place = () => {
+        const items = host.querySelectorAll(selector);
+        const target = items[index];
+        if (!target) {
+          setStyle({ opacity: 0 });
+          return;
+        }
+        setStyle({
+          opacity: 1,
+          width: target.offsetWidth,
+          height: target.offsetHeight,
+          transform: `translate(${target.offsetLeft}px, ${target.offsetTop}px)`
+        });
+      };
+      place();
+      const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+      observer?.observe(host);
+      window.addEventListener("resize", place);
+      return () => {
+        observer?.disconnect();
+        window.removeEventListener("resize", place);
+      };
+    }, [hostRef, index, selector]);
+    return style;
+  }
 
   // src/morph.tsx
   var import_react4 = __toESM(require_react());
-  var import_jsx_runtime4 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime());
   function still2() {
     if (typeof window === "undefined") return false;
     const calm = document.documentElement.classList.contains("pg-calm");
@@ -17438,9 +17457,9 @@
       }
     };
     (0, import_react4.useEffect)(() => () => window.clearTimeout(timer.current), []);
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: `pg-morph ${className} is-${state}`, onClick: run, "aria-live": "polite", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-morph-words", children: state === "failed" ? label : label }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-morph-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("svg", { viewBox: "0 0 24 24", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M5 12.5l4.5 4.5L19 7.5", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: `pg-morph ${className} is-${state}`, onClick: run, "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-morph-words", children: state === "failed" ? label : label }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-morph-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 24 24", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M5 12.5l4.5 4.5L19 7.5", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }) }) })
     ] });
   }
   function SlideToConfirm({ label, onConfirm }) {
@@ -17471,10 +17490,10 @@
         place(0);
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: `pg-slide ${done ? "is-done" : ""}`, ref: trackRef, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-slide-label", children: done ? "\u2713" : label }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-slide-fill", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `pg-slide ${done ? "is-done" : ""}`, ref: trackRef, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-slide-label", children: done ? "\u2713" : label }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-slide-fill", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
         "span",
         {
           className: "pg-slide-knob",
@@ -17507,7 +17526,7 @@
               window.setTimeout(onConfirm, 260);
             }
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
+          children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
         }
       )
     ] });
@@ -17522,16 +17541,16 @@
       setFloat(delta > 0 ? "up" : "down");
       window.setTimeout(() => setFloat(null), 620);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "pg-stepper", "aria-label": label, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => bump(-1), "aria-label": `${label} less`, children: "\u2212" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-stepper-value", "aria-live": "polite", children: value }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => bump(1), "aria-label": `${label} more`, children: "+" }),
-      float && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: `pg-stepper-float is-${float}`, "aria-hidden": "true", children: float === "up" ? "+1" : "\u22121" })
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-stepper", "aria-label": label, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", onClick: () => bump(-1), "aria-label": `${label} less`, children: "\u2212" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-stepper-value", "aria-live": "polite", children: value }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", onClick: () => bump(1), "aria-label": `${label} more`, children: "+" }),
+      float && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `pg-stepper-float is-${float}`, "aria-hidden": "true", children: float === "up" ? "+1" : "\u22121" })
     ] });
   }
 
   // src/Posters.tsx
-  var import_jsx_runtime5 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime());
   var MATERIAL = {
     Identity: "grid",
     Social: "smoke",
@@ -17707,22 +17726,22 @@
     const posterUrl = siteUrl(`#/work/${poster.id}`);
     const body = (id) => {
       const text = readPoster(lang, id);
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-world-tag", children: text.tag }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "pg-world-name", children: text.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-world-what", children: text.what }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pg-world-spec", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-world-tag", children: text.tag }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "pg-world-name", children: text.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-world-what", children: text.what }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "pg-world-spec", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
             t.size,
             " ",
             lang === "ar" ? toArabicDigits(text.poster.width) : text.poster.width,
             " \xD7 ",
             lang === "ar" ? toArabicDigits(text.poster.height) : text.poster.height
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: text.format }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: text.made })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: text.format }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: text.made })
         ] }),
-        text.note && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-world-note", children: text.note })
+        text.note && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-world-note", children: text.note })
       ] });
     };
     const [box, setBox] = (0, import_react5.useState)(null);
@@ -17765,7 +17784,7 @@
       setFamily("all");
       setQuery("");
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
       "section",
       {
         className: "th-worlds pg-worlds",
@@ -17792,28 +17811,28 @@
           drag.current = null;
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "th-worlds-bgs", "aria-hidden": "true", children: [
-            previousPoster && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `th-world-bg is-out th-mat-${MATERIAL[previousPoster.tag] ?? "grid"}`, style: layerStyle(previousPoster.id) }, `bg-${previousPoster.id}`),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: `th-world-bg is-in th-mat-${MATERIAL[poster.tag] ?? "grid"}`, style: layerStyle(poster.id) }, `bg-${poster.id}`)
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "th-worlds-bgs", "aria-hidden": "true", children: [
+            previousPoster && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: `th-world-bg is-out th-mat-${MATERIAL[previousPoster.tag] ?? "grid"}`, style: layerStyle(previousPoster.id) }, `bg-${previousPoster.id}`),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: `th-world-bg is-in th-mat-${MATERIAL[poster.tag] ?? "grid"}`, style: layerStyle(poster.id) }, `bg-${poster.id}`)
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-world-word", "aria-hidden": "true", children: t.archiveWord }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-world-ghost", "aria-hidden": "true", children: count }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-worlds-inner", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-worlds-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-worlds-kicker", children: t.archiveKicker }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pg-worlds-count", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: count }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-world-word", "aria-hidden": "true", children: t.archiveWord }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-world-ghost", "aria-hidden": "true", children: count }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-worlds-inner", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-worlds-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-worlds-kicker", children: t.archiveKicker }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "pg-worlds-count", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: count }),
                 " ",
                 t.ofLabel,
                 " ",
                 total
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-world-tools", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-filters", role: "group", "aria-label": t.filterLabel, ref: tagsRef, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-glass", style: tagGlass, "aria-hidden": "true" }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", "data-glass": true, className: `pg-filter ${tag === "all" && family === "all" && !query ? "is-on" : ""}`, onClick: reset, children: t.filterAll }),
-                tags.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-world-tools", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-filters", role: "group", "aria-label": t.filterLabel, ref: tagsRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-glass", style: tagGlass, "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", "data-glass": true, className: `pg-filter ${tag === "all" && family === "all" && !query ? "is-on" : ""}`, onClick: reset, children: t.filterAll }),
+                tags.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
@@ -17829,13 +17848,13 @@
                   item
                 ))
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-filters pg-filters-colour", role: "group", "aria-label": t.colourLabel, ref: coloursRef, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-glass", style: colourGlass, "aria-hidden": "true" }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", "data-glass": true, className: `pg-filter pg-filter-colour ${family === "all" ? "is-on" : ""}`, onClick: () => {
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-filters pg-filters-colour", role: "group", "aria-label": t.colourLabel, ref: coloursRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-glass", style: colourGlass, "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", "data-glass": true, className: `pg-filter pg-filter-colour ${family === "all" ? "is-on" : ""}`, onClick: () => {
                   tick();
                   setFamily("all");
                 }, children: t.filterAll }),
-                ["warm", "cool", "neutral", "dark"].map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+                ["warm", "cool", "neutral", "dark"].map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                   "button",
                   {
                     type: "button",
@@ -17847,20 +17866,20 @@
                       setFamily(family === item ? "all" : item);
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-filter-dot", "aria-hidden": "true" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-filter-dot", "aria-hidden": "true" }),
                       t[`colour${item[0].toUpperCase()}${item.slice(1)}`]
                     ]
                   },
                   item
                 ))
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-search", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-sr", children: t.searchLabel }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("circle", { cx: "7", cy: "7", r: "4.2", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M10.2 10.2L14 14", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-search", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-sr", children: t.searchLabel }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("circle", { cx: "7", cy: "7", r: "4.2", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M10.2 10.2L14 14", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "input",
                   {
                     ref: searchRef,
@@ -17874,19 +17893,19 @@
                     "aria-label": t.searchLabel
                   }
                 ),
-                query && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-search-clear", onClick: () => {
+                query && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-search-clear", onClick: () => {
                   setQuery("");
                   searchRef.current?.focus();
                 }, "aria-label": t.clearFilters, children: "\u2715" })
               ] })
             ] }),
-            !visible.length && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-empty", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: t.noResults }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: reset, children: t.clearFilters })
+            !visible.length && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-empty", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: t.noResults }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-share-btn", onClick: reset, children: t.clearFilters })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `pg-world-stage pg-water ${direction > 0 ? "is-fwd" : "is-back"} ${calm ? "is-calm" : ""}`, ref: stageWater, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { className: "pg-world-bloom", src: poster.src, alt: "", "aria-hidden": "true" }, `bloom-${poster.id}`),
-              deck.map((item, depth) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-world-stage pg-water ${direction > 0 ? "is-fwd" : "is-back"} ${calm ? "is-calm" : ""}`, ref: stageWater, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { className: "pg-world-bloom", src: poster.src, alt: "", "aria-hidden": "true" }, `bloom-${poster.id}`),
+              deck.map((item, depth) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                 "img",
                 {
                   className: `pg-deck-img is-${depth}`,
@@ -17901,8 +17920,8 @@
                 },
                 `deck-${poster.id}-${depth}`
               )),
-              previousPoster && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { className: "pg-world-img is-out", src: previousPoster.src, width: previousPoster.width, height: previousPoster.height, alt: "", "aria-hidden": "true" }, `img-${previousPoster.id}`),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              previousPoster && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { className: "pg-world-img is-out", src: previousPoster.src, width: previousPoster.width, height: previousPoster.height, alt: "", "aria-hidden": "true" }, `img-${previousPoster.id}`),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                 "img",
                 {
                   className: "pg-world-img is-in",
@@ -17918,24 +17937,24 @@
                 },
                 `img-${poster.id}`
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-world-wipe", "aria-hidden": "true" }, `wipe-${poster.id}`),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { className: "pg-world-spill", src: poster.src, alt: "", "aria-hidden": "true" }, `spill-${poster.id}`),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-world-rim", "aria-hidden": "true" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-world-zoom", onClick: () => {
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-world-wipe", "aria-hidden": "true" }, `wipe-${poster.id}`),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { className: "pg-world-spill", src: poster.src, alt: "", "aria-hidden": "true" }, `spill-${poster.id}`),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-world-rim", "aria-hidden": "true" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-world-zoom", onClick: () => {
                 open();
                 setLightbox(true);
-              }, "aria-label": t.viewPoster, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M6 2H2v4M10 2h4v4M10 14h4v-4M6 14H2v-4", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round" }) }) })
+              }, "aria-label": t.viewPoster, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M6 2H2v4M10 2h4v4M10 14h4v-4M6 14H2v-4", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round" }) }) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-world-copy", "aria-live": "polite", children: [
-              previousPoster && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-world-body is-out", "aria-hidden": "true", children: body(previousPoster.id) }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-world-body is-in", children: body(poster.id) }, `in-${poster.id}`),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-world-actions", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "pg-world-ask", href: waLink(askMessage), target: "_blank", rel: "noreferrer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-world-copy", "aria-live": "polite", children: [
+              previousPoster && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-world-body is-out", "aria-hidden": "true", children: body(previousPoster.id) }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-world-body is-in", children: body(poster.id) }, `in-${poster.id}`),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-world-actions", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "pg-world-ask", href: waLink(askMessage), target: "_blank", rel: "noreferrer", children: [
                   t.ask,
                   " ",
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
@@ -17953,13 +17972,13 @@
                       success();
                       toast(t.downloadedToast);
                     },
-                    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M8 2v8M8 10L5 7M8 10l3-3", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M3 12.5h10", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M8 2v8M8 10L5 7M8 10l3-3", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M3 12.5h10", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
                     ] })
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
@@ -17971,14 +17990,14 @@
                       await copyText(posterUrl);
                       toast(t.shareCopied);
                     },
-                    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M6.4 9.6a2.6 2.6 0 0 0 3.7 0l2.3-2.3a2.6 2.6 0 0 0-3.7-3.7l-.9.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M9.6 6.4a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 0 0 3.7 3.7l.9-.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
+                    children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M6.4 9.6a2.6 2.6 0 0 0 3.7 0l2.3-2.3a2.6 2.6 0 0 0-3.7-3.7l-.9.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M9.6 6.4a2.6 2.6 0 0 0-3.7 0L3.6 8.7a2.6 2.6 0 0 0 3.7 3.7l.9-.9", fill: "none", stroke: "currentColor", strokeWidth: "1.3", strokeLinecap: "round" })
                     ] })
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(SlideToConfirm, { label: t.downloadPoster, onConfirm: () => {
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SlideToConfirm, { label: t.downloadPoster, onConfirm: () => {
                 const link = document.createElement("a");
                 link.href = poster.src;
                 link.download = `thomas-${poster.id}.jpg`;
@@ -17987,13 +18006,13 @@
                 document.body.removeChild(link);
                 toast(t.downloadedToast);
               } }),
-              sampled && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Palette, { lang, swatches: sampled.swatches })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Palette, { lang, swatches: sampled?.swatches?.length ? sampled.swatches : fallbackSwatches(poster.id) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-worlds-nav", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-world-arrow", onClick: () => go(-1), "aria-label": t.prev, children: "\u2190" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-dots", role: "tablist", "aria-label": t.archiveTitle, ref: dotsRef, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-glass pg-glass-dot", style: dotGlass, "aria-hidden": "true" }),
-                visible.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-worlds-nav", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-world-arrow", onClick: () => go(-1), "aria-label": t.prev, children: "\u2190" }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-dots", role: "tablist", "aria-label": t.archiveTitle, ref: dotsRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-glass pg-glass-dot", style: dotGlass, "aria-hidden": "true" }),
+                visible.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                   "button",
                   {
                     type: "button",
@@ -18008,11 +18027,11 @@
                   item.id
                 ))
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-world-arrow", onClick: () => go(1), "aria-label": t.next, children: "\u2192" })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-world-arrow", onClick: () => go(1), "aria-label": t.next, children: "\u2192" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "pg-worlds-foot", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "pg-worlds-foot", children: [
               t.archiveNote,
-              (tag !== "all" || family !== "all" || query) && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pg-worlds-shown", children: [
+              (tag !== "all" || family !== "all" || query) && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "pg-worlds-shown", children: [
                 " \xB7 ",
                 t.shown,
                 " ",
@@ -18020,24 +18039,33 @@
               ] })
             ] })
           ] }),
-          lightbox && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-lightbox", role: "dialog", "aria-modal": "true", "aria-label": current.title, onClick: () => {
+          lightbox && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-lightbox", role: "dialog", "aria-modal": "true", "aria-label": current.title, onClick: () => {
             close();
             setLightbox(false);
-          }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-lightbox-inner", onClick: (event) => event.stopPropagation(), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { src: poster.src, alt: `${current.title} \u2014 ${current.what}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-lightbox-bar", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: current.title }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-lightbox-close", onClick: () => {
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-lightbox-inner", onClick: (event) => event.stopPropagation(), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { src: poster.src, alt: `${current.title} \u2014 ${current.what}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-lightbox-bar", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: current.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-lightbox-close", onClick: () => {
                 close();
                 setLightbox(false);
               }, "aria-label": t.closePoster, children: "\u2715" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-lightbox-nav is-prev", onClick: () => go(-1), "aria-label": t.prev, children: "\u2190" }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-lightbox-nav is-next", onClick: () => go(1), "aria-label": t.next, children: "\u2192" })
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-lightbox-nav is-prev", onClick: () => go(-1), "aria-label": t.prev, children: "\u2190" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-lightbox-nav is-next", onClick: () => go(1), "aria-label": t.next, children: "\u2192" })
           ] }) })
         ]
       }
     );
+  }
+  function fallbackSwatches(id) {
+    const world = worlds[id] ?? worlds.p01;
+    return [
+      { hex: world.accent, weight: 3 },
+      { hex: world.rim, weight: 2 },
+      { hex: world.glow, weight: 2 },
+      { hex: world.bg2, weight: 1 }
+    ];
   }
   function readPoster(lang, id) {
     const poster = posters.find((item) => item.id === id) ?? posters[0];
@@ -18056,7 +18084,7 @@
 
   // src/Intro.tsx
   var import_react6 = __toESM(require_react());
-  var import_jsx_runtime6 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime7 = __toESM(require_jsx_runtime());
   function Intro({ lang, progress, onDone, calm }) {
     const t = copy[lang];
     const [phase, setPhase] = (0, import_react6.useState)(0);
@@ -18085,29 +18113,29 @@
       if (ready) buttonRef.current?.focus();
     }, [ready]);
     const name = "THOMAS";
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-intro ${out ? "is-out" : ""} ${calm ? "is-calm" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": "THOMAS", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-intro-grid", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-corner tl", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-corner tr", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-corner bl", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-corner br", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-intro-stage", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: `pg-intro-mono ${phase >= 1 ? "is-on" : ""}`, "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "1080 \xD7 1350" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "24 FPS" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "V1 \xB7 A1" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `pg-intro ${out ? "is-out" : ""} ${calm ? "is-calm" : ""}`, role: "dialog", "aria-modal": "true", "aria-label": "THOMAS", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-intro-grid", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-corner tl", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-corner tr", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-corner bl", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-corner br", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-intro-stage", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: `pg-intro-mono ${phase >= 1 ? "is-on" : ""}`, "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "1080 \xD7 1350" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "24 FPS" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "V1 \xB7 A1" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { className: "pg-intro-name", "aria-label": "THOMAS", children: Array.from(name).map((letter, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-letter", style: { ["--i"]: index }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: letter }) }, index)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-intro-line ${phase >= 2 ? "is-on" : ""}`, "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-rule" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-playhead" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { className: "pg-intro-name", "aria-label": "THOMAS", children: Array.from(name).map((letter, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-letter", style: { ["--i"]: index }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: letter }) }, index)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `pg-intro-line ${phase >= 2 ? "is-on" : ""}`, "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-rule" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-playhead" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: `pg-intro-sub ${phase >= 3 ? "is-on" : ""}`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t.field }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-dot", "aria-hidden": "true", children: "\xB7" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: lang === "ar" ? "\u0645\u0635\u0631" : "Egypt" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: `pg-intro-sub ${phase >= 3 ? "is-on" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t.field }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-dot", "aria-hidden": "true", children: "\xB7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: lang === "ar" ? "\u0645\u0635\u0631" : "Egypt" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
           "button",
           {
             ref: buttonRef,
@@ -18117,23 +18145,23 @@
             disabled: !ready || progress < 100,
             tabIndex: ready ? 0 : -1,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: lang === "ar" ? "\u0627\u062F\u062E\u0644" : "Enter" }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-enter-arrow", "aria-hidden": "true", children: "\u2197" }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-enter-hint", children: t.soundOn })
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: lang === "ar" ? "\u0627\u062F\u062E\u0644" : "Enter" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-enter-arrow", "aria-hidden": "true", children: "\u2197" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-enter-hint", children: t.soundOn })
             ]
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-intro-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-load", children: progress >= 100 ? t.introReady : t.introLoading }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-intro-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { style: { transform: `scaleX(${Math.max(0.04, Math.min(1, progress / 100))})` } }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(DotMatrix, { percent: progress, count: 16 }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "pg-intro-pct", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-intro-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-load", children: progress >= 100 ? t.introReady : t.introLoading }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-intro-bar", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { style: { transform: `scaleX(${Math.max(0.04, Math.min(1, progress / 100))})` } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(DotMatrix, { percent: progress, count: 16 }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-intro-pct", "aria-hidden": "true", children: [
           Math.round(progress),
           "%"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-intro-skip", onClick: enter, tabIndex: ready ? 0 : -1, children: t.introSkip })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-intro-skip", onClick: enter, tabIndex: ready ? 0 : -1, children: t.introSkip })
     ] });
   }
 
@@ -18231,7 +18259,7 @@
   }
 
   // src/Toolkit.tsx
-  var import_jsx_runtime7 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime8 = __toESM(require_jsx_runtime());
   function Toolkit({ lang, open: open2, onClose, theme, setTheme, calm, setCalm, sound, setSound: setSound2, onHelp }) {
     const t = copy[lang];
     const [query, setQuery] = (0, import_react7.useState)("");
@@ -18861,22 +18889,22 @@ BY: Thomas \u2014 graphic design and motion`);
       group,
       items: items.map((tool) => ({ tool, n: counter += 1 }))
     }));
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-toolkit", role: "dialog", "aria-modal": "true", "aria-label": "Toolkit", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-toolkit-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-toolkit-title", children: lang === "ar" ? "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0623\u062F\u0648\u0627\u062A" : "Toolkit" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-toolkit-sub", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { dir: "ltr", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-toolkit", role: "dialog", "aria-modal": "true", "aria-label": "Toolkit", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-toolkit-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-toolkit-title", children: lang === "ar" ? "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0623\u062F\u0648\u0627\u062A" : "Toolkit" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-toolkit-sub", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { dir: "ltr", children: [
             unique.length,
             " ",
             lang === "ar" ? "\u0623\u062F\u0627\u0629 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629" : "tools on this page"
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
           menuClose();
           onClose();
         }, "aria-label": t.closeLabel, children: "\u2715" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
         "input",
         {
           ref: inputRef,
@@ -18906,10 +18934,10 @@ BY: Thomas \u2014 graphic design and motion`);
           "aria-label": lang === "ar" ? "\u062F\u0648\u0651\u0631 \u0639\u0644\u0649 \u0623\u062F\u0627\u0629" : "Find a tool"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-toolkit-list", children: [
-        grouped.map(({ group, items }) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-toolkit-group", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-toolkit-group-title", children: group }),
-          items.map(({ tool, n }, position) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-toolkit-list", children: [
+        grouped.map(({ group, items }) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-toolkit-group", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-toolkit-group-title", children: group }),
+          items.map(({ tool, n }, position) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
             "button",
             {
               type: "button",
@@ -18919,22 +18947,22 @@ BY: Thomas \u2014 graphic design and motion`);
                 tool.run();
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-toolkit-n", dir: "ltr", children: String(n).padStart(2, "0") }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-toolkit-label", children: tool.label }),
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-toolkit-note", children: tool.note })
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-toolkit-n", dir: "ltr", children: String(n).padStart(2, "0") }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-toolkit-label", children: tool.label }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-toolkit-note", children: tool.note })
               ]
             },
             `${tool.n}-${n}`
           ))
         ] }, group)),
-        !shown.length && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-toolkit-empty", children: lang === "ar" ? "\u0645\u0641\u064A\u0634 \u0623\u062F\u0627\u0629 \u0628\u0627\u0644\u0627\u0633\u0645 \u062F\u0647." : "No tool by that name." })
+        !shown.length && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-toolkit-empty", children: lang === "ar" ? "\u0645\u0641\u064A\u0634 \u0623\u062F\u0627\u0629 \u0628\u0627\u0644\u0627\u0633\u0645 \u062F\u0647." : "No tool by that name." })
       ] })
     ] });
   }
 
   // src/OwnerTools.tsx
   var import_react8 = __toESM(require_react());
-  var import_jsx_runtime8 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime9 = __toESM(require_jsx_runtime());
   function OwnerTools({ lang }) {
     const [settings] = (0, import_react8.useState)(() => loadSettings());
     const [file, setFile] = (0, import_react8.useState)(null);
@@ -18982,11 +19010,11 @@ BY: Thomas \u2014 graphic design and motion`);
       const revisionFee = revisions * Math.round(base * 0.1);
       return { base, rushFee, revisionFee, total: base + rushFee + revisionFee };
     }, [settings, pack, rush, revisions]);
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-ot", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-ot-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-ot-title", children: "A poster that writes its own entry" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-ot-file", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-ot", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-ot-title", children: "A poster that writes its own entry" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-ot-file", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
             "input",
             {
               type: "file",
@@ -19005,35 +19033,35 @@ BY: Thomas \u2014 graphic design and motion`);
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: file ? `${file.name} \u2014 ${file.width} \xD7 ${file.height}` : "Choose the poster file" })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: file ? `${file.name} \u2014 ${file.width} \xD7 ${file.height}` : "Choose the poster file" })
         ] }),
-        file && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("img", { className: "pg-ot-thumb", src: file.url, alt: "" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "Title" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: title, onChange: (event) => setTitle(event.target.value), placeholder: "Lantern" })
+        file && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("img", { className: "pg-ot-thumb", src: file.url, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: "Title" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: title, onChange: (event) => setTitle(event.target.value), placeholder: "Lantern" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "Type" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: tag, onChange: (event) => setTag(event.target.value), placeholder: "Identity" })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: "Type" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: tag, onChange: (event) => setTag(event.target.value), placeholder: "Identity" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "What it is" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: what, onChange: (event) => setWhat(event.target.value), placeholder: "One line a client understands" })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: "What it is" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: what, onChange: (event) => setWhat(event.target.value), placeholder: "One line a client understands" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
           tick();
           await copyText(entry2);
           toast("Entry copied");
         }, children: "Copy the entry" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-ot-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-ot-title", children: "Clients" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-ot-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: clientName, onChange: (event) => setClientName(event.target.value), placeholder: "Name or brand" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: clientNote, onChange: (event) => setClientNote(event.target.value), placeholder: "What they asked for" })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-ot-title", children: "Clients" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-ot-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: clientName, onChange: (event) => setClientName(event.target.value), placeholder: "Name or brand" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: clientNote, onChange: (event) => setClientNote(event.target.value), placeholder: "What they asked for" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
           "button",
           {
             type: "button",
@@ -19048,63 +19076,63 @@ BY: Thomas \u2014 graphic design and motion`);
             children: "Save the client"
           }
         ),
-        clients.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "pg-ot-clients", children: clients.map((client, index) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: client.name }),
+        clients.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("ul", { className: "pg-ot-clients", children: clients.map((client, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: client.name }),
             client.note ? ` \u2014 ${client.note}` : ""
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", onClick: () => saveClients(clients.filter((_, i) => i !== index)), "aria-label": "Remove", children: "\u2715" })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", onClick: () => saveClients(clients.filter((_, i) => i !== index)), "aria-label": "Remove", children: "\u2715" })
         ] }, `${client.name}-${index}`)) }),
-        clients.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+        clients.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
           await copyText(clients.map((client) => `${client.name}${client.note ? ` \u2014 ${client.note}` : ""}`).join("\n"));
           toast("List copied");
         }, children: "Copy the list" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-ot-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-ot-title", children: "A quote that adds itself up" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "Kind of work" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("select", { value: pack, onChange: (event) => setPack(Number(event.target.value)), children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: index, children: lang === "ar" ? item.label.ar : item.label.en }, item.id)) })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-ot-title", children: "A quote that adds itself up" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: "Kind of work" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("select", { value: pack, onChange: (event) => setPack(Number(event.target.value)), children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("option", { value: index, children: lang === "ar" ? item.label.ar : item.label.en }, item.id)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-ot-check", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { type: "checkbox", checked: rush, onChange: (event) => setRush(event.target.checked) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-ot-check", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { type: "checkbox", checked: rush, onChange: (event) => setRush(event.target.checked) }),
           " Rush, plus 35%"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "Extra revision rounds" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { type: "number", min: 0, max: 9, value: revisions, onChange: (event) => setRevisions(Math.max(0, Number(event.target.value) || 0)) })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: "Extra revision rounds" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { type: "number", min: 0, max: 9, value: revisions, onChange: (event) => setRevisions(Math.max(0, Number(event.target.value) || 0)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("ul", { className: "pg-ot-quote", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "Base" }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: money(quote.base, lang) })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("ul", { className: "pg-ot-quote", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Base" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: money(quote.base, lang) })
           ] }),
-          rush && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "Rush" }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: money(quote.rushFee, lang) })
+          rush && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Rush" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: money(quote.rushFee, lang) })
           ] }),
-          revisions > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "Revisions" }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: money(quote.revisionFee, lang) })
+          revisions > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Revisions" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: money(quote.revisionFee, lang) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { className: "is-total", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "Total" }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: money(quote.total, lang) })
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { className: "is-total", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Total" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: money(quote.total, lang) })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
           const text = lang === "ar" ? `${PACKAGES[pack].label.ar}: ${money(quote.total, "ar")}${rush ? " (\u0645\u0633\u062A\u0639\u062C\u0644)" : ""}.` : `${PACKAGES[pack].label.en}: ${money(quote.total, "en")}${rush ? " (rush)" : ""}.`;
           await copyText(text);
           toast("Quote copied");
         }, children: "Copy the quote" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pg-ot-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-ot-title", children: "Poster and caption in one go" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: "Poster" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("select", { value: exportId, onChange: (event) => setExportId(event.target.value), children: posters.map((item) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: item.id, children: item.title }, item.id)) })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-ot-title", children: "Poster and caption in one go" }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: "Poster" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("select", { value: exportId, onChange: (event) => setExportId(event.target.value), children: posters.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("option", { value: item.id, children: item.title }, item.id)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
           const poster = posters.find((item) => item.id === exportId) ?? posters[0];
           const link = document.createElement("a");
           link.href = poster.src;
@@ -19130,7 +19158,7 @@ Thomas \u2014 graphic design and motion
 
   // src/Book.tsx
   var import_react9 = __toESM(require_react());
-  var import_jsx_runtime9 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime10 = __toESM(require_jsx_runtime());
   function Enquiry({ lang }) {
     const t = copy[lang];
     const [settings, setSettings] = (0, import_react9.useState)(() => typeof window === "undefined" ? { prices: {}, wallets: {} } : loadSettings());
@@ -19177,15 +19205,15 @@ Thomas \u2014 graphic design and motion
       click();
       window.open(waLink(message), "_blank", "noreferrer");
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("section", { className: "pg-request", id: "request", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-kicker", children: t.requestKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { className: "pg-h2", children: t.requestTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-lede", children: t.requestBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-enquiry", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-enquiry-main pg-water", ref: water, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: t.kindLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "pg-packs", role: "group", "aria-label": t.kindLabel, children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "pg-request", id: "request", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-kicker", children: t.requestKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "pg-h2", children: t.requestTitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-lede", children: t.requestBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-enquiry", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-enquiry-main pg-water", ref: water, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: t.kindLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-packs", role: "group", "aria-label": t.kindLabel, children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
               "button",
               {
                 type: "button",
@@ -19196,36 +19224,36 @@ Thomas \u2014 graphic design and motion
                   setPack(index);
                 },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-pack-name", children: lang === "ar" ? item.label.ar : item.label.en }),
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "pg-pack-price", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-pack-name", children: lang === "ar" ? item.label.ar : item.label.en }),
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "pg-pack-price", children: [
                     t.fromLabel,
                     " ",
                     money(settings.prices[item.id] ?? item.from, lang)
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
                 ]
               },
               item.id
             )) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("ul", { className: "pg-pack-includes", children: (lang === "ar" ? chosen.includes.ar : chosen.includes.en).map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("li", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("svg", { viewBox: "0 0 12 12", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ul", { className: "pg-pack-includes", children: (lang === "ar" ? chosen.includes.ar : chosen.includes.en).map((item) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { viewBox: "0 0 12 12", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
             item
           ] }, item)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-field-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: t.nameLabel }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: name, onChange: (event) => setName(event.target.value), placeholder: t.namePlaceholder })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-field-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: t.nameLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("input", { value: name, onChange: (event) => setName(event.target.value), placeholder: t.namePlaceholder })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: t.priceLabel }),
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { value: budget, onChange: (event) => setBudget(event.target.value), placeholder: t.pricePlaceholder })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: t.priceLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("input", { value: budget, onChange: (event) => setBudget(event.target.value), placeholder: t.pricePlaceholder })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: t.waitLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "pg-chips", children: t.waits.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: t.waitLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-chips", children: t.waits.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
               "button",
               {
                 type: "button",
@@ -19240,21 +19268,21 @@ Thomas \u2014 graphic design and motion
               item
             )) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: t.noteLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("textarea", { value: note2, onChange: (event) => setNote(event.target.value), placeholder: t.notePlaceholder, rows: 3 })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: t.noteLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("textarea", { value: note2, onChange: (event) => setNote(event.target.value), placeholder: t.notePlaceholder, rows: 3 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-field-label", children: t.payLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "pg-wallets", children: wallets.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `pg-wallet ${item.number ? "is-set" : "is-unset"} ${wallet === item.id ? "is-on" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "pg-wallet-pick", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: t.payLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-wallets", children: wallets.map((item) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `pg-wallet ${item.number ? "is-set" : "is-unset"} ${wallet === item.id ? "is-on" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "pg-wallet-pick", onClick: () => {
                 tick();
                 setWallet(item.id);
               }, "aria-pressed": wallet === item.id, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-wallet-dot", "aria-hidden": "true" }),
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-wallet-name", children: item.name })
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-wallet-dot", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-wallet-name", children: item.name })
               ] }),
-              item.number ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+              item.number ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -19266,23 +19294,23 @@ Thomas \u2014 graphic design and motion
                   },
                   title: t.copyNumber,
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { dir: "ltr", children: item.number }),
-                    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("rect", { x: "5.5", y: "2.5", width: "8", height: "9", rx: "1.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("path", { d: "M10.5 13.5H3.5a1 1 0 0 1-1-1v-7", fill: "none", stroke: "currentColor", strokeWidth: "1.2" })
+                    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { dir: "ltr", children: item.number }),
+                    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("rect", { x: "5.5", y: "2.5", width: "8", height: "9", rx: "1.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M10.5 13.5H3.5a1 1 0 0 1-1-1v-7", fill: "none", stroke: "currentColor", strokeWidth: "1.2" })
                     ] })
                   ]
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-wallet-unset", children: t.notSet })
+              ) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-wallet-unset", children: t.notSet })
             ] }, item.id)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-enquiry-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "pg-btn pg-btn-solid", onClick: send, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-enquiry-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "pg-btn pg-btn-solid", onClick: send, children: [
               t.requestCta,
               " ",
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
               SuccessButton,
               {
                 className: "pg-share-btn",
@@ -19294,28 +19322,28 @@ Thomas \u2014 graphic design and motion
                 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Stepper, { value: count, onChange: setCount, label: t.kindLabel })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Stepper, { value: count, onChange: setCount, label: t.kindLabel })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-hint", children: t.requestHint }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-hint pg-hint-fallback", children: t.noWhatsApp })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-hint", children: t.requestHint }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-hint pg-hint-fallback", children: t.noWhatsApp })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("aside", { className: "pg-enquiry-side", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-side-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-side-title", children: t.sendTitle }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("ul", { className: "pg-side-list", children: t.sendItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: item }, item)) })
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("aside", { className: "pg-enquiry-side", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-side-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-side-title", children: t.sendTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ul", { className: "pg-side-list", children: t.sendItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("li", { children: item }, item)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "pg-side-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "pg-side-title", children: t.nextTitle }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("ol", { className: "pg-side-list pg-side-steps", children: t.nextItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("li", { children: item }, item)) })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-side-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-side-title", children: t.nextTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ol", { className: "pg-side-list pg-side-steps", children: t.nextItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("li", { children: item }, item)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "pg-side-note", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: t.payNote }) })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-side-note", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: t.payNote }) })
         ] })
       ] })
     ] }) });
   }
 
   // src/App.tsx
-  var import_jsx_runtime10 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime11 = __toESM(require_jsx_runtime());
   var MASKED = false;
   var PORTRAITS = [
     { src: print_night_default, mask: null, slot: "main", alt: "Thomas at night in front of a lit tower, looking up" },
@@ -19471,15 +19499,15 @@ Thomas \u2014 graphic design and motion
         document.body.style.overflow = "";
       };
     }, [entered]);
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `th-site pg-site ${theme === "light" ? "pg-light" : ""} ${calm ? "pg-calm" : ""}`, dir: t.dir, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { className: "pg-skip", href: "#work", children: t.skipToContent }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-grain", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-flow", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-press", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SideProgress, { progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-halo", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-progress", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `th-site pg-site ${theme === "light" ? "pg-light" : ""} ${calm ? "pg-calm" : ""}`, dir: t.dir, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "pg-skip", href: "#work", children: t.skipToContent }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-grain", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-flow", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-press", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SideProgress, { progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-halo", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-progress", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         TopBar,
         {
           lang,
@@ -19503,20 +19531,20 @@ Thomas \u2014 graphic design and motion
           setCalm
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Hero, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(About, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Archive, { lang, calm }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Motes, { count: 110 }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Compass, { lang, show: entered && scrollY > 520, lifted: scrollY > 700 }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Venetians, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Motion, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Process, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Enquiry, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Contact, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Toasts, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ChapterRail, { lang, items: sections }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(HelpOverlay, { lang, open: help, onClose: () => setHelp(false) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Hero, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(About, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Archive, { lang, calm }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Motes, { count: 110 }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Compass, { lang, show: entered && scrollY > 520, lifted: scrollY > 700 }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Venetians, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Motion, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Process, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Enquiry, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Contact, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Toasts, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ChapterRail, { lang, items: sections }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(HelpOverlay, { lang, open: help, onClose: () => setHelp(false) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         Toolkit,
         {
           lang,
@@ -19531,9 +19559,9 @@ Thomas \u2014 graphic design and motion
           onHelp: () => setHelp(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(BackToTop, { lang, show: scrollY > 900, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(BackToTop, { lang, show: scrollY > 900, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
         MobileMenu,
         {
           lang,
@@ -19552,14 +19580,14 @@ Thomas \u2014 graphic design and motion
           }
         }
       ),
-      !entered && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Intro, { lang, progress, calm, onDone: () => {
+      !entered && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Intro, { lang, progress, calm, onDone: () => {
         enterSite();
       } })
     ] });
   }
   function PullWord({ text, lang }) {
-    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-pull", "aria-label": text, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: 0 }, children: text }) });
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-pull", "aria-label": text, children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: index }, children: char === " " ? "\xA0" : char }, index)) });
+    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pull", "aria-label": text, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: 0 }, children: text }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pull", "aria-label": text, children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: index }, children: char === " " ? "\xA0" : char }, index)) });
   }
   function useMotion(lang, sound) {
     (0, import_react10.useEffect)(() => {
@@ -19719,32 +19747,32 @@ Thomas \u2014 graphic design and motion
     }, []);
   }
   var SOCIAL_MARKS = {
-    Instagram: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("rect", { x: "2.2", y: "2.2", width: "11.6", height: "11.6", rx: "3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("circle", { cx: "8", cy: "8", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("circle", { cx: "11.7", cy: "4.4", r: ".95", fill: "currentColor" })
+    Instagram: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("rect", { x: "2.2", y: "2.2", width: "11.6", height: "11.6", rx: "3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("circle", { cx: "8", cy: "8", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("circle", { cx: "11.7", cy: "4.4", r: ".95", fill: "currentColor" })
     ] }),
-    TikTok: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M9.4 2.2v7.1a2.4 2.4 0 1 1-2.4-2.4", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M9.4 3.1c.5 1.5 1.7 2.4 3.3 2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" })
+    TikTok: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M9.4 2.2v7.1a2.4 2.4 0 1 1-2.4-2.4", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M9.4 3.1c.5 1.5 1.7 2.4 3.3 2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" })
     ] }),
-    Facebook: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("path", { d: "M9.6 14V8.6h1.9l.3-2.2H9.6V5.1c0-.6.2-1 1-1h1.2V2.2c-.5-.1-1.2-.15-1.9-.15-1.9 0-3.1 1.1-3.1 3.1v1.25H4.9v2.2h1.9V14z", fill: "currentColor" }) })
+    Facebook: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M9.6 14V8.6h1.9l.3-2.2H9.6V5.1c0-.6.2-1 1-1h1.2V2.2c-.5-.1-1.2-.15-1.9-.15-1.9 0-3.1 1.1-3.1 3.1v1.25H4.9v2.2h1.9V14z", fill: "currentColor" }) })
   };
   function TopBar({ lang, setLang, sound, setSound: setSound2, volume: volume2, setVolume: setVolume2, onMenu, onTools, theme, setTheme, calm, setCalm }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("header", { className: "pg-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "pg-mark", href: "#top", "aria-label": "THOMAS", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-mark-1", children: "THOMAS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-mark-2", children: "DESIGNS" })
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("header", { className: "pg-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "pg-mark", href: "#top", "aria-label": "THOMAS", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-mark-1", children: "THOMAS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-mark-2", children: "DESIGNS" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("nav", { className: "pg-nav", "aria-label": "Sections", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: "#work", children: t.navWork }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: "#about", children: t.navAbout }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: "#motion", children: t.navVideo }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: "#contact", children: t.navContact })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("nav", { className: "pg-nav", "aria-label": "Sections", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "#work", children: t.navWork }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "#about", children: t.navAbout }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "#motion", children: t.navVideo }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "#contact", children: t.navContact })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-bar-right", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-bar-right", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           SoundDial,
           {
             lang,
@@ -19761,22 +19789,22 @@ Thomas \u2014 graphic design and motion
             }
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "pg-pill pg-pill-tools", onClick: onTools, "aria-label": "Toolkit", title: "Toolkit", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "pg-tools-grid", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {})
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "pg-pill pg-pill-tools", onClick: onTools, "aria-label": "Toolkit", title: "Toolkit", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-tools-grid", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {})
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "pg-pill pg-pill-theme", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "pg-pill pg-pill-theme", onClick: () => {
           themeShift(theme === "dark");
           setTheme(theme === "dark" ? "light" : "dark");
         }, "aria-label": theme === "dark" ? t.themeLight : t.themeDark, title: theme === "dark" ? t.themeLight : t.themeDark, children: theme === "dark" ? "\u263E" : "\u2600" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: `pg-pill pg-pill-motion ${calm ? "" : "is-on"}`, onClick: () => setCalm(!calm), "aria-pressed": !calm, "aria-label": calm ? t.motionFull : t.motionCalm, title: calm ? t.motionFull : t.motionCalm, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: calm ? "\u2248" : "\u224B" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "pg-pill pg-pill-menu", onClick: onMenu, "aria-label": t.menuLabel, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "pg-menu-lines", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {})
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: `pg-pill pg-pill-motion ${calm ? "" : "is-on"}`, onClick: () => setCalm(!calm), "aria-pressed": !calm, "aria-label": calm ? t.motionFull : t.motionCalm, title: calm ? t.motionFull : t.motionCalm, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", children: calm ? "\u2248" : "\u224B" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "pg-pill pg-pill-menu", onClick: onMenu, "aria-label": t.menuLabel, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-menu-lines", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {})
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
           "button",
           {
             type: "button",
@@ -19797,34 +19825,34 @@ Thomas \u2014 graphic design and motion
   function Hero({ lang }) {
     const t = copy[lang];
     const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "pg-hero", id: "top", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-hero-media", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("img", { src: hero_portrait_default, alt: lang === "ar" ? "\u062A\u0648\u0645\u0627\u0633 \u0648\u0627\u0642\u0641 \u062C\u0646\u0628 \u0628\u0648\u0633\u062A\u0631 \u0623\u0641\u0646\u062C\u0631\u0632" : "Thomas standing beside an Avengers poster" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-hero-shade", "aria-hidden": "true" })
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "pg-hero", id: "top", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-hero-media", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: hero_portrait_default, alt: lang === "ar" ? "\u062A\u0648\u0645\u0627\u0633 \u0648\u0627\u0642\u0641 \u062C\u0646\u0628 \u0628\u0648\u0633\u062A\u0631 \u0623\u0641\u0646\u062C\u0631\u0632" : "Thomas standing beside an Avengers poster" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-hero-shade", "aria-hidden": "true" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-props", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TimelineProp, { className: "pg-prop pg-prop-timeline" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LayersProp, { className: "pg-prop pg-prop-layers" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PenProp, { className: "pg-prop pg-prop-pen" })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-props", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TimelineProp, { className: "pg-prop pg-prop-timeline" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(LayersProp, { className: "pg-prop pg-prop-layers" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(PenProp, { className: "pg-prop pg-prop-pen" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-hero-inner", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-eyebrow", children: t.eyebrow }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { className: "pg-name", children: t.heroName }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-hero-line", children: t.heroLine }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-hero-cta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "pg-btn pg-btn-solid", href: "#work", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-hero-inner", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-eyebrow", children: t.eyebrow }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h1", { className: "pg-name", children: t.heroName }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-hero-line", children: t.heroLine }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-hero-cta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "pg-btn pg-btn-solid", href: "#work", children: [
             t.ctaWork,
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "pg-btn pg-btn-glass", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PullWord, { text: t.ctaWhats, lang }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "pg-btn pg-btn-glass", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(PullWord, { text: t.ctaWhats, lang }),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Availability, { lang }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-socials", children: SOCIALS.map((social, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Availability, { lang }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "pg-socials", children: SOCIALS.map((social, index) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
           "a",
           {
             className: `pg-social pg-social-${social.key}`,
@@ -19838,54 +19866,54 @@ Thomas \u2014 graphic design and motion
               if (social.key === "fb") soundFacebook();
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-s-mark", "aria-hidden": "true", children: SOCIAL_MARKS[social.name] }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "pg-s-label", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-s-a", children: social.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: social.name })
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-s-mark", "aria-hidden": "true", children: SOCIAL_MARKS[social.name] }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-s-label", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-s-a", children: social.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: social.name })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
             ]
           },
           social.name
         )) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-scroll", "aria-hidden": "true", children: t.scroll })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-scroll", "aria-hidden": "true", children: t.scroll })
     ] });
   }
   function About({ lang }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "pg-about", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-kicker", children: t.aboutKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Letters, { text: t.aboutTitle, lang }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-lede", children: t.aboutLede }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Stats, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-about-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-about-text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: t.aboutP1 }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: t.aboutP2 }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: t.aboutP3 }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("dl", { className: "pg-facts", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dt", { children: t.factBased }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dd", { children: t.factBasedValue })
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "pg-about", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-kicker", children: t.aboutKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Letters, { text: t.aboutTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-lede", children: t.aboutLede }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Stats, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-about-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-about-text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: t.aboutP1 }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: t.aboutP2 }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: t.aboutP3 }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("dl", { className: "pg-facts", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dt", { children: t.factBased }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dd", { children: t.factBasedValue })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dt", { children: t.factWorking }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dd", { children: t.factWorkingValue })
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dt", { children: t.factWorking }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dd", { children: t.factWorkingValue })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dt", { children: t.factStarted }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dd", { children: t.factStartedValue })
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dt", { children: t.factStarted }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dd", { children: t.factStartedValue })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dt", { children: t.factLanguages }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("dd", { children: t.factLanguagesValue })
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dt", { children: t.factLanguages }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("dd", { children: t.factLanguagesValue })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-portraits", children: [
-          PORTRAITS.map((portrait) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("figure", { className: `pg-print pg-print-${portrait.slot} ${MASKED && portrait.mask ? "is-cutout" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("img", { src: MASKED && portrait.mask ? portrait.mask : portrait.src, alt: portrait.alt, loading: "lazy" }) }, portrait.slot)),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-print-tag", "aria-hidden": "true", children: "THOMAS \u2014 2026" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-portraits", children: [
+          PORTRAITS.map((portrait) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("figure", { className: `pg-print pg-print-${portrait.slot} ${MASKED && portrait.mask ? "is-cutout" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: MASKED && portrait.mask ? portrait.mask : portrait.src, alt: portrait.alt, loading: "lazy" }) }, portrait.slot)),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-print-tag", "aria-hidden": "true", children: "THOMAS \u2014 2026" })
         ] })
       ] })
     ] }) });
@@ -19918,7 +19946,7 @@ Thomas \u2014 graphic design and motion
       observer.observe(element);
       return () => observer.disconnect();
     }, []);
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       "figure",
       {
         ref: figureRef,
@@ -19934,9 +19962,9 @@ Thomas \u2014 graphic design and motion
         },
         "aria-label": `${labels[loud ? 0 : 1]} ${index + 1}`,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-clip-index", children: String(index + 1).padStart(2, "0") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: loud ? labels[0] : labels[1] })
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-clip-index", children: String(index + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: loud ? labels[0] : labels[1] })
         ]
       }
     );
@@ -19946,15 +19974,15 @@ Thomas \u2014 graphic design and motion
     const dockRef = (0, import_react10.useRef)(null);
     const [tool, setTool] = (0, import_react10.useState)(-1);
     const dockGlass = useGlass(dockRef, tool < 0 ? 0 : tool);
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "pg-archive", id: "archive", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Posters, { lang, calm }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-tools", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-kicker", children: t.toolsKicker }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { className: "pg-h3", children: t.toolsTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-tools-note", children: t.toolsNote }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-dock-wrap", ref: dockRef, onPointerLeave: () => setTool(-1), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-glass pg-glass-tool", style: { ...dockGlass, opacity: tool < 0 ? 0 : 1 }, "aria-hidden": "true" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("ul", { className: "pg-dock", children: TOOLS.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "pg-archive", id: "archive", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Posters, { lang, calm }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "pg-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-tools", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-kicker", children: t.toolsKicker }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { className: "pg-h3", children: t.toolsTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-tools-note", children: t.toolsNote }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-dock-wrap", ref: dockRef, onPointerLeave: () => setTool(-1), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-glass pg-glass-tool", style: { ...dockGlass, opacity: tool < 0 ? 0 : 1 }, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("ul", { className: "pg-dock", children: TOOLS.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
             "li",
             {
               "data-glass": true,
@@ -19962,8 +19990,8 @@ Thomas \u2014 graphic design and motion
               onPointerEnter: () => setTool(index),
               style: { ["--tool"]: item.colour, ["--d"]: `${(index * 0.85).toFixed(2)}s` },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-tool-mono", "aria-hidden": "true", children: item.mono }),
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-tool-name", children: item.name })
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-tool-mono", "aria-hidden": "true", children: item.mono }),
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-tool-name", children: item.name })
               ]
             },
             item.mono
@@ -19974,39 +20002,39 @@ Thomas \u2014 graphic design and motion
   }
   function Motion({ lang }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "pg-motion", id: "motion", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-kicker", children: t.motionKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Letters, { text: t.motionTitle, lang }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-lede", children: t.motionBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-clip-rail pg-clip-grid", children: CLIPS.map((clip, index) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Clip, { clip, index, lang, labels: [t.soundOn, t.soundOff] }, index)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-motion-note", children: t.motionNote })
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "pg-motion", id: "motion", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-kicker", children: t.motionKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Letters, { text: t.motionTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-lede", children: t.motionBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "pg-clip-rail pg-clip-grid", children: CLIPS.map((clip, index) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Clip, { clip, index, lang, labels: [t.soundOn, t.soundOff] }, index)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-motion-note", children: t.motionNote })
     ] }) });
   }
   function Contact({ lang }) {
     const t = copy[lang];
     const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I would like to talk about work.";
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("footer", { className: "pg-contact", id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-kicker", children: t.contactKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Letters, { text: t.contactTitle, lang }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-lede", children: t.contactBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "pg-btn pg-btn-solid", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("footer", { className: "pg-contact", id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-kicker", children: t.contactKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Letters, { text: t.contactTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-lede", children: t.contactBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { className: "pg-btn pg-btn-solid", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
         t.contactCta,
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-contact-tools", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(QRCard, { lang }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-contact-share", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-contact-share-title", children: t.shareTitle }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ShareRow, { lang }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(PrintButton, { lang, wide: true }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-contact-print-hint", children: t.printHint })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-contact-tools", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(QRCard, { lang }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-contact-share", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-contact-share-title", children: t.shareTitle }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ShareRow, { lang }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(PrintButton, { lang, wide: true }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-contact-print-hint", children: t.printHint })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "THOMAS \xB7 DESIGNS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Owner, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: "\xA9 2026" })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "THOMAS \xB7 DESIGNS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Owner, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\xA9 2026" })
       ] })
     ] }) });
   }
@@ -20046,18 +20074,18 @@ Thomas \u2014 graphic design and motion
         note: draft.note || ""
       }
     }, null, 2);
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pg-owner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "pg-owner-open", onClick: () => setOpen((value) => !value), children: "Owner" }),
-      open2 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "pg-owner-panel", children: !unlocked ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field pg-vault", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: "Code" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "pg-vault-box", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: `pg-vault-ring is-${state}`, "aria-hidden": "true", ref: ringRef, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {}),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {}),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", {})
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-owner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "pg-owner-open", onClick: () => setOpen((value) => !value), children: "Owner" }),
+      open2 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "pg-owner-panel", children: !unlocked ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "pg-field pg-vault", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-field-label", children: "Code" }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-vault-box", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: `pg-vault-ring is-${state}`, "aria-hidden": "true", ref: ringRef, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {}),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", {})
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               "input",
               {
                 value: code,
@@ -20079,7 +20107,7 @@ Thomas \u2014 graphic design and motion
             )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: async () => {
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: async () => {
           if (Date.now() < OWNER_TRIES.until) {
             setError("Too many tries. Wait a minute.");
             return;
@@ -20112,23 +20140,23 @@ Thomas \u2014 graphic design and motion
             setError("Too many tries. Wait a minute.");
           } else setError("That code does not open it.");
         }, children: "Unlock" }),
-        error2 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-owner-error", children: error2 })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-owner-note", children: "Fill this in for a new poster, then send me the block below. I add it to the wall." }),
-        fields.map(([key, label, hint]) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("input", { value: draft[key], placeholder: hint, onChange: (event) => setDraft({ ...draft, [key]: event.target.value }) })
+        error2 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-owner-error", children: error2 })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-owner-note", children: "Fill this in for a new poster, then send me the block below. I add it to the wall." }),
+        fields.map(([key, label, hint]) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-field-label", children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { value: draft[key], placeholder: hint, onChange: (event) => setDraft({ ...draft, [key]: event.target.value }) })
         ] }, key)),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(OwnerTools, { lang: "en" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { className: "pg-owner-note pg-owner-warn", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: "Local preview only." }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(OwnerTools, { lang: "en" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("p", { className: "pg-owner-note pg-owner-warn", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: "Local preview only." }),
           " Everything in this panel saves on this device and changes the page only in this browser. None of it publishes: to change what a client sees, send me the numbers and I set them in the build."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-owner-note", children: "Prices, in Egyptian pounds." }),
-        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: pack.label.en }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-owner-note", children: "Prices, in Egyptian pounds." }),
+        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-field-label", children: pack.label.en }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
             "input",
             {
               type: "number",
@@ -20138,13 +20166,13 @@ Thomas \u2014 graphic design and motion
             }
           )
         ] }, pack.id)),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-owner-note", children: 'Dollar prices for international clients. Leave one blank and it reads as price on request. The public site stays on "price on request" until you send me the figures.' }),
-        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "pg-field-label", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-owner-note", children: 'Dollar prices for international clients. Leave one blank and it reads as price on request. The public site stays on "price on request" until you send me the figures.' }),
+        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-field-label", children: [
             pack.label.en,
             " \u2014 USD"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
             "input",
             {
               type: "number",
@@ -20155,10 +20183,10 @@ Thomas \u2014 graphic design and motion
             }
           )
         ] }, `usd-${pack.id}`)),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set. Local preview only, as above." }),
-        [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "pg-field-label", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set. Local preview only, as above." }),
+        [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-field-label", children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
             "input",
             {
               inputMode: "numeric",
@@ -20167,14 +20195,14 @@ Thomas \u2014 graphic design and motion
             }
           )
         ] }, id)),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "pg-owner-note", children: "The six clips in About and the three photos live in the project files; changing one is a single file swap." })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "pg-owner-note", children: "The six clips in About and the three photos live in the project files; changing one is a single file swap." })
       ] }) })
     ] });
   }
 
   // src/main.tsx
-  var import_jsx_runtime11 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime11.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(App, {}) }));
+  var import_jsx_runtime12 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime12.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
