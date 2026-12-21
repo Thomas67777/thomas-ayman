@@ -9003,6 +9003,16 @@ body:has(.pg-owner-panel) .pg-compass {
     display: none;
   }
 }
+.pg-swatch-hex,
+.pg-spec-size,
+.pg-spec-format,
+.pg-owner-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.pg-swatch-hex {
+  unicode-bidi: isolate-override;
+}
 
 /* src/style.css */
 .th-site {

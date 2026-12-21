@@ -18084,14 +18084,14 @@
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "pg-world-name", children: text.title }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-world-what", children: text.what }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "pg-world-spec", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-spec-size", children: [
             t.size,
             " ",
             lang === "ar" ? toArabicDigits(text.poster.width) : text.poster.width,
             " \xD7 ",
             lang === "ar" ? toArabicDigits(text.poster.height) : text.poster.height
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-spec-format", children: [
             text.format,
             ratioLabel(text.poster.width, text.poster.height, lang)
           ] }),
