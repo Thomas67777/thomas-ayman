@@ -18566,9 +18566,26 @@ Thomas \u2014 graphic design and motion
         if (play && typeof play.catch === "function") play.catch(() => void 0);
       }
     }, [loud]);
+    const figureRef = (0, import_react7.useRef)(null);
+    (0, import_react7.useEffect)(() => {
+      const element = figureRef.current;
+      const video = ref.current;
+      if (!element || !video || !("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry2 of entries) {
+          if (entry2.isIntersecting) {
+            const play = video.play();
+            if (play && play.catch) play.catch(() => void 0);
+          } else video.pause();
+        }
+      }, { rootMargin: "120px" });
+      observer.observe(element);
+      return () => observer.disconnect();
+    }, []);
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
       "figure",
       {
+        ref: figureRef,
         className: `pg-clip ${loud ? "is-loud" : ""}`,
         onClick: () => setLoud((current) => !current),
         role: "button",
