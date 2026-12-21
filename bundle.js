@@ -18210,7 +18210,7 @@ BY: Thomas \u2014 graphic design and motion`);
         document.querySelector(".pg-site")?.classList.add("pg-norail");
         toast("Rail hidden");
       } },
-      { n: 101, group: "The page", label: "Show the rail", note: "Back to normal", run: () => {
+      { n: 84, group: "The page", label: "Show the rail", note: "Back to normal", run: () => {
         document.querySelector(".pg-site")?.classList.remove("pg-norail");
         toast("Rail shown");
       } },
@@ -18305,7 +18305,8 @@ BY: Thomas \u2014 graphic design and motion`);
     ], [lang, theme, calm, sound, t.shareCopied, t.savedToast, onClose, onHelp, setTheme, setCalm, setSound2]);
     if (!open2) return null;
     const needle = query.trim().toLowerCase();
-    const shown = (needle ? tools.filter((tool) => `${tool.label} ${tool.note} ${tool.group}`.toLowerCase().includes(needle)) : tools).slice().sort((a, b) => a.n - b.n);
+    const unique = tools.filter((tool, index, all) => all.findIndex((other) => other.label === tool.label) === index).slice(0, 100);
+    const shown = (needle ? unique.filter((tool) => `${tool.label} ${tool.note} ${tool.group}`.toLowerCase().includes(needle)) : unique).slice().sort((a, b) => a.n - b.n);
     const groups = shown.reduce((acc, tool) => {
       acc[tool.group] = acc[tool.group] ?? [];
       acc[tool.group].push(tool);
@@ -18321,7 +18322,7 @@ BY: Thomas \u2014 graphic design and motion`);
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-title", children: lang === "ar" ? "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0623\u062F\u0648\u0627\u062A" : "Toolkit" }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-sub", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { dir: "ltr", children: [
-            tools.length,
+            unique.length,
             " ",
             lang === "ar" ? "\u0623\u062F\u0627\u0629 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629" : "tools on this page"
           ] }) })
@@ -18874,14 +18875,22 @@ Thomas \u2014 graphic design and motion
       setEntered(true);
     };
     (0, import_react8.useEffect)(() => {
-      if (!entered) return;
       const match = /^#\/work\/(p\d{2})$/.exec(window.location.hash);
       if (!match) return;
-      const target = document.getElementById("work");
-      if (!target) return;
-      window.setTimeout(() => {
-        window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 6);
-      }, 320);
+      let tries = 0;
+      const jump = () => {
+        const intro = document.querySelector(".pg-intro");
+        const target = document.getElementById("work");
+        if (!intro && target) {
+          window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 6);
+          return;
+        }
+        if (tries < 20) {
+          tries += 1;
+          window.setTimeout(jump, 200);
+        }
+      };
+      jump();
     }, [entered]);
     (0, import_react8.useEffect)(() => {
       document.body.style.overflow = entered ? "" : "hidden";
