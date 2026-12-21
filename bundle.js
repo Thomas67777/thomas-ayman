@@ -14831,7 +14831,7 @@
       what: "My own mark: the word TOMMY cut from a black field, a leaf drawn in one line beside it, and the line \u062A\u0635\u0645\u064A\u0645\u0643 \u0641\u064A \u0627\u0645\u0627\u0646 underneath.",
       width: 500,
       height: 500,
-      format: "Square, 1:1",
+      format: "Square",
       made: "Custom letterforms, one-line leaf drawing, black field."
     },
     {
@@ -14842,7 +14842,7 @@
       what: "Story ad for a coffee shop: beans, cups and a croissant stacked on card panels under a phone-notification shape, with three order buttons below.",
       width: 360,
       height: 720,
-      format: "Story, 9:16",
+      format: "Story",
       made: "Product photography, tan and cream palette, interface mock card."
     },
     {
@@ -14853,7 +14853,7 @@
       what: "Fashion story: one model in black against white, cut into a four-frame editorial grid, closed by a shop bar at the foot.",
       width: 360,
       height: 720,
-      format: "Story, 9:16",
+      format: "Story",
       made: "Four studio photos, hard crop, black on white."
     },
     {
@@ -14864,7 +14864,7 @@
       what: "Graduation promo for a law graduate: portrait in a suit and tarboosh holding a gavel, framed in gold, with the Arabic headline for Tuesday\u2019s defence across the lower third.",
       width: 736,
       height: 914,
-      format: "Portrait, 4:5",
+      format: "Portrait",
       made: "Portrait photography, gilded Arabic serif, warm grade."
     },
     {
@@ -14875,7 +14875,7 @@
       what: "Bakery ad: a croissant and coffee on a plate inside a drawn cream frame, with the order line and the shop\u2019s handle in the foot.",
       width: 1414,
       height: 1999,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Product photo, drawn frame, cream and olive palette."
     },
     {
@@ -14886,7 +14886,7 @@
       what: "Meetup post for a travel-ideas page: a speaker mid-sentence, the headline marked over him in highlighter yellow.",
       width: 1536,
       height: 1024,
-      format: "Landscape, 3:2",
+      format: "Landscape",
       made: "Event photograph, marker-yellow highlights, Arabic display type."
     },
     {
@@ -14909,7 +14909,7 @@
       what: "Christmas piece: the star over Bethlehem with three shepherds on the ridge, built from layered night photographs.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Layered night photography, star flare, painted horizon."
     },
     {
@@ -14920,7 +14920,7 @@
       what: "Church poster for a season of renewal: Saint George on horseback above the congregation, smoke and gold through the middle.",
       width: 1122,
       height: 1402,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Composite of icon painting, smoke, gilded Arabic type."
     },
     {
@@ -14931,7 +14931,7 @@
       what: "Ramadan collection post: a woman in an abaya holding a lantern against a sand field, soft serif type at the right.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Studio photo, lantern light, sand palette."
     },
     {
@@ -14942,7 +14942,7 @@
       what: "Welcome post for a team page: the word TEAM set oversized on graph paper behind a tilted photo frame, orange marks tying the two together.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Graph-paper grid, oversized grotesque, orange accents."
     },
     {
@@ -14953,7 +14953,7 @@
       what: "Real-estate ad for a compound in the New Administrative Capital: the tower in a yellow disc over a list of unit features and payment terms.",
       width: 1414,
       height: 2e3,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Architectural photo, yellow disc, Arabic feature list.",
       note: "The phone number in the artwork is a template placeholder."
     },
@@ -14965,7 +14965,7 @@
       what: "Editorial page: a model in black cut into offset panels with the price set large as the anchor.",
       width: 1414,
       height: 2e3,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Studio photos, offset panel grid, red price tag."
     },
     {
@@ -14976,7 +14976,7 @@
       what: "Sale post: a quarter off a womenswear drop, the model in a cream blazer over a strip of the pieces on offer.",
       width: 1414,
       height: 1999,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Two photos, beige field, soft shadowed type."
     },
     {
@@ -14987,7 +14987,7 @@
       what: "Lookbook cover in burgundy: a seated model, three inset shots, and the collection notes stacked at the right.",
       width: 1414,
       height: 1999,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Three studio photos, burgundy field, serif title."
     },
     {
@@ -14998,7 +14998,7 @@
       what: "Menswear post: NEW MEN running vertically down the left edge beside a model in denim, with a shop button under him.",
       width: 1414,
       height: 1999,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Vertical type, cream field, studio photo."
     },
     {
@@ -15009,7 +15009,7 @@
       what: "Jewellery promotion: rings and chains photographed close, 60% off set in serif over a blush ground.",
       width: 1414,
       height: 1999,
-      format: "Portrait, 1:1.41",
+      format: "Portrait",
       made: "Macro jewellery photography, blush palette, serif numerals."
     },
     {
@@ -15020,7 +15020,7 @@
       what: "Burger ad on an orange field: the sandwich oversized, the headline \u0645\u0642\u0631\u0645\u0646\u0634 \u0648\u0645\u0648\u0648\u0648\u0635 wrapped around it.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Cut-out product photo, orange field, Arabic display type.",
       note: "The phone number in the artwork is a template placeholder."
     },
@@ -15032,7 +15032,7 @@
       what: "Fragrance post for Saudi National Day: a bottle standing on rock in green light, the Arabic line set small beside it.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Product photo, green gel lighting, Arabic script."
     },
     {
@@ -15043,7 +15043,7 @@
       what: "Second burger post, on a purple-to-orange gradient: the sandwich cut out, a crunch tag over it, and the branch address in the foot.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Cut-out product photo, gradient field, Arabic type.",
       note: "The address and phone in the artwork are template placeholders."
     },
@@ -15055,7 +15055,7 @@
       what: "Burger ad on black: the sandwich cut out at the centre, a two-line Arabic headline above it, and the shop's red mark in the corner.",
       width: 1080,
       height: 1080,
-      format: "Post, 1:1",
+      format: "Post",
       made: "Cut-out product photo, black field, Arabic display type."
     },
     {
@@ -15066,7 +15066,7 @@
       what: "Coffee-day post: the frame filled with roasted beans, a cup seen from above, script lettering laid over the middle and an order button under it.",
       width: 940,
       height: 788,
-      format: "Landscape, 6:5",
+      format: "Landscape",
       made: "Bean texture, overhead cup shot, brush script."
     },
     {
@@ -15077,7 +15077,7 @@
       what: "Sale post for 11.11: a filled croissant on a white plate, the date set huge in orange above it, a discount disc and a shop button below.",
       width: 1080,
       height: 1350,
-      format: "Post, 4:5",
+      format: "Post",
       made: "Product photo, cream field, orange numerals."
     },
     {
@@ -15088,7 +15088,7 @@
       what: "Beauty sale post: a shopping cart full of product on a cream field, a starburst sticker of discounts at the top right, the shop line under it.",
       width: 1080,
       height: 1080,
-      format: "Post, 1:1",
+      format: "Post",
       made: "Cut-out product photo, starburst badge, cream palette."
     },
     {
@@ -15099,7 +15099,7 @@
       what: "Collection post: a model seated in beige loungewear inside a thin gold frame, the collection line centred over her.",
       width: 1080,
       height: 1080,
-      format: "Post, 1:1",
+      format: "Post",
       made: "Studio photo, gold hairline frame, sand palette."
     },
     {
@@ -15110,7 +15110,7 @@
       what: "Jewellery offer: two product panels, a watch and a bracelet, on cream with 50% off set in a light serif.",
       width: 1080,
       height: 1080,
-      format: "Post, 1:1",
+      format: "Post",
       made: "Two product photos, cream field, serif numerals."
     },
     {
@@ -15121,7 +15121,7 @@
       what: "Lanyard mockup for a card company: an orange strap and badge in the middle, a blue wave illustration along the foot.",
       width: 1080,
       height: 1620,
-      format: "Print, 2:3",
+      format: "Print",
       made: "Product mockup, orange and blue, badge artwork.",
       note: "Brand name in the artwork is a template placeholder."
     },
@@ -15133,7 +15133,7 @@
       what: "Church poster: two patriarchs in white and gold vestments behind an open book, a chalice and oil jars lit gold, Arabic titles across the top.",
       width: 1080,
       height: 1620,
-      format: "Poster, 2:3",
+      format: "Poster",
       made: "Composite photography, gold light, painted texture."
     },
     {
@@ -15144,7 +15144,7 @@
       what: "Second church poster: an elder saint writing at a desk by lamplight, a hand reaching out of the dark at the foot, gold Arabic titles.",
       width: 1080,
       height: 1620,
-      format: "Poster, 2:3",
+      format: "Poster",
       made: "Composite photography, firelight, painted texture."
     },
     {
@@ -15155,7 +15155,7 @@
       what: "Graduation post for a school: a class photo of children in caps and gowns beside a navy panel carrying the congratulations in gold.",
       width: 2048,
       height: 1393,
-      format: "Landscape, 3:2",
+      format: "Landscape",
       made: "Event photo, navy panel, gold Arabic type."
     },
     {
@@ -15166,7 +15166,7 @@
       what: "Retouch sample, the after: a church facade cleaned up, the sky balanced and the plaza emptied, labelled after at the top.",
       width: 1080,
       height: 1440,
-      format: "Post, 3:4",
+      format: "Post",
       made: "Photo retouch, colour balance, object removal."
     },
     {
@@ -15177,7 +15177,7 @@
       what: "The same frame before the retouch: flat light, a car left in the plaza, a duller sky. It is shown with the after beside it.",
       width: 1080,
       height: 1440,
-      format: "Post, 3:4",
+      format: "Post",
       made: "Original photograph, unretouched."
     },
     {
@@ -15188,7 +15188,7 @@
       what: "Gym promo: a coach holding a numbered card in a purple-lit boxing gym, the Arabic line set in neon along the bottom.",
       width: 1280,
       height: 714,
-      format: "Landscape, 16:9",
+      format: "Landscape",
       made: "Event photo, purple gel lighting, neon type."
     },
     {
@@ -15199,7 +15199,7 @@
       what: "Conference poster: a father holding a child in warm light, a gold Arabic headline above them and the schedule block at the foot.",
       width: 1080,
       height: 1610,
-      format: "Poster, 2:3",
+      format: "Poster",
       made: "Portrait photography, gold type, small print block."
     },
     {
@@ -15210,7 +15210,7 @@
       what: "Gospel piece: the number 99 in orange on smoke, a small figure hanging from the last digit, the verse set under it.",
       width: 736,
       height: 1308,
-      format: "Story, 9:16",
+      format: "Story",
       made: "Numerals as the subject, smoke texture, serif verse."
     },
     {
@@ -15221,7 +15221,7 @@
       what: "Night version of the church: the bell tower against a full moon, the building mirrored in the wet ground.",
       width: 941,
       height: 1672,
-      format: "Story, 9:16",
+      format: "Story",
       made: "Composite: night sky, moon, wet-ground reflection."
     }
   ];
@@ -15532,7 +15532,7 @@
         { number: "03", name: "Social cutdown", detail: "Thirty seconds from a longer edit." },
         { number: "04", name: "Logo sting", detail: "Three seconds, sound included." }
       ],
-      requestKicker: "04 \u2014 Request",
+      requestKicker: "05 \u2014 Request",
       requestTitle: "Tell me what you want to pay",
       requestBody: "Pick the kind of work, how long you can wait, and the price you have in mind. The message writes itself and opens in WhatsApp, so nothing is sent until you press send there.",
       kindLabel: "Kind of work",
@@ -15560,7 +15560,7 @@
       sendItems: ["What you are selling, in one sentence", "Who has to stop and look at it", "Any photos, logos or files you already have", "The size you post in, or I will pick it"],
       nextTitle: "What happens next",
       nextItems: ["I reply with a price and a date", "You pay half to start", "I send one still to approve", "Then the rest, and the files"],
-      contactKicker: "05 \u2014 Contact",
+      contactKicker: "06 \u2014 Contact",
       contactTitle: "Say hello",
       contactBody: "WhatsApp is the fastest way to reach me. Send the kind of work and your budget, and I answer with a price and a date.",
       contactCta: "MESSAGE ME ON WHATSAPP",
@@ -15616,7 +15616,7 @@
       paletteCopy: "Copy",
       hexCopied: "Colour copied",
       linkToPoster: "Copy a link to this poster",
-      processKicker: "Process",
+      processKicker: "04 \u2014 Process",
       processTitle: "How a job actually runs",
       processBody: "Four steps, the same every time, so you always know what happens next and what I need from you.",
       processSteps: [
@@ -15710,7 +15710,7 @@
         { number: "\u0660\u0663", name: "\u0643\u0627\u062A \u062F\u0627\u0648\u0646 \u0633\u0648\u0634\u064A\u0627\u0644", detail: "\u062A\u0644\u0627\u062A\u064A\u0646 \u062B\u0627\u0646\u064A\u0629 \u0645\u0646 \u0645\u0648\u0646\u062A\u0627\u062C \u0623\u0637\u0648\u0644." },
         { number: "\u0660\u0664", name: "\u0644\u0648\u062C\u0648 \u0633\u062A\u064A\u0646\u062C", detail: "\u062A\u0644\u0627\u062A \u062B\u0648\u0627\u0646\u064A\u060C \u0628\u0627\u0644\u0635\u0648\u062A." }
       ],
-      requestKicker: "\u0660\u0664 \u2014 \u0627\u0644\u0637\u0644\u0628",
+      requestKicker: "\u0660\u0665 \u2014 \u0627\u0644\u0637\u0644\u0628",
       requestTitle: "\u0642\u0648\u0644 \u0644\u064A \u0639\u0627\u064A\u0632 \u062A\u062F\u0641\u0639 \u0643\u0627\u0645",
       requestBody: "\u0627\u062E\u062A\u0627\u0631 \u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644\u060C \u0648\u0627\u0644\u0645\u062F\u0629 \u0627\u0644\u0644\u064A \u062A\u0642\u062F\u0631 \u062A\u0633\u062A\u0646\u0649\u060C \u0648\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u0643. \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062A\u062A\u0643\u062A\u0628 \u0644\u0648\u062D\u062F\u0647\u0627 \u0648\u062A\u0641\u062A\u062D \u0641\u064A \u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0641\u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u063A\u064A\u0631 \u0644\u0645\u0627 \u062A\u062F\u0648\u0633 \u0625\u0631\u0633\u0627\u0644 \u0647\u0646\u0627\u0643.",
       kindLabel: "\u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644",
@@ -15738,7 +15738,7 @@
       sendItems: ["\u0628\u062A\u0628\u064A\u0639 \u0625\u064A\u0647\u060C \u0641\u064A \u062C\u0645\u0644\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0645\u064A\u0646 \u0627\u0644\u0645\u0641\u0631\u0648\u0636 \u064A\u0642\u0641 \u0648\u064A\u0628\u0635", "\u0623\u064A \u0635\u0648\u0631 \u0623\u0648 \u0644\u0648\u062C\u0648 \u0623\u0648 \u0645\u0644\u0641\u0627\u062A \u0639\u0646\u062F\u0643", "\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u0646\u0632\u0644 \u0628\u064A\u0647\u060C \u0623\u0648 \u0623\u0646\u0627 \u0623\u062E\u062A\u0627\u0631"],
       nextTitle: "\u0628\u064A\u062D\u0635\u0644 \u0625\u064A\u0647 \u0628\u0639\u062F \u0643\u062F\u0647",
       nextItems: ["\u0628\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0633\u0639\u0631 \u0648\u0645\u064A\u0639\u0627\u062F", "\u062A\u062F\u0641\u0639 \u0646\u0635 \u0627\u0644\u0645\u0628\u0644\u063A \u0639\u0634\u0627\u0646 \u0646\u0628\u062F\u0623", "\u0628\u0628\u0639\u062A\u0644\u0643 \u0635\u0648\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u062A\u0648\u0627\u0641\u0642 \u0639\u0644\u064A\u0647\u0627", "\u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0644\u0628\u0627\u0642\u064A \u0648\u0627\u0644\u0645\u0644\u0641\u0627\u062A"],
-      contactKicker: "\u0660\u0665 \u2014 \u0643\u0644\u0651\u0645\u0646\u064A",
+      contactKicker: "\u0660\u0666 \u2014 \u0643\u0644\u0651\u0645\u0646\u064A",
       contactTitle: "\u0642\u0648\u0644 \u0644\u064A \u0623\u0647\u0644\u0627\u064B",
       contactBody: "\u0627\u0644\u0648\u0627\u062A\u0633\u0627\u0628 \u0623\u0633\u0631\u0639 \u0637\u0631\u064A\u0642\u0629 \u062A\u0648\u0635\u0644\u0646\u064A. \u0627\u0628\u0639\u062A \u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644 \u0648\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629\u060C \u0648\u0623\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0633\u0639\u0631 \u0648\u0645\u064A\u0639\u0627\u062F.",
       contactCta: "\u0643\u0644\u0651\u0645\u0646\u064A \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628",
@@ -15794,7 +15794,7 @@
       paletteCopy: "\u0627\u0646\u0633\u062E",
       hexCopied: "\u0627\u0644\u0644\u0648\u0646 \u0627\u062A\u0646\u0633\u062E",
       linkToPoster: "\u0627\u0646\u0633\u062E \u0644\u064A\u0646\u0643 \u0627\u0644\u0628\u0648\u0633\u062A\u0631 \u062F\u0647",
-      processKicker: "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0634\u063A\u0644",
+      processKicker: "\u0660\u0664 \u2014 \u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0634\u063A\u0644",
       processTitle: "\u0627\u0644\u0634\u063A\u0644 \u0628\u064A\u0645\u0634\u064A \u0625\u0632\u0627\u064A",
       processBody: "\u0623\u0631\u0628\u0639 \u062E\u0637\u0648\u0627\u062A\u060C \u0646\u0641\u0633 \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0643\u0644 \u0645\u0631\u0629\u060C \u0639\u0634\u0627\u0646 \u062A\u0639\u0631\u0641 \u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u062C\u0627\u064A \u0648\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u0623\u0646\u0627 \u0645\u062D\u062A\u0627\u062C\u0647 \u0645\u0646\u0643.",
       processSteps: [
@@ -17222,14 +17222,29 @@
   function ChapterRail({ lang, items }) {
     const [active, setActive] = import_react3.default.useState(items[0]?.id ?? "");
     import_react3.default.useEffect(() => {
-      const elements = items.map((item) => document.getElementById(item.id)).filter((element) => Boolean(element));
-      if (!elements.length || !("IntersectionObserver" in window)) return;
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((entry2) => entry2.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      }, { threshold: [0.18, 0.5], rootMargin: "-20% 0px -30% 0px" });
-      elements.forEach((element) => observer.observe(element));
-      return () => observer.disconnect();
+      let frame2 = 0;
+      const pick = () => {
+        frame2 = 0;
+        const line = window.innerHeight * 0.45;
+        let current = items[0]?.id ?? "";
+        for (const item of items) {
+          const element = document.getElementById(item.id);
+          if (!element) continue;
+          if (element.getBoundingClientRect().top <= line) current = item.id;
+        }
+        setActive((value) => value === current ? value : current);
+      };
+      const onScroll = () => {
+        if (!frame2) frame2 = requestAnimationFrame(pick);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      pick();
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        if (frame2) cancelAnimationFrame(frame2);
+      };
     }, [items]);
     return (0, import_jsx_runtime3.jsx)("nav", { className: "pg-rail", "aria-label": lang === "ar" ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062D\u0629" : "Sections", children: items.map((item) => (0, import_jsx_runtime3.jsxs)("a", { href: `#${item.id}`, className: `pg-rail-item ${active === item.id ? "is-on" : ""}`, children: [
       (0, import_jsx_runtime3.jsx)(RailMatrix, { on: active === item.id }),
@@ -17359,6 +17374,56 @@
             (0, import_jsx_runtime3.jsx)("path", { d: "M9 8.6c.4-.9 1-.9 1.3 0l.5 1.2-.8.9c.6 1.3 1.6 2.2 2.9 2.8l.9-.8 1.2.5c.9.4.9 1 0 1.4-1 .5-2.3.3-3.7-.6-1.5-1-2.6-2.4-3.1-4-.2-.6-.1-1.1.3-1.4z", fill: "currentColor" })
           ] }),
           (0, import_jsx_runtime3.jsx)("span", { children: t.ctaWhats })
+        ]
+      }
+    );
+  }
+  function MobileDock({ lang, show, progress }) {
+    const t = copy[lang];
+    const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
+    const p = Math.max(0, Math.min(1, progress || 0));
+    return (0, import_jsx_runtime3.jsxs)(
+      "div",
+      {
+        className: `pg-phone-dock ${show ? "is-on" : ""}`,
+        children: [
+          (0, import_jsx_runtime3.jsx)("span", { className: "pg-phone-dock-line", "aria-hidden": "true", style: { transform: `scaleX(${p})` } }),
+          (0, import_jsx_runtime3.jsxs)(
+            "a",
+            {
+              className: "pg-phone-dock-cta",
+              href: `https://wa.me/201279595316?text=${encodeURIComponent(message)}`,
+              target: "_blank",
+              rel: "noreferrer",
+              onClick: soundWhatsApp,
+              "aria-label": t.contactCta,
+              tabIndex: show ? 0 : -1,
+              children: [
+                (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
+                  (0, import_jsx_runtime3.jsx)("path", { d: "M12 3.2a8.6 8.6 0 0 0-7.3 13.1L3.4 21l4.9-1.3A8.6 8.6 0 1 0 12 3.2z", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+                  (0, import_jsx_runtime3.jsx)("path", { d: "M9 8.6c.4-.9 1-.9 1.3 0l.5 1.2-.8.9c.6 1.3 1.6 2.2 2.9 2.8l.9-.8 1.2.5c.9.4.9 1 0 1.4-1 .5-2.3.3-3.7-.6-1.5-1-2.6-2.4-3.1-4-.2-.6-.1-1.1.3-1.4z", fill: "currentColor" })
+                ] }),
+                (0, import_jsx_runtime3.jsx)("span", { children: t.ctaWhats })
+              ]
+            }
+          ),
+          (0, import_jsx_runtime3.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "pg-phone-dock-top",
+              onClick: () => {
+                tick();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              },
+              "aria-label": lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
+              title: lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
+              tabIndex: show ? 0 : -1,
+              children: (0, import_jsx_runtime3.jsx)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
+                (0, import_jsx_runtime3.jsx)("path", { d: "M12 19V6M12 6l-6 6M12 6l6 6", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round", strokeLinejoin: "round" })
+              ] })
+            }
+          )
         ]
       }
     );
@@ -18003,6 +18068,15 @@
     }, [lightbox, go, t.lang]);
     const askMessage = lang === "ar" ? `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0628\u0648\u0633\u062A\u0631 \xAB${current.title}\xBB \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 (${siteUrl(`#/work/${poster.id}`)}) \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u062A\u0641\u0627\u0635\u064A\u0644 \u0623\u0643\u062A\u0631.` : `Hi Thomas, I saw "${current.title}" on your site (${siteUrl(`#/work/${poster.id}`)}) and I would like to know more about it.`;
     const posterUrl = siteUrl(`#/work/${poster.id}`);
+    const ratioLabel = (width, height, lang2) => {
+      if (!width || !height) return "";
+      const value = width / height;
+      const known = [[1, "1:1"], [4 / 5, "4:5"], [3 / 4, "3:4"], [2 / 3, "2:3"], [9 / 16, "9:16"], [16 / 9, "16:9"], [3 / 2, "3:2"], [6 / 5, "6:5"], [5 / 4, "5:4"], [1 / 1.41, "1:1.41"], [1 / 2, "1:2"], [21 / 9, "21:9"]];
+      let best = known[0];
+      for (const item of known) if (Math.abs(item[0] - value) < Math.abs(best[0] - value)) best = item;
+      const label = Math.abs(best[0] - value) < 0.02 ? best[1] : `${Math.round(value * 100) / 100}:1`;
+      return lang2 === "ar" ? ` \xB7 ${label.replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)])}` : ` \xB7 ${label}`;
+    };
     const body = (id) => {
       const text = readPoster(lang, id);
       return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
@@ -18017,7 +18091,10 @@
             " \xD7 ",
             lang === "ar" ? toArabicDigits(text.poster.height) : text.poster.height
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: text.format }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+            text.format,
+            ratioLabel(text.poster.width, text.poster.height, lang)
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: text.made })
         ] }),
         text.note && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-world-note", children: text.note })
@@ -18582,8 +18659,8 @@
       return posters.find((item) => item.id === id) ?? posters[0];
     };
     const tools = (0, import_react8.useMemo)(() => [
-      { n: 1, group: "Go", label: "The archive", note: "Every poster, one world at a time", run: () => go("work") },
-      { n: 2, group: "Go", label: "About", note: "The plain-words version", run: () => go("about") },
+      { n: 1, group: "Go", label: "About", note: "The plain-words version", run: () => go("about") },
+      { n: 2, group: "Go", label: "The archive", note: "Every poster, one world at a time", run: () => go("work") },
       { n: 3, group: "Go", label: "Video room", note: "Six cuts", run: () => go("motion") },
       { n: 4, group: "Go", label: "Process", note: "How a job runs", run: () => go("process") },
       { n: 5, group: "Go", label: "Request", note: "Prices, payment, brief", run: () => go("request") },
@@ -19459,7 +19536,7 @@ Thomas \u2014 graphic design and motion
     const [budget, setBudget] = (0, import_react10.useState)("");
     const [name, setName] = (0, import_react10.useState)("");
     const [note2, setNote] = (0, import_react10.useState)("");
-    const [wallet, setWallet] = (0, import_react10.useState)("orange");
+    const [wallet, setWallet] = (0, import_react10.useState)("");
     const [count, setCount] = (0, import_react10.useState)(1);
     const water = useWater(0.8);
     (0, import_react10.useEffect)(() => {
@@ -19473,22 +19550,23 @@ Thomas \u2014 graphic design and motion
       { id: "vodafone", name: "Vodafone Cash", number: settings.wallets.vodafone ?? "" },
       { id: "etisalat", name: "Etisalat Cash", number: settings.wallets.etisalat ?? "" },
       { id: "orange", name: "Orange Cash", number: settings.wallets.orange ?? "" }
-    ], [settings]);
-    const active = wallets.find((item) => item.id === wallet) ?? wallets[2];
+    ].filter((item) => item.number.trim().length > 0), [settings]);
+    const active = wallets.find((item) => item.id === wallet) ?? null;
+    const digits = (value) => lang === "ar" ? String(value).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(value);
     const message = (0, import_react10.useMemo)(() => {
       const lines = lang === "ar" ? [
-        `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0623\u0646\u0627 ${name.trim() || "\u2014"}.`,
-        `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${count} (\u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ${money(price, "ar")}).`,
+        name.trim() ? `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0623\u0646\u0627 ${name.trim()}.` : "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644.",
+        `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)} (\u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ${money(price, "ar")}).`,
         `\u0627\u0644\u0645\u064A\u0639\u0627\u062F: ${t.waits[wait]}.`,
-        `\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A: ${budget.trim() || "\u2014"}.`,
-        active.number ? `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}: ${active.number}.` : `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}\u060C \u0627\u0628\u0639\u062A\u0644\u064A \u0627\u0644\u0631\u0642\u0645.`,
+        budget.trim() ? `\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A: ${budget.trim()}.` : "",
+        active ? active.number ? `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}: ${active.number}.` : `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}\u060C \u0627\u0628\u0639\u062A\u0644\u064A \u0627\u0644\u0631\u0642\u0645.` : "",
         note2.trim() ? `\u0645\u0644\u0627\u062D\u0638\u0627\u062A: ${note2.trim()}` : ""
       ] : [
-        `Hi Thomas, I'm ${name.trim() || "\u2014"}.`,
-        `I need: ${chosen.label.en.toLowerCase()} \xD7 ${count} (from ${money(price, "en")}).`,
+        name.trim() ? `Hi Thomas, I'm ${name.trim()}.` : "Hi Thomas, I saw your site and I would like to talk about work.",
+        `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)} (from ${money(price, "en")}).`,
         `When: ${t.waits[wait].toLowerCase()}.`,
-        `Budget in mind: ${budget.trim() || "\u2014"}.`,
-        active.number ? `I'll send the transfer by ${active.name} to ${active.number}.` : `I'd like to pay by ${active.name} \u2014 send me the number.`,
+        budget.trim() ? `Budget in mind: ${budget.trim()}.` : "",
+        active ? active.number ? `I'll send the transfer by ${active.name} to ${active.number}.` : `I'd like to pay by ${active.name} \u2014 send me the number.` : "",
         note2.trim() ? `Notes: ${note2.trim()}` : ""
       ];
       return lines.filter(Boolean).join(lang === "ar" ? " " : "\n");
@@ -19522,7 +19600,7 @@ Thomas \u2014 graphic design and motion
                     " ",
                     money(settings.prices[item.id] ?? item.from, lang)
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
+                  (settings.usd?.[item.id] ?? 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
                   /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
                 ]
               },
@@ -19574,7 +19652,7 @@ Thomas \u2014 graphic design and motion
           ),
           /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-field", children: [
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-field-label", children: t.payLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "pg-wallets", children: wallets.map((item) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `pg-wallet ${item.number ? "is-set" : "is-unset"} ${wallet === item.id ? "is-on" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "pg-wallets", children: wallets.map((item) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `pg-wallet is-set ${wallet === item.id ? "is-on" : ""}`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "pg-wallet-pick", onClick: () => {
                 tick();
                 setWallet(item.id);
@@ -19582,7 +19660,7 @@ Thomas \u2014 graphic design and motion
                 /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-dot", "aria-hidden": "true" }),
                 /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-name", children: item.name })
               ] }),
-              item.number ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -19601,7 +19679,7 @@ Thomas \u2014 graphic design and motion
                     ] })
                   ]
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-unset", children: t.notSet })
+              )
             ] }, item.id)) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "pg-enquiry-actions", children: [
@@ -19691,7 +19769,7 @@ Thomas \u2014 graphic design and motion
         const host = node.parentElement;
         if (host && !host.closest(IGNORE) && !seen.has(host)) {
           const style = getComputedStyle(host);
-          if (style.visibility === "hidden" || style.display === "none" || parseFloat(style.opacity) < 0.1) {
+          if (style.visibility === "hidden" || style.display === "none") {
             seen.add(host);
           } else {
             const range = document.createRange();
@@ -19791,6 +19869,7 @@ Thomas \u2014 graphic design and motion
       { id: "about", label: t.navAbout },
       { id: "motion", label: t.navVideo },
       { id: "process", label: t.navProcess },
+      { id: "request", label: lang === "ar" ? "\u0627\u0644\u0637\u0644\u0628" : "Request" },
       { id: "contact", label: t.navContact }
     ];
     const [cardClear, setCardClear] = (0, import_react11.useState)(false);
@@ -20012,6 +20091,7 @@ Thomas \u2014 graphic design and motion
       ),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 && !cardClear && !floatClear }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BackToTop, { lang, show: scrollY > 900 && !cardClear && !topClear, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(MobileDock, { lang, show: entered && scrollY > 520 && !cardClear, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
         MobileMenu,
         {
@@ -20251,14 +20331,18 @@ Thomas \u2014 graphic design and motion
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {})
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
           "button",
           {
             type: "button",
             className: "pg-pill pg-pill-lang",
             onClick: () => setLang(lang === "ar" ? "en" : "ar"),
             lang: lang === "ar" ? "en" : "ar",
-            children: t.langSwitch
+            "aria-label": t.langSwitch,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-lang-long", "aria-hidden": "true", children: t.langSwitch }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-lang-short", "aria-hidden": "true", children: lang === "ar" ? "EN" : "AR" })
+            ]
           }
         )
       ] })
@@ -20315,10 +20399,7 @@ Thomas \u2014 graphic design and motion
                   },
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-s-mark", "aria-hidden": "true", children: SOCIAL_MARKS[social.name] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "pg-s-label", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-s-a", children: social.name }),
-                      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: social.name })
-                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-s-label", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-s-a", children: social.name }) }),
                     /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
                   ]
                 }
@@ -20511,12 +20592,38 @@ Thomas \u2014 graphic design and motion
   }
   function Owner() {
     const [open2, setOpen] = (0, import_react11.useState)(false);
+    const panelRef = (0, import_react11.useRef)(null);
+    const openRef = (0, import_react11.useRef)(null);
     const [code, setCode] = (0, import_react11.useState)("");
     const [reveal, setReveal] = (0, import_react11.useState)(false);
     const [unlocked, setUnlocked] = (0, import_react11.useState)(false);
     const [error2, setError] = (0, import_react11.useState)("");
     const [state, setState] = (0, import_react11.useState)("idle");
     const ringRef = (0, import_react11.useRef)(null);
+    (0, import_react11.useEffect)(() => {
+      if (!open2) return;
+      const onKey = (event) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+          openRef.current?.focus();
+        }
+      };
+      const onDown = (event) => {
+        const node = panelRef.current;
+        const target = event.target;
+        if (!node || !target) return;
+        if (node.contains(target) || openRef.current?.contains(target)) return;
+        setOpen(false);
+      };
+      document.addEventListener("keydown", onKey);
+      document.addEventListener("pointerdown", onDown, true);
+      const first = panelRef.current?.querySelector("input, button, [tabindex]");
+      first?.focus();
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("pointerdown", onDown, true);
+      };
+    }, [open2]);
     const [draft, setDraft] = (0, import_react11.useState)({ title: "", tag: "", width: "", height: "", format: "", made: "", what: "", note: "" });
     const [settings, setSettings] = (0, import_react11.useState)(() => loadSettings());
     const strength = (() => {
@@ -20557,158 +20664,167 @@ Thomas \u2014 graphic design and motion
       }
     }, null, 2);
     return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-open", onClick: () => setOpen((value) => !value), children: "Owner" }),
-      open2 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "pg-owner-panel", children: !unlocked ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field pg-vault", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: "Code" }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: `pg-vault-box ${reveal ? "is-revealed" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: `pg-vault-ring is-${state}`, "aria-hidden": "true", ref: ringRef, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-open", ref: openRef, "aria-expanded": open2, "aria-controls": "pg-owner-panel", onClick: () => setOpen((value) => !value), children: "Owner" }),
+      open2 && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner-panel", id: "pg-owner-panel", ref: panelRef, role: "dialog", "aria-modal": "false", "aria-label": "Owner tools", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-owner-head-title", children: "Owner" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-close", "aria-label": "Close", onClick: () => {
+            setOpen(false);
+            openRef.current?.focus();
+          }, children: "\u2715" })
+        ] }),
+        !unlocked ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field pg-vault", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: "Code" }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: `pg-vault-box ${reveal ? "is-revealed" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: `pg-vault-ring is-${state}`, "aria-hidden": "true", ref: ringRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {})
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: `pg-eye ${reveal ? "is-on" : ""}`,
+                  "aria-pressed": reveal,
+                  "aria-label": reveal ? "Hide the code" : "Show the code",
+                  title: reveal ? "Hide the code" : "Show the code",
+                  onClick: (event) => {
+                    event.preventDefault();
+                    setReveal(!reveal);
+                    tick();
+                  },
+                  children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("path", { d: "M2.6 12s3.4-6.2 9.4-6.2S21.4 12 21.4 12s-3.4 6.2-9.4 6.2S2.6 12 2.6 12z", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("circle", { cx: "12", cy: "12", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("path", { className: "pg-eye-slash", d: "M4 20L20 4", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" })
+                  ] })
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+                "input",
+                {
+                  type: reveal ? "text" : "password",
+                  value: code,
+                  onChange: (event) => {
+                    setCode(event.target.value);
+                    setState("idle");
+                    const el = ringRef.current;
+                    if (el) {
+                      const angle = event.target.value.length * 40 % 360;
+                      setSpring("vault", angle, (value) => {
+                        el.style.transform = `rotate(${value}deg)`;
+                      }, { stiffness: 260, damping: 18 });
+                      click();
+                    }
+                  },
+                  placeholder: "Your code",
+                  "aria-label": "Code"
+                }
+              )
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: `pg-strength is-${strength}`, "aria-live": "polite", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "pg-strength-bar", "aria-hidden": "true", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
               /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {})
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-              "button",
-              {
-                type: "button",
-                className: `pg-eye ${reveal ? "is-on" : ""}`,
-                "aria-pressed": reveal,
-                "aria-label": reveal ? "Hide the code" : "Show the code",
-                title: reveal ? "Hide the code" : "Show the code",
-                onClick: (event) => {
-                  event.preventDefault();
-                  setReveal(!reveal);
-                  tick();
-                },
-                children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("path", { d: "M2.6 12s3.4-6.2 9.4-6.2S21.4 12 21.4 12s-3.4 6.2-9.4 6.2S2.6 12 2.6 12z", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("circle", { cx: "12", cy: "12", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("path", { className: "pg-eye-slash", d: "M4 20L20 4", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" })
-                ] })
-              }
-            ),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-strength-word", children: strength ? strengthWord : "Your code" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: async () => {
+            if (Date.now() < OWNER_TRIES.until) {
+              setError("Too many tries. Wait a minute.");
+              return;
+            }
+            let digest = "";
+            try {
+              const bytes = new TextEncoder().encode(code.trim().toUpperCase());
+              const buffer = await crypto.subtle.digest("SHA-256", bytes);
+              digest = Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+            } catch {
+              digest = "";
+            }
+            if (digest === OWNER_HASH) {
+              setUnlocked(true);
+              setError("");
+              setState("open");
+              OWNER_TRIES.count = 0;
+              const el = ringRef.current;
+              if (el) setSpring("vault", 360, (value) => {
+                el.style.transform = `rotate(${value}deg)`;
+              }, { stiffness: 150, damping: 14 });
+              success();
+              return;
+            }
+            setState("wrong");
+            OWNER_TRIES.count += 1;
+            if (OWNER_TRIES.count >= 5) {
+              OWNER_TRIES.until = Date.now() + 6e4;
+              OWNER_TRIES.count = 0;
+              setError("Too many tries. Wait a minute.");
+            } else setError("That code does not open it.");
+          }, children: "Unlock" }),
+          error2 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-error", children: error2 })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "Fill this in for a new poster, then send me the block below. I add it to the wall." }),
+          fields.map(([key, label, hint]) => key === "title" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FormattedField, { label, value: draft[key], placeholder: hint, onChange: (value) => setDraft({ ...draft, title: value }) }, key) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: label }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("input", { value: draft[key], placeholder: hint, onChange: (event) => setDraft({ ...draft, [key]: event.target.value }) })
+          ] }, key)),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(OwnerTools, { lang: "en" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { className: "pg-owner-note pg-owner-warn", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: "Local preview only." }),
+            " Everything in this panel saves on this device and changes the page only in this browser. None of it publishes: to change what a client sees, send me the numbers and I set them in the build."
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "Prices, in Egyptian pounds." }),
+          PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: pack.label.en }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
               "input",
               {
-                type: reveal ? "text" : "password",
-                value: code,
-                onChange: (event) => {
-                  setCode(event.target.value);
-                  setState("idle");
-                  const el = ringRef.current;
-                  if (el) {
-                    const angle = event.target.value.length * 40 % 360;
-                    setSpring("vault", angle, (value) => {
-                      el.style.transform = `rotate(${value}deg)`;
-                    }, { stiffness: 260, damping: 18 });
-                    click();
-                  }
-                },
-                placeholder: "Your code",
-                "aria-label": "Code"
+                type: "number",
+                inputMode: "numeric",
+                value: String(settings.prices[pack.id] ?? pack.from),
+                onChange: (event) => update({ ...settings, prices: { ...settings.prices, [pack.id]: Number(event.target.value) || 0 } })
               }
             )
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: `pg-strength is-${strength}`, "aria-live": "polite", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "pg-strength-bar", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("i", {})
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-strength-word", children: strength ? strengthWord : "Your code" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: async () => {
-          if (Date.now() < OWNER_TRIES.until) {
-            setError("Too many tries. Wait a minute.");
-            return;
-          }
-          let digest = "";
-          try {
-            const bytes = new TextEncoder().encode(code.trim().toUpperCase());
-            const buffer = await crypto.subtle.digest("SHA-256", bytes);
-            digest = Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
-          } catch {
-            digest = "";
-          }
-          if (digest === OWNER_HASH) {
-            setUnlocked(true);
-            setError("");
-            setState("open");
-            OWNER_TRIES.count = 0;
-            const el = ringRef.current;
-            if (el) setSpring("vault", 360, (value) => {
-              el.style.transform = `rotate(${value}deg)`;
-            }, { stiffness: 150, damping: 14 });
-            success();
-            return;
-          }
-          setState("wrong");
-          OWNER_TRIES.count += 1;
-          if (OWNER_TRIES.count >= 5) {
-            OWNER_TRIES.until = Date.now() + 6e4;
-            OWNER_TRIES.count = 0;
-            setError("Too many tries. Wait a minute.");
-          } else setError("That code does not open it.");
-        }, children: "Unlock" }),
-        error2 && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-error", children: error2 })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "Fill this in for a new poster, then send me the block below. I add it to the wall." }),
-        fields.map(([key, label, hint]) => key === "title" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FormattedField, { label, value: draft[key], placeholder: hint, onChange: (value) => setDraft({ ...draft, title: value }) }, key) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("input", { value: draft[key], placeholder: hint, onChange: (event) => setDraft({ ...draft, [key]: event.target.value }) })
-        ] }, key)),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(OwnerTools, { lang: "en" }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { className: "pg-owner-note pg-owner-warn", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: "Local preview only." }),
-          " Everything in this panel saves on this device and changes the page only in this browser. None of it publishes: to change what a client sees, send me the numbers and I set them in the build."
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "Prices, in Egyptian pounds." }),
-        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: pack.label.en }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            "input",
-            {
-              type: "number",
-              inputMode: "numeric",
-              value: String(settings.prices[pack.id] ?? pack.from),
-              onChange: (event) => update({ ...settings, prices: { ...settings.prices, [pack.id]: Number(event.target.value) || 0 } })
-            }
-          )
-        ] }, pack.id)),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: 'Dollar prices for international clients. Leave one blank and it reads as price on request. The public site stays on "price on request" until you send me the figures.' }),
-        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "pg-field-label", children: [
-            pack.label.en,
-            " \u2014 USD"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            "input",
-            {
-              type: "number",
-              inputMode: "numeric",
-              value: String(settings.usd?.[pack.id] ?? ""),
-              placeholder: "Blank = on request",
-              onChange: (event) => update({ ...settings, usd: { ...settings.usd, [pack.id]: Number(event.target.value) || 0 } })
-            }
-          )
-        ] }, `usd-${pack.id}`)),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set. Local preview only, as above." }),
-        [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
-            "input",
-            {
-              inputMode: "numeric",
-              value: settings.wallets[id] ?? "",
-              onChange: (event) => update({ ...settings, wallets: { ...settings.wallets, [id]: event.target.value.trim() } })
-            }
-          )
-        ] }, id)),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "The six clips in About and the three photos live in the project files; changing one is a single file swap." })
-      ] }) })
+          ] }, pack.id)),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: 'Dollar prices for international clients. Leave one blank and it reads as price on request. The public site stays on "price on request" until you send me the figures.' }),
+          PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "pg-field-label", children: [
+              pack.label.en,
+              " \u2014 USD"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+              "input",
+              {
+                type: "number",
+                inputMode: "numeric",
+                value: String(settings.usd?.[pack.id] ?? ""),
+                placeholder: "Blank = on request",
+                onChange: (event) => update({ ...settings, usd: { ...settings.usd, [pack.id]: Number(event.target.value) || 0 } })
+              }
+            )
+          ] }, `usd-${pack.id}`)),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set. Local preview only, as above." }),
+          [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-field-label", children: label }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+              "input",
+              {
+                inputMode: "numeric",
+                value: settings.wallets[id] ?? "",
+                onChange: (event) => update({ ...settings, wallets: { ...settings.wallets, [id]: event.target.value.trim() } })
+              }
+            )
+          ] }, id)),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-owner-note", children: "The six clips in About and the three photos live in the project files; changing one is a single file swap." })
+        ] })
+      ] })
     ] });
   }
 
