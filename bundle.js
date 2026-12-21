@@ -17658,9 +17658,10 @@
   function defaultSettings() {
     const prices = {};
     for (const pack of PACKAGES) prices[pack.id] = pack.from;
+    const usd2 = {};
     const wallets = {};
     for (const wallet of WALLETS) wallets[wallet.id] = wallet.number;
-    return { prices, wallets };
+    return { prices, usd: usd2, wallets };
   }
   function loadSettings() {
     const base = defaultSettings();
@@ -17670,6 +17671,7 @@
       const saved = JSON.parse(raw);
       return {
         prices: { ...base.prices, ...saved.prices ?? {} },
+        usd: { ...base.usd, ...saved.usd ?? {} },
         wallets: { ...base.wallets, ...saved.wallets ?? {} }
       };
     } catch {
@@ -17683,6 +17685,10 @@
     }
   }
   var SETTINGS_EVENT = "thomas-settings-changed";
+  function usd(value, lang) {
+    if (!value) return lang === "ar" ? "\u0627\u0644\u0633\u0639\u0631 \u0639\u0646\u062F \u0627\u0644\u0637\u0644\u0628" : "price on request";
+    return lang === "ar" ? `${value} \u062F\u0648\u0644\u0627\u0631` : `$${value}`;
+  }
   function money(value, lang) {
     const digits = new Intl.NumberFormat("en-US").format(value);
     const arabic = digits.replace(/[0-9]/g, (digit) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(digit)]);
@@ -18313,10 +18319,11 @@ BY: Thomas \u2014 graphic design and motion`);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit", role: "dialog", "aria-modal": "true", "aria-label": "Toolkit", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-title", children: "Toolkit" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-title", children: lang === "ar" ? "\u0635\u0646\u062F\u0648\u0642 \u0627\u0644\u0623\u062F\u0648\u0627\u062A" : "Toolkit" }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-sub", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { dir: "ltr", children: [
             tools.length,
-            " tools on this page"
+            " ",
+            lang === "ar" ? "\u0623\u062F\u0627\u0629 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629" : "tools on this page"
           ] }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-sheet-close", onClick: () => {
@@ -18630,6 +18637,7 @@ Thomas \u2014 graphic design and motion
                     " ",
                     money(settings.prices[item.id] ?? item.from, lang)
                   ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
                   /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
                 ]
               },
@@ -18865,6 +18873,16 @@ Thomas \u2014 graphic design and motion
       }
       setEntered(true);
     };
+    (0, import_react8.useEffect)(() => {
+      if (!entered) return;
+      const match = /^#\/work\/(p\d{2})$/.exec(window.location.hash);
+      if (!match) return;
+      const target = document.getElementById("work");
+      if (!target) return;
+      window.setTimeout(() => {
+        window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 6);
+      }, 320);
+    }, [entered]);
     (0, import_react8.useEffect)(() => {
       document.body.style.overflow = entered ? "" : "hidden";
       return () => {
@@ -19511,6 +19529,23 @@ Thomas \u2014 graphic design and motion
             }
           )
         ] }, pack.id)),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-owner-note", children: "Dollar prices for international clients. Leave one blank and it reads as price on request." }),
+        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "pg-field-label", children: [
+            pack.label.en,
+            " \u2014 USD"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+            "input",
+            {
+              type: "number",
+              inputMode: "numeric",
+              value: String(settings.usd?.[pack.id] ?? ""),
+              placeholder: "Blank = on request",
+              onChange: (event) => update({ ...settings, usd: { ...settings.usd, [pack.id]: Number(event.target.value) || 0 } })
+            }
+          )
+        ] }, `usd-${pack.id}`)),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set." }),
         [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "pg-field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "pg-field-label", children: label }),
