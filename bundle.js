@@ -15465,7 +15465,7 @@
     Retouch: "\u0631\u064A\u062A\u0648\u0634"
   };
   function formatAr(format) {
-    return format.replace(/Square/i, "\u0645\u0631\u0628\u0639").replace(/Story/i, "\u0633\u062A\u0648\u0631\u064A").replace(/Post/i, "\u0628\u0648\u0633\u062A").replace(/(\d):(\d)/g, (_m, a, b) => `${toArabicDigits(a)}:${toArabicDigits(b)}`);
+    return format.replace(/Print/i, "\u0637\u0628\u0627\u0639\u0629").replace(/Poster/i, "\u0628\u0648\u0633\u062A\u0631").replace(/Portrait/i, "\u0637\u0648\u0644\u064A").replace(/Landscape/i, "\u0639\u0631\u0636\u064A").replace(/Square/i, "\u0645\u0631\u0628\u0639").replace(/Story/i, "\u0633\u062A\u0648\u0631\u064A").replace(/Post/i, "\u0628\u0648\u0633\u062A").replace(/(\d):(\d)/g, (_m, a, b) => `${toArabicDigits(a)}:${toArabicDigits(b)}`);
   }
   function toArabicDigits(value) {
     return String(value).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]);
@@ -15483,7 +15483,7 @@
       field: "Graphic design \xB7 Motion",
       langSwitch: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629",
       eyebrow: "GRAPHIC DESIGNER \xB7 MOTION \xB7 VIDEO",
-      heroName: "thomas designs",
+      heroName: "THOMAS DESIGNS",
       heroLine: "I make the poster, then make it move.",
       ctaWork: "VIEW MY WORK",
       ctaWhats: "WHATSAPP",
@@ -15493,7 +15493,7 @@
       aboutLede: "In plain words, for anyone who does not work in design.",
       aboutP1: "I design posters, ads and brand graphics, and then I animate them. If you need one image that stops someone scrolling, or a short video that explains a product, that is the whole job.",
       aboutP2: "Every project starts with what you are selling and who you are selling it to. I design the frame first. If it has to move, I animate that same frame instead of starting again, which is why the video looks like the poster.",
-      aboutP3: "I work online from Egypt, in Arabic and English. You get the files you will actually use: the post, the story, the print file, and the video cut to each platform\u2019s size.",
+      aboutP3: "I work online from Egypt, in Arabic and English. You get the files you will actually use: the post, the story, the print file, and the video cut to each platform's size.",
       factBased: "Based",
       factWorking: "Working",
       factStarted: "Started",
@@ -15504,14 +15504,14 @@
       factLanguagesValue: "Arabic, English",
       clipsKicker: "Short clips",
       clipsTitle: "Things I made that move",
-      clipsNote: "Tap any clip to hear it. Each one is under a minute and was cut by me, start to finish.",
+      clipsNote: "Tap any clip to hear it. Every cut here is short, and each one was cut by me, start to finish.",
       soundOn: "Sound on",
       soundOff: "Sound off",
       archiveKicker: "02 \u2014 Work",
       archiveWord: "ARCHIVE",
       archiveTitle: "Every poster I have finished",
       archiveLede: "Each one is shown as its own world: one colour, the poster centred, and the page re-skins itself as you move. Read what it is beside it, then ask me about it in one tap.",
-      archiveNote: "No order to them: this is every poster I have finished, in the order the files came in. Drag, use the arrows, or the left and right keys.",
+      archiveNote: "Every poster I have finished, in the order the files came in. Drag, use the arrows, or the left and right keys.",
       ask: "ASK ABOUT THIS ONE",
       ofLabel: "of",
       prev: "Previous poster",
@@ -15524,7 +15524,7 @@
       toolsNote: "The same set on every project, so a poster and its video are made by the same hands.",
       motionKicker: "03 \u2014 Video",
       motionTitle: "Video gets its own room",
-      motionBody: "Six cuts, all mine, from the first frame to the last export. Tap one to hear it. The showreel comes after these.",
+      motionBody: "Six cuts, all mine, from the first frame to the last export. Tap one to hear it.",
       motionNote: "The posters are stills. A still cannot show you a cut, so this is the moving half of the same work.",
       slots: [
         { number: "01", name: "Showreel 2026", detail: "Two minutes, the best of six years." },
@@ -15533,14 +15533,14 @@
         { number: "04", name: "Logo sting", detail: "Three seconds, sound included." }
       ],
       requestKicker: "05 \u2014 Request",
-      requestTitle: "Tell me what you want to pay",
-      requestBody: "Pick the kind of work, how long you can wait, and the price you have in mind. The message writes itself and opens in WhatsApp, so nothing is sent until you press send there.",
+      requestTitle: "Tell me your budget",
+      requestBody: "Pick the kind of work, how long you can wait, and your budget. The message writes itself and opens in WhatsApp, so nothing is sent until you press send there.",
       kindLabel: "Kind of work",
-      kinds: ["A poster", "A set of posts", "A campaign", "Video editing", "A showreel"],
+      kinds: ["One poster", "A set of posts", "A reel or motion piece", "A full identity"],
       waitLabel: "When you need it",
-      waits: ["Three days", "A week", "Two weeks", "Not urgent"],
-      priceLabel: "What you want to pay",
-      pricePlaceholder: "Your number, in any currency",
+      waits: ["Three days", "A week", "Two weeks", "Three weeks or more"],
+      priceLabel: "Your budget",
+      pricePlaceholder: "Your budget, in any currency",
       nameLabel: "Your name or brand",
       namePlaceholder: "Who I am talking to",
       noteLabel: "Anything I should know",
@@ -15548,7 +15548,7 @@
       requestCta: "OPEN WHATSAPP",
       requestHint: "The message opens ready to send. Nothing goes out until you press send.",
       copyMessage: "COPY THE MESSAGE",
-      noWhatsApp: "No WhatsApp? Copy the message above and send it however you like \u2014 email, Telegram, or a message to a friend who has it. Nothing is lost.",
+      noWhatsApp: "No WhatsApp? Copy the message above and send it any other way you like: email, Telegram, or a text message. Nothing is lost.",
       messageCopied: "Message copied",
       fromLabel: "from",
       payLabel: "How you can pay",
@@ -15564,7 +15564,7 @@
       contactTitle: "Say hello",
       contactBody: "WhatsApp is the fastest way to reach me. Send the kind of work and your budget, and I answer with a price and a date.",
       contactCta: "MESSAGE ME ON WHATSAPP",
-      footer: "THOMAS \xB7 DESIGNS",
+      footer: "THOMAS DESIGNS",
       menuLabel: "Menu",
       closeLabel: "Close",
       themeLight: "Day",
@@ -15682,14 +15682,14 @@
       factLanguagesValue: "\u0639\u0631\u0628\u064A\u060C \u0625\u0646\u062C\u0644\u064A\u0632\u064A",
       clipsKicker: "\u0643\u0644\u064A\u0628\u0627\u062A \u0642\u0635\u064A\u0631\u0629",
       clipsTitle: "\u062D\u0627\u062C\u0627\u062A \u0645\u0646\u064A \u0628\u062A\u062A\u062D\u0631\u0651\u0643",
-      clipsNote: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u0643\u0644\u064A\u0628 \u062A\u0633\u0645\u0639\u0647. \u0643\u0644 \u0648\u0627\u062D\u062F \u0623\u0642\u0644 \u0645\u0646 \u062F\u0642\u064A\u0642\u0629\u060C \u0648\u0645\u062A\u0639\u0645\u0644 \u0645\u0646 \u0623\u0648\u0644 \u0644\u0622\u062E\u0631 \u062E\u0637\u0648\u0629 \u0628\u0625\u064A\u062F\u064A.",
+      clipsNote: "\u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u0643\u0644\u064A\u0628 \u062A\u0633\u0645\u0639\u0647. \u0643\u0644 \u0648\u0627\u062D\u062F \u0623\u0642\u0644 \u0645\u0646 \u062F\u0642\u064A\u0642\u0629\u060C \u0648\u0643\u0644 \u0648\u0627\u062D\u062F \u0645\u0646\u0647\u0645 \u0627\u062A\u0639\u0645\u0644 \u0645\u0646 \u0623\u0648\u0644 \u0644\u0622\u062E\u0631 \u062E\u0637\u0648\u0629 \u0628\u0625\u064A\u062F\u064A.",
       soundOn: "\u0627\u0644\u0635\u0648\u062A \u0634\u063A\u0627\u0644",
       soundOff: "\u0627\u0644\u0635\u0648\u062A \u0645\u0642\u0641\u0648\u0644",
       archiveKicker: "\u0660\u0662 \u2014 \u0627\u0644\u0634\u063A\u0644",
       archiveWord: "\u0623\u0631\u0634\u064A\u0641",
       archiveTitle: "\u0643\u0644 \u0628\u0648\u0633\u062A\u0631 \u062E\u0644\u0651\u0635\u062A\u0647",
       archiveLede: "\u0643\u0644 \u0648\u0627\u062D\u062F \u0645\u0639\u0631\u0648\u0636 \u0643\u0639\u0627\u0644\u0645 \u0644\u0648\u062D\u062F\u0647: \u0644\u0648\u0646 \u0648\u0627\u062D\u062F\u060C \u0648\u0627\u0644\u0628\u0648\u0633\u062A\u0631 \u0641\u064A \u0627\u0644\u0646\u0635\u060C \u0648\u0627\u0644\u0635\u0641\u062D\u0629 \u0628\u062A\u062A\u063A\u064A\u0651\u0631 \u0644\u0648\u0646\u0647\u0627 \u0645\u0639 \u0643\u0644 \u062D\u0631\u0643\u0629. \u0627\u0642\u0631\u0627 \u0647\u0648 \u0625\u064A\u0647 \u062C\u0646\u0628\u0647\u060C \u0648\u0627\u0633\u0623\u0644\u0646\u064A \u0639\u0646\u0647 \u0628\u062F\u0648\u0633\u0629 \u0648\u0627\u062D\u062F\u0629.",
-      archiveNote: "\u0645\u0641\u064A\u0634 \u062A\u0631\u062A\u064A\u0628 \u0628\u064A\u0646\u0647\u0645: \u062F\u064A \u0643\u0644 \u0627\u0644\u0628\u0648\u0633\u062A\u0631\u0627\u062A \u0627\u0644\u0644\u064A \u062E\u0644\u0651\u0635\u062A\u0647\u0627\u060C \u0628\u062A\u0631\u062A\u064A\u0628 \u0648\u0635\u0648\u0644 \u0627\u0644\u0645\u0644\u0641\u0627\u062A. \u0627\u0633\u062D\u0628\u060C \u0623\u0648 \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0623\u0633\u0647\u0645\u060C \u0623\u0648 \u0632\u0631\u0627\u0631 \u0627\u0644\u0643\u064A\u0628\u0648\u0631\u062F \u064A\u0645\u064A\u0646 \u0648\u0634\u0645\u0627\u0644.",
+      archiveNote: "\u062F\u064A \u0643\u0644 \u0627\u0644\u0628\u0648\u0633\u062A\u0631\u0627\u062A \u0627\u0644\u0644\u064A \u062E\u0644\u0651\u0635\u062A\u0647\u0627\u060C \u0628\u062A\u0631\u062A\u064A\u0628 \u0648\u0635\u0648\u0644 \u0627\u0644\u0645\u0644\u0641\u0627\u062A. \u0627\u0633\u062D\u0628\u060C \u0623\u0648 \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0623\u0633\u0647\u0645\u060C \u0623\u0648 \u0632\u0631\u0627\u0631 \u0627\u0644\u0633\u0647\u0645 \u064A\u0645\u064A\u0646 \u0648\u0634\u0645\u0627\u0644.",
       ask: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u062F\u0647",
       ofLabel: "\u0645\u0646",
       prev: "\u0627\u0644\u0628\u0648\u0633\u062A\u0631 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647",
@@ -15702,7 +15702,7 @@
       toolsNote: "\u0646\u0641\u0633 \u0627\u0644\u0623\u062F\u0648\u0627\u062A \u0641\u064A \u0643\u0644 \u0645\u0634\u0631\u0648\u0639\u060C \u0639\u0634\u0627\u0646 \u0627\u0644\u0628\u0648\u0633\u062A\u0631 \u0648\u0627\u0644\u0641\u064A\u062F\u064A\u0648 \u064A\u0637\u0644\u0639\u0648\u0627 \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u0625\u064A\u062F.",
       motionKicker: "\u0660\u0663 \u2014 \u0641\u064A\u062F\u064A\u0648",
       motionTitle: "\u0627\u0644\u0641\u064A\u062F\u064A\u0648 \u0644\u064A\u0647 \u0623\u0648\u0636\u0629 \u0644\u0648\u062D\u062F\u0647",
-      motionBody: "\u0633\u062A\u0629 \u0643\u0644\u064A\u0628\u0627\u062A\u060C \u0643\u0644\u0647\u0645 \u0634\u063A\u0644\u064A\u060C \u0645\u0646 \u0623\u0648\u0644 \u0641\u0631\u064A\u0645 \u0644\u0622\u062E\u0631 \u062A\u0635\u062F\u064A\u0631. \u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u0648\u0627\u062D\u062F \u062A\u0633\u0645\u0639\u0647. \u0627\u0644\u0631\u064A\u0644 \u0647\u064A\u062C\u064A \u0628\u0639\u062F\u0647\u0645.",
+      motionBody: "\u0633\u062A\u0629 \u0643\u0644\u064A\u0628\u0627\u062A\u060C \u0643\u0644\u0647\u0645 \u0634\u063A\u0644\u064A\u060C \u0645\u0646 \u0623\u0648\u0644 \u0641\u0631\u064A\u0645 \u0644\u0622\u062E\u0631 \u062A\u0635\u062F\u064A\u0631. \u062F\u0648\u0633 \u0639\u0644\u0649 \u0623\u064A \u0648\u0627\u062D\u062F \u062A\u0633\u0645\u0639\u0647.",
       motionNote: "\u0627\u0644\u0628\u0648\u0633\u062A\u0631\u0627\u062A \u0635\u0648\u0631 \u062B\u0627\u0628\u062A\u0629. \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u062B\u0627\u0628\u062A\u0629 \u0645\u0634 \u0647\u062A\u0648\u0631\u064A\u0643 \u0645\u0648\u0646\u062A\u0627\u062C\u060C \u0641\u062F\u0647 \u0627\u0644\u0646\u0635 \u0627\u0644\u0645\u062A\u062D\u0631\u0643 \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u0634\u063A\u0644.",
       slots: [
         { number: "\u0660\u0661", name: "\u0634\u0648\u0631\u064A\u0644 \u0662\u0660\u0662\u0666", detail: "\u062F\u0642\u064A\u0642\u062A\u064A\u0646\u060C \u0623\u062D\u0633\u0646 \u062D\u0627\u062C\u0629 \u0641\u064A \u0633\u062A \u0633\u0646\u064A\u0646." },
@@ -15711,13 +15711,13 @@
         { number: "\u0660\u0664", name: "\u0644\u0648\u062C\u0648 \u0633\u062A\u064A\u0646\u062C", detail: "\u062A\u0644\u0627\u062A \u062B\u0648\u0627\u0646\u064A\u060C \u0628\u0627\u0644\u0635\u0648\u062A." }
       ],
       requestKicker: "\u0660\u0665 \u2014 \u0627\u0644\u0637\u0644\u0628",
-      requestTitle: "\u0642\u0648\u0644 \u0644\u064A \u0639\u0627\u064A\u0632 \u062A\u062F\u0641\u0639 \u0643\u0627\u0645",
-      requestBody: "\u0627\u062E\u062A\u0627\u0631 \u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644\u060C \u0648\u0627\u0644\u0645\u062F\u0629 \u0627\u0644\u0644\u064A \u062A\u0642\u062F\u0631 \u062A\u0633\u062A\u0646\u0649\u060C \u0648\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u0643. \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062A\u062A\u0643\u062A\u0628 \u0644\u0648\u062D\u062F\u0647\u0627 \u0648\u062A\u0641\u062A\u062D \u0641\u064A \u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0641\u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u063A\u064A\u0631 \u0644\u0645\u0627 \u062A\u062F\u0648\u0633 \u0625\u0631\u0633\u0627\u0644 \u0647\u0646\u0627\u0643.",
+      requestTitle: "\u0642\u0648\u0644 \u0644\u064A \u0645\u064A\u0632\u0627\u0646\u064A\u062A\u0643",
+      requestBody: "\u0627\u062E\u062A\u0627\u0631 \u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644\u060C \u0648\u0627\u0644\u0645\u062F\u0629 \u0627\u0644\u0644\u064A \u062A\u0642\u062F\u0631 \u062A\u0633\u062A\u0646\u0649\u060C \u0648\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629. \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062A\u062A\u0643\u062A\u0628 \u0644\u0648\u062D\u062F\u0647\u0627 \u0648\u062A\u0641\u062A\u062D \u0641\u064A \u0648\u0627\u062A\u0633\u0627\u0628\u060C \u0641\u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u063A\u064A\u0631 \u0644\u0645\u0627 \u062A\u062F\u0648\u0633 \u0625\u0631\u0633\u0627\u0644 \u0647\u0646\u0627\u0643.",
       kindLabel: "\u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644",
-      kinds: ["\u0628\u0648\u0633\u062A\u0631", "\u0645\u062C\u0645\u0648\u0639\u0629 \u0628\u0648\u0633\u062A\u0627\u062A", "\u062D\u0645\u0644\u0629 \u0643\u0627\u0645\u0644\u0629", "\u0645\u0648\u0646\u062A\u0627\u062C \u0641\u064A\u062F\u064A\u0648", "\u0634\u0648\u0631\u064A\u0644"],
+      kinds: ["\u0628\u0648\u0633\u062A\u0631 \u0648\u0627\u062D\u062F", "\u0645\u062C\u0645\u0648\u0639\u0629 \u0628\u0648\u0633\u062A\u0627\u062A", "\u0631\u064A\u0644 \u0623\u0648 \u0645\u0648\u0634\u0646", "\u0647\u0648\u064A\u0629 \u0643\u0627\u0645\u0644\u0629"],
       waitLabel: "\u0645\u062D\u062A\u0627\u062C\u0647 \u0627\u0645\u062A\u0649",
-      waits: ["\u062A\u0644\u0627\u062A \u0623\u064A\u0627\u0645", "\u0623\u0633\u0628\u0648\u0639", "\u0623\u0633\u0628\u0648\u0639\u064A\u0646", "\u0645\u0634 \u0645\u0633\u062A\u0639\u062C\u0644"],
-      priceLabel: "\u0639\u0627\u064A\u0632 \u062A\u062F\u0641\u0639 \u0643\u0627\u0645",
+      waits: ["\u062A\u0644\u0627\u062A \u0623\u064A\u0627\u0645", "\u0623\u0633\u0628\u0648\u0639", "\u0623\u0633\u0628\u0648\u0639\u064A\u0646", "\u062A\u0644\u0627\u062A \u0623\u0633\u0627\u0628\u064A\u0639 \u0623\u0648 \u0623\u0643\u062A\u0631"],
+      priceLabel: "\u0645\u064A\u0632\u0627\u0646\u064A\u062A\u0643",
       pricePlaceholder: "\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u0643\u060C \u0628\u0623\u064A \u0639\u0645\u0644\u0629",
       nameLabel: "\u0627\u0633\u0645\u0643 \u0623\u0648 \u0627\u0644\u0628\u0631\u0627\u0646\u062F",
       namePlaceholder: "\u0628\u062A\u0643\u0644\u0645 \u0645\u064A\u0646",
@@ -15742,7 +15742,7 @@
       contactTitle: "\u0642\u0648\u0644 \u0644\u064A \u0623\u0647\u0644\u0627\u064B",
       contactBody: "\u0627\u0644\u0648\u0627\u062A\u0633\u0627\u0628 \u0623\u0633\u0631\u0639 \u0637\u0631\u064A\u0642\u0629 \u062A\u0648\u0635\u0644\u0646\u064A. \u0627\u0628\u0639\u062A \u0646\u0648\u0639 \u0627\u0644\u0634\u063A\u0644 \u0648\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629\u060C \u0648\u0623\u0631\u062F \u0639\u0644\u064A\u0643 \u0628\u0633\u0639\u0631 \u0648\u0645\u064A\u0639\u0627\u062F.",
       contactCta: "\u0643\u0644\u0651\u0645\u0646\u064A \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628",
-      footer: "\u062A\u0648\u0645\u0627\u0633 \xB7 \u062F\u064A\u0632\u0627\u064A\u0646\u0632",
+      footer: "\u062A\u0648\u0645\u0627\u0633 \u062F\u064A\u0632\u0627\u064A\u0646\u0632",
       menuLabel: "\u0627\u0644\u0642\u0627\u0626\u0645\u0629",
       closeLabel: "\u0627\u0642\u0641\u0644",
       themeLight: "\u0646\u0647\u0627\u0631\u064A",
@@ -15808,7 +15808,7 @@
       deliverItems: [
         "\u0627\u0644\u0628\u0648\u0633\u062A \u0628\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0643\u0644 \u0645\u0646\u0635\u0629 \u0639\u0627\u064A\u0632\u0627\u0647",
         "\u0627\u0644\u0633\u062A\u0648\u0631\u064A \u0648\u0627\u0644\u0631\u064A\u0644 \u0645\u062A\u0642\u0637\u0651\u0639\u064A\u0646 \u0639\u0644\u0649 \u0642\u062F\u0647\u0645",
-        "\u0645\u0644\u0641 \u0637\u0628\u0627\u0639\u0629 \u0641\u064A\u0647 \u0647\u0648\u0627\u064A\u0629 \u0632\u064A\u0627\u062F\u0629\u060C \u062C\u0627\u0647\u0632 \u0644\u0644\u0645\u0637\u0628\u0639\u0629",
+        "\u0645\u0644\u0641 \u0637\u0628\u0627\u0639\u0629 \u0641\u064A\u0647 \u0632\u064A\u0627\u062F\u0629 \u0642\u0635\u060C \u062C\u0627\u0647\u0632 \u0644\u0644\u0645\u0637\u0628\u0639\u0629",
         "\u0627\u0644\u0641\u064A\u062F\u064A\u0648\u060C \u0628\u0635\u0648\u062A \u0648\u0645\u0646 \u063A\u064A\u0631 \u0635\u0648\u062A"
       ],
       stats: [
@@ -17173,7 +17173,7 @@
       (0, import_jsx_runtime3.jsx)("h2", { className: "pg-h2", children: (0, import_jsx_runtime3.jsx)(Letters, { text: t.processTitle, lang }) }),
       (0, import_jsx_runtime3.jsx)("p", { className: "pg-lede", children: t.processBody }),
       (0, import_jsx_runtime3.jsx)("ol", { className: "pg-steps", children: t.processSteps.map((step, index) => (0, import_jsx_runtime3.jsxs)("li", { className: "pg-step", children: [
-        (0, import_jsx_runtime3.jsx)("span", { className: "pg-step-n", "aria-hidden": "true", children: String(index + 1).padStart(2, "0") }),
+        (0, import_jsx_runtime3.jsx)("span", { className: "pg-step-n", "aria-hidden": "true", children: lang === "ar" ? String(index + 1).padStart(2, "0").replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(index + 1).padStart(2, "0") }),
         (0, import_jsx_runtime3.jsx)("h3", { className: "pg-step-title", children: step.title }),
         (0, import_jsx_runtime3.jsx)("p", { className: "pg-step-body", children: step.body })
       ] }, step.title)) }),
@@ -17789,10 +17789,14 @@
       }
     );
   }
-  function Shelf({ count, lang, onPick }) {
+  function Shelf({ count, lang, names, onPick }) {
     const [open2, setOpen] = (0, import_react5.useState)(-1);
-    const word = lang === "ar" ? "\u0645\u0642\u0637\u0639" : "Cut";
     const hint = lang === "ar" ? "\u0627\u0636\u063A\u0637 \u062A\u0634\u0648\u0641\u0647" : "Press to open the clip";
+    const number = (index) => {
+      const padded = String(index + 1).padStart(2, "0");
+      return lang === "ar" ? toArabicDigits(padded) : padded;
+    };
+    const nameOf = (index) => names[index] ?? "";
     const shut = (index) => setOpen((current) => current === index ? -1 : current);
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-shelf ${open2 >= 0 ? "is-open" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-shelf-row", role: "list", children: Array.from({ length: count }).map((_, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
@@ -17809,18 +17813,18 @@
             tick();
             onPick(index);
           },
-          "aria-label": `${word} ${index + 1}`,
+          "aria-label": `${nameOf(index)}, ${number(index)}`,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-spine-num", children: String(index + 1).padStart(2, "0") }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-spine-word", "aria-hidden": "true", children: word }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-spine-num", children: number(index) }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-spine-word", "aria-hidden": "true", children: nameOf(index) }),
             /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-spine-edge", "aria-hidden": "true" })
           ]
         },
         index
       )) }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-shelf-card ${open2 >= 0 ? "is-on" : ""}`, "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-shelf-card-num", children: open2 >= 0 ? String(open2 + 1).padStart(2, "0") : "00" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-shelf-card-word", children: word }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-shelf-card-num", children: open2 >= 0 ? number(open2) : number(-1) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-shelf-card-word", children: open2 >= 0 ? nameOf(open2) : "" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-shelf-card-hint", children: hint })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-shelf-line", "aria-hidden": "true" })
@@ -18019,19 +18023,24 @@
     }, [previousId, activeId]);
     (0, import_react6.useEffect)(() => {
       if (typeof window === "undefined") return;
-      const hash = window.location.hash;
-      const match = /^#\/work\/(p\d{2})$/.exec(hash);
-      if (!match) return;
-      const found = posters.find((item) => item.id === match[1]);
-      if (!found) return;
-      setTag("all");
-      setFamily("all");
-      setQuery("");
-      setActiveId(found.id);
-      window.setTimeout(() => {
-        const element = document.getElementById("work");
-        if (element) window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 6);
-      }, 60);
+      const open2 = () => {
+        const hash = window.location.hash;
+        const match = /^#\/work\/(p\d{2})$/.exec(hash);
+        if (!match) return;
+        const found = posters.find((item) => item.id === match[1]);
+        if (!found) return;
+        setTag("all");
+        setFamily("all");
+        setQuery("");
+        setActiveId(found.id);
+        window.setTimeout(() => {
+          const element = document.getElementById("work");
+          if (element) window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 6);
+        }, 60);
+      };
+      open2();
+      window.addEventListener("hashchange", open2);
+      return () => window.removeEventListener("hashchange", open2);
     }, []);
     const writeHash = (0, import_react6.useCallback)((id) => {
       if (typeof window === "undefined" || !window.history?.replaceState) return;
@@ -18074,6 +18083,41 @@
       return () => document.removeEventListener("keydown", onKey);
     }, [lightbox, go, t.lang]);
     const askMessage = lang === "ar" ? `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0628\u0648\u0633\u062A\u0631 \xAB${current.title}\xBB \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 (${siteUrl(`#/work/${poster.id}`)}) \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u062A\u0641\u0627\u0635\u064A\u0644 \u0623\u0643\u062A\u0631.` : `Hi Thomas, I saw "${current.title}" on your site (${siteUrl(`#/work/${poster.id}`)}) and I would like to know more about it.`;
+    const lightboxRef = (0, import_react6.useRef)(null);
+    const openerRef = (0, import_react6.useRef)(null);
+    (0, import_react6.useEffect)(() => {
+      if (!lightbox) return;
+      const opener = document.activeElement;
+      openerRef.current = opener && opener !== document.body ? opener : document.querySelector(".pg-world-zoom");
+      const host = lightboxRef.current;
+      const close2 = host?.querySelector(".pg-lightbox-close");
+      close2?.focus();
+      const onKey = (event) => {
+        if (event.key === "Escape") {
+          setLightbox(false);
+          return;
+        }
+        if (event.key !== "Tab" || !host) return;
+        const items = Array.from(host.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0];
+        const last2 = items[items.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || !host.contains(active))) {
+          event.preventDefault();
+          last2.focus();
+        } else if (!event.shiftKey && (active === last2 || !host.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+      document.addEventListener("keydown", onKey);
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        const back = openerRef.current;
+        if (back && typeof back.focus === "function") back.focus();
+      };
+    }, [lightbox]);
     const posterUrl = siteUrl(`#/work/${poster.id}`);
     const ratioLabel = (width, height, lang2) => {
       if (!width || !height) return "";
@@ -18082,7 +18126,7 @@
       let best = known[0];
       for (const item of known) if (Math.abs(item[0] - value) < Math.abs(best[0] - value)) best = item;
       const label = Math.abs(best[0] - value) < 0.02 ? best[1] : `${Math.round(value * 100) / 100}:1`;
-      return lang2 === "ar" ? ` \xB7 ${label.replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)])}` : ` \xB7 ${label}`;
+      return lang2 === "ar" ? label.replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : label;
     };
     const body = (id) => {
       const text = readPoster(lang, id);
@@ -18096,11 +18140,12 @@
             " ",
             lang === "ar" ? toArabicDigits(text.poster.width) : text.poster.width,
             " \xD7 ",
-            lang === "ar" ? toArabicDigits(text.poster.height) : text.poster.height
+            lang === "ar" ? toArabicDigits(text.poster.height) : text.poster.height,
+            "\xA0\xB7"
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-spec-format", children: [
             text.format,
-            ratioLabel(text.poster.width, text.poster.height, lang)
+            ratioLabel(text.poster.width, text.poster.height, lang) ? ` ${ratioLabel(text.poster.width, text.poster.height, lang)}` : ""
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: text.made })
         ] }),
@@ -18406,7 +18451,7 @@
               ] })
             ] })
           ] }),
-          lightbox && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-lightbox", role: "dialog", "aria-modal": "true", "aria-label": current.title, onClick: () => {
+          lightbox && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-lightbox", role: "dialog", "aria-modal": "true", "aria-label": current.title, ref: lightboxRef, onClick: () => {
             close();
             setLightbox(false);
           }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-lightbox-inner", onClick: (event) => event.stopPropagation(), children: [
@@ -18554,7 +18599,7 @@
       turnaround: { en: "2\u20133 days", ar: "\u0662\u2013\u0663 \u0623\u064A\u0627\u0645" },
       includes: {
         en: ["One frame, two directions to choose from", "The post at the size you post in", "The story cut to fit", "Two rounds of changes"],
-        ar: ["\u0641\u0631\u064A\u0645 \u0648\u0627\u062D\u062F\u060C \u0648\u0627\u062A\u062C\u0627\u0647\u064A\u0646 \u062A\u062E\u062A\u0627\u0631 \u0645\u0646\u0647\u0645", "\u0627\u0644\u0628\u0648\u0633\u062A \u0628\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u0646\u0632\u0644 \u0628\u064A\u0647", "\u0627\u0644\u0633\u062A\u0648\u0631\u064A \u0645\u062A\u0642\u0637\u0651\u0639 \u0639\u0644\u0649 \u0642\u062F\u0651\u0647", "\u062A\u0639\u062F\u064A\u0644\u064A\u0646"]
+        ar: ["\u0641\u0631\u064A\u0645 \u0648\u0627\u062D\u062F\u060C \u0648\u0627\u062A\u062C\u0627\u0647\u064A\u0646 \u062A\u062E\u062A\u0627\u0631 \u0645\u0646\u0647\u0645", "\u0627\u0644\u0628\u0648\u0633\u062A \u0628\u0627\u0644\u0645\u0642\u0627\u0633 \u0627\u0644\u0644\u064A \u0628\u062A\u0646\u0632\u0644 \u0628\u064A\u0647", "\u0627\u0644\u0633\u062A\u0648\u0631\u064A \u0645\u062A\u0642\u0637\u0651\u0639 \u0639\u0644\u0649 \u0642\u062F\u0651\u0647", "\u062C\u0648\u0644\u062A\u064A\u0646 \u062A\u0639\u062F\u064A\u0644"]
       }
     },
     {
@@ -18564,7 +18609,7 @@
       turnaround: { en: "4\u20136 days", ar: "\u0664\u2013\u0666 \u0623\u064A\u0627\u0645" },
       includes: {
         en: ["Three to five frames that look like one family", "Every size each platform asks for", "A cover for the profile", "Three rounds of changes"],
-        ar: ["\u0645\u0646 \u062A\u0644\u0627\u062A \u0644\u062E\u0645\u0633 \u0641\u0631\u064A\u0645\u0627\u062A \u0634\u0643\u0644\u0647\u0645 \u0639\u064A\u0644\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0643\u0644 \u0645\u0642\u0627\u0633 \u0643\u0644 \u0645\u0646\u0635\u0629 \u0628\u062A\u0637\u0644\u0628\u0647", "\u063A\u0644\u0627\u0641 \u0644\u0644\u0628\u0631\u0648\u0641\u0627\u064A\u0644", "\u062A\u0644\u0627\u062A \u062A\u0639\u062F\u064A\u0644\u0627\u062A"]
+        ar: ["\u0645\u0646 \u062A\u0644\u0627\u062A \u0644\u062E\u0645\u0633 \u0641\u0631\u064A\u0645\u0627\u062A \u0634\u0643\u0644\u0647\u0645 \u0639\u064A\u0644\u0629 \u0648\u0627\u062D\u062F\u0629", "\u0643\u0644 \u0645\u0642\u0627\u0633 \u0643\u0644 \u0645\u0646\u0635\u0629 \u0628\u062A\u0637\u0644\u0628\u0647", "\u063A\u0644\u0627\u0641 \u0644\u0644\u0628\u0631\u0648\u0641\u0627\u064A\u0644", "\u062A\u0644\u0627\u062A \u062C\u0648\u0644\u0627\u062A \u062A\u0639\u062F\u064A\u0644"]
       }
     },
     {
@@ -18630,7 +18675,7 @@
   }
   function money(value, lang) {
     const digits = new Intl.NumberFormat("en-US").format(value);
-    const arabic = digits.replace(/[0-9]/g, (digit) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(digit)]);
+    const arabic = digits.replace(/[0-9]/g, (digit) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(digit)]).replace(/,/g, "\u066C");
     return lang === "ar" ? `${arabic} ${CURRENCY.ar}` : `${digits} ${CURRENCY.en}`;
   }
 
@@ -19323,7 +19368,7 @@ BY: Thomas \u2014 graphic design and motion`);
                 tool.run();
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-toolkit-n", dir: "ltr", children: String(n).padStart(2, "0") }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-toolkit-n", children: lang === "ar" ? String(n).padStart(2, "0").replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(n).padStart(2, "0") }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-toolkit-label", children: tool.label }),
                 /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "pg-toolkit-note", children: tool.note })
               ]
@@ -19549,10 +19594,18 @@ Thomas \u2014 graphic design and motion
     (0, import_react10.useEffect)(() => {
       const onChange = () => setSettings(loadSettings());
       window.addEventListener(SETTINGS_EVENT, onChange);
-      return () => window.removeEventListener(SETTINGS_EVENT, onChange);
+      const onStorage = (event) => {
+        if (event.key === "thomas-settings") setSettings(loadSettings());
+      };
+      window.addEventListener("storage", onStorage);
+      return () => {
+        window.removeEventListener(SETTINGS_EVENT, onChange);
+        window.removeEventListener("storage", onStorage);
+      };
     }, []);
     const chosen = PACKAGES[pack];
-    const price = settings.prices[chosen.id] ?? chosen.from;
+    const rawPrice = settings.prices[chosen.id] ?? chosen.from;
+    const price = rawPrice > 0 ? rawPrice : 0;
     const wallets = (0, import_react10.useMemo)(() => [
       { id: "vodafone", name: "Vodafone Cash", number: settings.wallets.vodafone ?? "" },
       { id: "etisalat", name: "Etisalat Cash", number: settings.wallets.etisalat ?? "" },
@@ -19563,14 +19616,14 @@ Thomas \u2014 graphic design and motion
     const message = (0, import_react10.useMemo)(() => {
       const lines = lang === "ar" ? [
         name.trim() ? `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0623\u0646\u0627 ${name.trim()}.` : "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644.",
-        `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)} (\u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ${money(price, "ar")}).`,
+        price > 0 ? `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)} (\u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ${money(price, "ar")}).` : `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} \xD7 ${digits(count)}.`,
         `\u0627\u0644\u0645\u064A\u0639\u0627\u062F: ${t.waits[wait]}.`,
         budget.trim() ? `\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0627\u0644\u0644\u064A \u0641\u064A \u062F\u0645\u0627\u063A\u064A: ${budget.trim()}.` : "",
         active ? active.number ? `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}: ${active.number}.` : `\u0647\u062D\u0648\u0651\u0644 \u0639\u0644\u0649 ${active.name}\u060C \u0627\u0628\u0639\u062A\u0644\u064A \u0627\u0644\u0631\u0642\u0645.` : "",
         note2.trim() ? `\u0645\u0644\u0627\u062D\u0638\u0627\u062A: ${note2.trim()}` : ""
       ] : [
         name.trim() ? `Hi Thomas, I'm ${name.trim()}.` : "Hi Thomas, I saw your site and I would like to talk about work.",
-        `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)} (from ${money(price, "en")}).`,
+        price > 0 ? `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)} (from ${money(price, "en")}).` : `I need: ${chosen.label.en.toLowerCase()} \xD7 ${digits(count)}.`,
         `When: ${t.waits[wait].toLowerCase()}.`,
         budget.trim() ? `Budget in mind: ${budget.trim()}.` : "",
         active ? active.number ? `I'll send the transfer by ${active.name} to ${active.number}.` : `I'd like to pay by ${active.name} \u2014 send me the number.` : "",
@@ -19602,11 +19655,7 @@ Thomas \u2014 graphic design and motion
                 },
                 children: [
                   /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-name", children: lang === "ar" ? item.label.ar : item.label.en }),
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-pack-price", children: [
-                    t.fromLabel,
-                    " ",
-                    money(settings.prices[item.id] ?? item.from, lang)
-                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-price", children: (settings.prices[item.id] ?? item.from) > 0 ? `${t.fromLabel} ${money(settings.prices[item.id] ?? item.from, lang)}` : usd(0, lang) }),
                   (settings.usd?.[item.id] ?? 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-usd", children: usd(settings.usd?.[item.id], lang) }),
                   /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
                 ]
@@ -19816,6 +19865,10 @@ Thomas \u2014 graphic design and motion
     { src: print_green_default, mask: portrait_green_default, slot: "a", alt: "Thomas in a green hoodie" },
     { src: print_denim_default, mask: portrait_dark_default, slot: "b", alt: "Thomas in a denim jacket" }
   ];
+  var CLIP_NAMES = {
+    en: ["Two of us", "Doorway", "Green hoodie", "Talking to the camera", "Close-up", "Black turtleneck"],
+    ar: ["\u0625\u062D\u0646\u0627 \u0627\u0644\u0627\u062A\u0646\u064A\u0646", "\u0639\u0644\u0649 \u0627\u0644\u0628\u0627\u0628", "\u0627\u0644\u0647\u0648\u062F\u064A \u0627\u0644\u0623\u062E\u0636\u0631", "\u0628\u062A\u0643\u0644\u0645 \u0627\u0644\u0643\u0627\u0645\u064A\u0631\u0627", "\u0643\u0644\u0648\u0632 \u0623\u0628", "\u0627\u0644\u062A\u064A\u0631\u062A\u0644 \u0646\u064A\u0643 \u0627\u0644\u0623\u0633\u0648\u062F"]
+  };
   var CLIPS = [
     { src: c1_default, poster: c1_default2 },
     { src: c2_default, poster: c2_default2 },
@@ -19830,8 +19883,8 @@ Thomas \u2014 graphic design and motion
     { mono: "Pr", name: "Premiere Pro", colour: "#ea77ff" },
     { mono: "Ae", name: "After Effects", colour: "#9999ff" },
     { mono: "Lr", name: "Lightroom", colour: "#31a8ff" },
-    { mono: "Fg", name: "Figma", colour: "#f24e1e" },
-    { mono: "Cv", name: "Canva", colour: "#00c4cc" }
+    { mono: "Figma", name: "Figma", colour: "#f24e1e" },
+    { mono: "Canva", name: "Canva", colour: "#00c4cc" }
   ];
   var OWNER_HASH = "dec7380c526dea9566ae9678eb17df6daa5b2b3a672969f1657727d1bbdc9487";
   var OWNER_TRIES = { count: 0, until: 0 };
@@ -20073,7 +20126,7 @@ Thomas \u2014 graphic design and motion
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Motes, { count: 110 }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Compass, { lang, show: entered && scrollY > 520 && !compassClear, lifted: scrollY > 700 }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Venetians, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Motion, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Motion, { lang, sound }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Clapper, { lang }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Process, { lang }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Enquiry, { lang }),
@@ -20465,23 +20518,24 @@ Thomas \u2014 graphic design and motion
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-portraits", children: [
           PORTRAITS.map((portrait) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("figure", { className: `pg-print pg-print-${portrait.slot} ${MASKED && portrait.mask ? "is-cutout" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("img", { src: MASKED && portrait.mask ? portrait.mask : portrait.src, alt: portrait.alt, loading: "lazy" }) }, portrait.slot)),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-print-tag", "aria-hidden": "true", children: "THOMAS \u2014 2026" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-print-tag", "aria-hidden": "true", children: "THOMAS DESIGNS" })
         ] })
       ] })
     ] }) });
   }
-  function Clip({ clip, index, lang, labels }) {
+  function Clip({ clip, index, lang, labels, pageSound, name }) {
     const ref = (0, import_react11.useRef)(null);
     const [loud, setLoud] = (0, import_react11.useState)(false);
+    const audible = loud && pageSound;
     (0, import_react11.useEffect)(() => {
       const element = ref.current;
       if (!element) return;
-      element.muted = !loud;
-      if (loud) {
+      element.muted = !audible;
+      if (audible) {
         const play = element.play();
         if (play && typeof play.catch === "function") play.catch(() => void 0);
       }
-    }, [loud]);
+    }, [audible]);
     const figureRef = (0, import_react11.useRef)(null);
     (0, import_react11.useEffect)(() => {
       const element = figureRef.current;
@@ -20512,11 +20566,12 @@ Thomas \u2014 graphic design and motion
             setLoud((current) => !current);
           }
         },
-        "aria-label": `${labels[loud ? 0 : 1]} ${index + 1}`,
+        "aria-label": `${name} \u2014 ${audible ? labels[0] : labels[1]}`,
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-index", children: String(index + 1).padStart(2, "0") }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: loud ? labels[0] : labels[1] })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-index", children: lang === "ar" ? String(index + 1).padStart(2, "0").replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(index + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-name", children: name }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: audible ? labels[0] : labels[1] })
         ]
       }
     );
@@ -20552,20 +20607,20 @@ Thomas \u2014 graphic design and motion
       ] }) })
     ] });
   }
-  function Motion({ lang }) {
+  function Motion({ lang, sound }) {
     const t = copy[lang];
     return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { className: "pg-motion", id: "motion", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-wrap", children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-kicker", children: t.motionKicker }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Letters, { text: t.motionTitle, lang }) }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-lede", children: t.motionBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Shelf, { count: CLIPS.length, lang, onPick: (index) => {
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Shelf, { count: CLIPS.length, lang, names: CLIP_NAMES[lang], onPick: (index) => {
         const target = document.querySelector(`.pg-clip-grid .pg-clip:nth-child(${index + 1})`);
         if (!target) return;
         travelTo(target.getBoundingClientRect().top + window.scrollY - 96);
         target.classList.add("is-picked");
         window.setTimeout(() => target.classList.remove("is-picked"), 1400);
       } }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "pg-clip-rail pg-clip-grid", children: CLIPS.map((clip, index) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Clip, { clip, index, lang, labels: [t.soundOn, t.soundOff] }, index)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "pg-clip-rail pg-clip-grid", children: CLIPS.map((clip, index) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Clip, { clip, index, lang, labels: [t.soundOn, t.soundOff], pageSound: sound, name: CLIP_NAMES[lang][index] ?? "" }, index)) }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "pg-motion-note", children: t.motionNote })
     ] }) });
   }
@@ -20581,6 +20636,13 @@ Thomas \u2014 graphic design and motion
         " ",
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("p", { className: "pg-print-contact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "WhatsApp: +20 127 959 5316" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "Site: thomas67777.github.io/thomas-ayman/" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "Instagram: @tommyiir" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "TikTok: @tomcruisb" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "Facebook: facebook.com/share/18nek4R674/" })
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-contact-tools", children: [
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(QRCard, { lang }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-contact-share", children: [
@@ -20591,13 +20653,13 @@ Thomas \u2014 graphic design and motion
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "THOMAS \xB7 DESIGNS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Owner, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "THOMAS DESIGNS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Owner, { lang }),
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: "\xA9 2026" })
       ] })
     ] }) });
   }
-  function Owner() {
+  function Owner({ lang }) {
     const [open2, setOpen] = (0, import_react11.useState)(false);
     const panelRef = (0, import_react11.useRef)(null);
     const openRef = (0, import_react11.useRef)(null);
@@ -20671,10 +20733,10 @@ Thomas \u2014 graphic design and motion
       }
     }, null, 2);
     return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-open", ref: openRef, "aria-expanded": open2, "aria-controls": "pg-owner-panel", onClick: () => setOpen((value) => !value), children: "Owner" }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-open", ref: openRef, "aria-expanded": open2, "aria-controls": "pg-owner-panel", onClick: () => setOpen((value) => !value), children: lang === "ar" ? "\u0627\u0644\u0645\u0627\u0644\u0643" : "Owner" }),
       open2 && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner-panel", id: "pg-owner-panel", ref: panelRef, role: "dialog", "aria-modal": "false", "aria-label": "Owner tools", children: [
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "pg-owner-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-owner-head-title", children: "Owner" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "pg-owner-head-title", children: lang === "ar" ? "\u0627\u0644\u0645\u0627\u0644\u0643" : "Owner" }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "pg-owner-close", "aria-label": "Close", onClick: () => {
             setOpen(false);
             openRef.current?.focus();
