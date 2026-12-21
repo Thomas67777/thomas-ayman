@@ -17578,6 +17578,7 @@
             type: "button",
             className: `pg-intro-enter ${ready ? "is-on" : ""}`,
             onClick: enter,
+            disabled: !ready || progress < 100,
             tabIndex: ready ? 0 : -1,
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: lang === "ar" ? "\u0627\u062F\u062E\u0644" : "Enter" }),
@@ -18157,9 +18158,10 @@ BY: Thomas \u2014 graphic design and motion`);
         await copyText(Object.entries(counts).map(([k, v]) => k + ": " + v).join("\n"));
         toast("Counts copied");
       } },
-      { n: 74, group: "The archive", label: "The newest three", note: "By file order", run: () => {
-        document.querySelectorAll(".pg-dot")[posters.length - 1]?.click();
-        go("work");
+      { n: 74, group: "The archive", label: "The newest three", note: "Titles and links, ready to send", run: async () => {
+        const newest = posters.slice(-3).reverse();
+        await copyText(newest.map((poster) => `${poster.title} \u2014 ${siteUrl("#/work/" + poster.id)}`).join("\n"));
+        toast("Three links copied");
       } },
       { n: 75, group: "The archive", label: "Copy the poster count", note: "For a message", run: async () => {
         const poster = current();
@@ -18196,8 +18198,13 @@ BY: Thomas \u2014 graphic design and motion`);
       { n: 83, group: "The page", label: "Hide the rail", note: "Cleaner screenshots", run: () => {
         document.querySelector(".pg-site")?.classList.toggle("pg-norail");
       } },
-      { n: 84, group: "The page", label: "Show the rail", note: "Back to normal", run: () => {
-        document.querySelector(".pg-site")?.classList.toggle("pg-norail");
+      { n: 84, group: "The page", label: "Hide the rail", note: "Cleaner screenshots", run: () => {
+        document.querySelector(".pg-site")?.classList.add("pg-norail");
+        toast("Rail hidden");
+      } },
+      { n: 101, group: "The page", label: "Show the rail", note: "Back to normal", run: () => {
+        document.querySelector(".pg-site")?.classList.remove("pg-norail");
+        toast("Rail shown");
       } },
       { n: 85, group: "The page", label: "Copy the page title", note: "For a browser tab", run: async () => {
         const poster = current();
@@ -18296,6 +18303,11 @@ BY: Thomas \u2014 graphic design and motion`);
       acc[tool.group].push(tool);
       return acc;
     }, {});
+    let counter = 0;
+    const grouped = Object.entries(groups).map(([group, items]) => ({
+      group,
+      items: items.map((tool) => ({ tool, n: counter += 1 }))
+    }));
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit", role: "dialog", "aria-modal": "true", "aria-label": "Toolkit", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
@@ -18322,9 +18334,9 @@ BY: Thomas \u2014 graphic design and motion`);
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit-list", children: [
-        Object.entries(groups).map(([group, items]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit-group", children: [
+        grouped.map(({ group, items }) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-toolkit-group", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-toolkit-group-title", children: group }),
-          items.map((tool) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+          items.map(({ tool, n }) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
             "button",
             {
               type: "button",
@@ -18334,7 +18346,7 @@ BY: Thomas \u2014 graphic design and motion`);
                 tool.run();
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-n", dir: "ltr", children: String(tool.n).padStart(2, "0") }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-n", dir: "ltr", children: String(n).padStart(2, "0") }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-label", children: tool.label }),
                 /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-toolkit-note", children: tool.note })
               ]
@@ -18799,6 +18811,13 @@ Thomas \u2014 graphic design and motion
         if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
         if (event.key === "?") {
           setHelp((value) => !value);
+        }
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          const arrows = document.querySelectorAll(".pg-world-arrow");
+          if (arrows.length === 2) {
+            const index = event.key === "ArrowRight" ? 1 : 0;
+            arrows[index].click();
+          }
         }
         if (event.key === "/") {
           event.preventDefault();

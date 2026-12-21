@@ -6077,6 +6077,99 @@ body {
 .is-live .pg-motes span {
   animation-play-state: running !important;
 }
+.pg-site {
+  --tone-sage: #9db8a8;
+  --tone-clay: #c2a48f;
+  --tone-slate: #93a4bb;
+  --tone-sand: #d3c7b4;
+  --tone-ink: #f7f5f2;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --hair: rgb(255 255 255 / .1);
+  --geo-line: rgb(255 255 255 / .07);
+}
+.pg-step:nth-child(1) .pg-step-n {
+  color: var(--tone-sage);
+}
+.pg-step:nth-child(2) .pg-step-n {
+  color: var(--tone-slate);
+}
+.pg-step:nth-child(3) .pg-step-n {
+  color: var(--tone-clay);
+}
+.pg-step:nth-child(4) .pg-step-n {
+  color: var(--tone-sand);
+}
+.pg-stat:nth-child(1) .pg-stat-value {
+  color: var(--tone-ink);
+}
+.pg-stat:nth-child(2) .pg-stat-value {
+  color: var(--tone-sage);
+}
+.pg-stat:nth-child(3) .pg-stat-value {
+  color: var(--tone-slate);
+}
+.pg-stat:nth-child(4) .pg-stat-value {
+  color: var(--tone-clay);
+}
+.pg-deliver-list .pg-tick {
+  color: var(--tone-sage);
+}
+.pg-side-title {
+  color: var(--tone-sand);
+}
+.pg-process {
+  position: relative;
+  overflow: hidden;
+}
+.pg-process::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -18%;
+  top: -20%;
+  width: min(620px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--geo-line);
+  box-shadow: 0 0 0 1px transparent, inset 0 0 90px rgb(255 255 255 / .03);
+  pointer-events: none;
+}
+.pg-process::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -6%;
+  bottom: -30%;
+  width: min(420px, 52vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--geo-line);
+  pointer-events: none;
+}
+.pg-pack.is-on {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone-sage) 45%, transparent);
+}
+.pg-wallet.is-on {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone-sage) 40%, transparent);
+}
+.pg-avail-dot {
+  background: var(--tone-sage);
+}
+.pg-contact {
+  position: relative;
+  overflow: hidden;
+}
+.pg-contact::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -12%;
+  bottom: -40%;
+  width: min(520px, 60vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--geo-line);
+  pointer-events: none;
+}
 
 /* src/style.css */
 .th-site {
