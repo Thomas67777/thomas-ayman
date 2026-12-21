@@ -1872,6 +1872,282 @@
     animation: none;
   }
 }
+.pg-world-bloom {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(118%, 620px);
+  height: auto;
+  filter: blur(58px) saturate(165%);
+  opacity: 0.5;
+  transform: scale(1.06);
+  animation: pg-bloom 19s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes pg-bloom {
+  from {
+    transform: scale(1.02) translate3d(-2%, 1%, 0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1.18) translate3d(2%, -2%, 0);
+    opacity: 0.62;
+  }
+}
+.pg-world-spill {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: min(84%, 440px);
+  translate: -50% 0;
+  transform: scaleY(-1) scale(1.02);
+  filter: blur(18px) saturate(120%);
+  opacity: 0.32;
+  -webkit-mask-image:
+    linear-gradient(
+      180deg,
+      #000 0%,
+      transparent 72%);
+  mask-image:
+    linear-gradient(
+      180deg,
+      #000 0%,
+      transparent 72%);
+  animation: pg-spill 23s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes pg-spill {
+  from {
+    opacity: 0.24;
+    translate: -50% 0;
+  }
+  to {
+    opacity: 0.4;
+    translate: -50% -14px;
+  }
+}
+.pg-world-img {
+  z-index: 2;
+}
+.pg-world-rim {
+  z-index: 3;
+}
+.th-world-bg::after {
+  animation: pg-world-drift 26s ease-in-out infinite alternate;
+}
+@keyframes pg-world-drift {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+    opacity: 0.42;
+  }
+  to {
+    transform: translate3d(2%, -2%, 0) scale(1.08);
+    opacity: 0.62;
+  }
+}
+.pg-clip-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pg-clip-grid .pg-clip {
+  aspect-ratio: 3 / 4;
+  transition:
+    transform 620ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 620ms ease,
+    border-color 620ms ease;
+}
+.pg-clip-grid .pg-clip:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+}
+.pg-clip-grid .pg-clip:nth-child(2n) {
+  margin-top: 24px;
+}
+.pg-clip-grid .pg-clip:hover {
+  transform: translateY(-8px) scale(1.012);
+  box-shadow: 0 34px 70px -40px #000, 0 0 0 1px rgb(255 255 255 / .18);
+}
+@media (min-width: 900px) {
+  .pg-clip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .pg-clip-grid .pg-clip {
+    aspect-ratio: 4 / 5;
+  }
+  .pg-clip-grid .pg-clip:first-child {
+    aspect-ratio: 16 / 10;
+  }
+  .pg-clip-grid .pg-clip:nth-child(odd) {
+    margin-top: 44px;
+  }
+  .pg-clip-grid .pg-clip:nth-child(2) {
+    margin-top: 0;
+  }
+  .pg-clip-grid .pg-clip:nth-child(2n) {
+    margin-top: 0;
+  }
+}
+.pg-name {
+  animation: pg-name-in 1300ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes pg-name-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-world-bloom,
+  .pg-world-spill,
+  .th-world-bg::after,
+  .pg-name {
+    animation: none;
+  }
+}
+.pg-world-stage::before {
+  content: "";
+  position: absolute;
+  inset: 4% 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      58% 58% at 50% 46%,
+      color-mix(in srgb, var(--w-sampled, var(--w-accent)) 66%, transparent),
+      transparent 74%);
+  filter: blur(52px);
+  opacity: var(--w-halo, 0.45);
+  z-index: 0;
+  animation: pg-halo 17s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes pg-halo {
+  from {
+    transform: scale(0.94) translate3d(-1%, 1%, 0);
+    opacity: 0.34;
+  }
+  to {
+    transform: scale(1.08) translate3d(1%, -1%, 0);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-world-stage::before {
+    animation: none;
+  }
+}
+.pg-social {
+  position: relative;
+  isolation: isolate;
+}
+.pg-social::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      50% 60% at 50% 50%,
+      color-mix(in srgb, var(--brand, #fff) 60%, transparent),
+      transparent 72%);
+  opacity: 0.14;
+  filter: blur(14px);
+  z-index: -1;
+  animation: pg-brand 7.5s ease-in-out infinite;
+  animation-delay: calc(var(--s, 0) * .7s);
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+@keyframes pg-brand {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.06);
+  }
+}
+.pg-social:hover::before {
+  opacity: 0.45;
+}
+.pg-s-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  color: color-mix(in srgb, var(--brand, #fff) 78%, #fff);
+  transition: transform 620ms cubic-bezier(.16, 1, .3, 1), color 420ms ease;
+}
+.pg-s-mark svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  overflow: visible;
+}
+.pg-social:hover .pg-s-mark {
+  transform: rotate(-8deg) scale(1.14);
+  color: #fff;
+}
+.pg-social-tt:hover .pg-s-mark {
+  transform: translateX(1.5px) scale(1.14);
+}
+.pg-tool {
+  position: relative;
+  isolation: isolate;
+}
+.pg-tool::before {
+  content: "";
+  position: absolute;
+  inset: -12px -14px -16px;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      58% 90% at 50% 118%,
+      color-mix(in srgb, var(--tool, #fff) 62%, transparent),
+      transparent 72%);
+  filter: blur(12px);
+  opacity: 0.3;
+  z-index: -1;
+  animation: pg-tool-light 6.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  pointer-events: none;
+}
+@keyframes pg-tool-light {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translateY(2px) scale(0.97);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateY(-1px) scale(1.04);
+  }
+}
+.pg-tool-mono {
+  color: color-mix(in srgb, var(--tool, #fff) 70%, #fff);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--tool, #fff) 55%, transparent);
+  transition: color 380ms ease, text-shadow 380ms ease;
+}
+.pg-tool:hover .pg-tool-mono {
+  color: #fff;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--tool, #fff) 85%, transparent);
+}
+.pg-tool:hover::before {
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-social::before,
+  .pg-tool::before {
+    animation: none;
+  }
+}
 
 /* src/style.css */
 .th-site {

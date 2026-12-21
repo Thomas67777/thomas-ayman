@@ -15649,6 +15649,58 @@
     Product: "mist",
     Retouch: "grain"
   };
+  function sampleColour(src) {
+    return new Promise((resolve) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.onload = () => {
+        try {
+          const size = 28;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const context = canvas.getContext("2d", { willReadFrequently: true });
+          if (!context) {
+            resolve(null);
+            return;
+          }
+          context.drawImage(image, 0, 0, size, size);
+          const data = context.getImageData(0, 0, size, size).data;
+          let r = 0, g = 0, b = 0, weight = 0;
+          let br = 0, bg = 0, bb = 0, bweight = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            const pr = data[i] / 255, pg = data[i + 1] / 255, pb = data[i + 2] / 255;
+            const max = Math.max(pr, pg, pb), min = Math.min(pr, pg, pb);
+            const lum = 0.2126 * pr + 0.7152 * pg + 0.0722 * pb;
+            const sat = max === 0 ? 0 : (max - min) / max;
+            if (lum < 0.04) continue;
+            const w = 0.08 + sat * sat * 1.6 + lum * 0.25;
+            r += pr * w;
+            g += pg * w;
+            b += pb * w;
+            weight += w;
+            if (lum > 0.35 && sat > 0.12) {
+              br += pr;
+              bg += pg;
+              bb += pb;
+              bweight += 1;
+            }
+          }
+          const useBright = bweight > 4;
+          const tr = useBright ? br / bweight : weight ? r / weight : 0.5;
+          const tg = useBright ? bg / bweight : weight ? g / weight : 0.5;
+          const tb = useBright ? bb / bweight : weight ? b / weight : 0.5;
+          const lift = (value) => Math.round(Math.min(1, value * 1.18 + 0.06) * 255);
+          const R = lift(tr), G = lift(tg), B = lift(tb);
+          resolve({ colour: `rgb(${R} ${G} ${B})`, luminance: (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255 });
+        } catch {
+          resolve(null);
+        }
+      };
+      image.onerror = () => resolve(null);
+      image.src = src;
+    });
+  }
   function layerStyle(id) {
     const world = worlds[id] ?? worlds.p01;
     return {
@@ -15696,6 +15748,16 @@
     const world = worlds[poster.id] ?? worlds.p01;
     const count = lang === "ar" ? toArabicDigits(active + 1) : String(active + 1).padStart(2, "0");
     const total = lang === "ar" ? toArabicDigits(posters.length) : String(posters.length);
+    const [sampled, setSampled] = (0, import_react2.useState)(null);
+    (0, import_react2.useEffect)(() => {
+      let alive = true;
+      sampleColour(poster.src).then((result) => {
+        if (alive) setSampled(result);
+      }).catch(() => void 0);
+      return () => {
+        alive = false;
+      };
+    }, [poster.src]);
     const askMessage = lang === "ar" ? `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0628\u0648\u0633\u062A\u0631 \xAB${current.title}\xBB \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u0639\u0631\u0641 \u062A\u0641\u0627\u0635\u064A\u0644 \u0623\u0643\u062A\u0631.` : `Hi Thomas, I saw "${current.title}" on your site and I would like to know more about it.`;
     const body = (index) => {
       const text = readPoster(lang, index);
@@ -15725,7 +15787,10 @@
         ref: sectionRef,
         tabIndex: 0,
         "aria-label": t.archiveTitle,
-        style: layerStyle(poster.id),
+        style: {
+          ...layerStyle(poster.id),
+          ...sampled ? { ["--w-sampled"]: sampled.colour, ["--w-halo"]: String(sampled.luminance < 0.34 ? 0.62 : 0.42) } : {}
+        },
         onPointerDown: (event) => {
           drag.current = { x: event.clientX, y: event.clientY };
         },
@@ -15758,8 +15823,10 @@
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-world-stage", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "pg-world-bloom", src: poster.src, alt: "", "aria-hidden": "true" }, `bloom-${active}`),
               previous !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "pg-world-img is-out", src: posters[previous].src, width: posters[previous].width, height: posters[previous].height, alt: "", "aria-hidden": "true" }, `img-${previous}`),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "pg-world-img is-in", src: poster.src, width: poster.width, height: poster.height, alt: `${current.title} \u2014 ${current.what}` }, `img-${active}`),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "pg-world-spill", src: poster.src, alt: "", "aria-hidden": "true" }, `spill-${active}`),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-world-rim", "aria-hidden": "true" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-world-copy", children: [
@@ -16185,6 +16252,18 @@
       };
     }, []);
   }
+  var SOCIAL_MARKS = {
+    Instagram: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("rect", { x: "2.2", y: "2.2", width: "11.6", height: "11.6", rx: "3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: "8", cy: "8", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("circle", { cx: "11.7", cy: "4.4", r: ".95", fill: "currentColor" })
+    ] }),
+    TikTok: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M9.4 2.2v7.1a2.4 2.4 0 1 1-2.4-2.4", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M9.4 3.1c.5 1.5 1.7 2.4 3.3 2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" })
+    ] }),
+    Facebook: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("path", { d: "M9.6 14V8.6h1.9l.3-2.2H9.6V5.1c0-.6.2-1 1-1h1.2V2.2c-.5-.1-1.2-.15-1.9-.15-1.9 0-3.1 1.1-3.1 3.1v1.25H4.9v2.2h1.9V14z", fill: "currentColor" }) })
+  };
   function TopBar({ lang, setLang, sound, setSound: setSound2 }) {
     const t = copy[lang];
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: "pg-bar", children: [
@@ -16234,6 +16313,11 @@
       ] })
     ] });
   }
+  var SOCIALS = [
+    { name: "Instagram", key: "ig", colour: "#e1306c", href: (m) => waLink(m) },
+    { name: "TikTok", key: "tt", colour: "#25f4ee", href: (m) => waLink(m) },
+    { name: "Facebook", key: "fb", colour: "#1877f2", href: (m) => waLink(m) }
+  ];
   function Hero({ lang }) {
     const t = copy[lang];
     const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
@@ -16263,13 +16347,25 @@
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-socials", children: ["Instagram", "TikTok", "Facebook"].map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: "pg-social", style: { ["--s"]: index }, href: waLink(message), target: "_blank", rel: "noreferrer", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pg-s-label", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-a", children: name }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: name })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
-        ] }, name)) })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "pg-socials", children: SOCIALS.map((social, index) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+          "a",
+          {
+            className: `pg-social pg-social-${social.key}`,
+            style: { ["--s"]: index, ["--brand"]: social.colour },
+            href: social.href(message),
+            target: "_blank",
+            rel: "noreferrer",
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-mark", "aria-hidden": "true", children: SOCIAL_MARKS[social.name] }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "pg-s-label", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-a", children: social.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: social.name })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
+            ]
+          },
+          social.name
+        )) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-scroll", "aria-hidden": "true", children: t.scroll })
     ] });
@@ -16353,7 +16449,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pg-kicker", children: t.toolsKicker }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "pg-h3", children: t.toolsTitle }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "pg-tools-note", children: t.toolsNote }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "pg-dock", children: TOOLS.map((tool) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { className: "pg-tool", style: { ["--tool"]: tool.colour }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "pg-dock", children: TOOLS.map((tool, index) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { className: "pg-tool", style: { ["--tool"]: tool.colour, ["--d"]: `${(index * 0.85).toFixed(2)}s` }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-tool-mono", "aria-hidden": "true", children: tool.mono }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pg-tool-name", children: tool.name })
         ] }, tool.mono)) })
