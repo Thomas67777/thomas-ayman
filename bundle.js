@@ -782,7 +782,7 @@
   var require_react_dom_production = __commonJS({
     "node_modules/react-dom/cjs/react-dom.production.js"(exports) {
       "use strict";
-      var React3 = require_react();
+      var React4 = require_react();
       function formatProdErrorMessage(code) {
         var url = "https://react.dev/errors/" + code;
         if (1 < arguments.length) {
@@ -824,7 +824,7 @@
           implementation
         };
       }
-      var ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      var ReactSharedInternals = React4.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       function getCrossOriginStringAs(as, input) {
         if ("font" === as) return "";
         if ("string" === typeof input)
@@ -966,7 +966,7 @@
     "node_modules/react-dom/cjs/react-dom-client.production.js"(exports) {
       "use strict";
       var Scheduler = require_scheduler();
-      var React3 = require_react();
+      var React4 = require_react();
       var ReactDOM = require_react_dom();
       function formatProdErrorMessage(code) {
         var url = "https://react.dev/errors/" + code;
@@ -1257,7 +1257,7 @@
         return null;
       }
       var isArrayImpl = Array.isArray;
-      var ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      var ReactSharedInternals = React4.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       var sharedNotPendingObject = {
         pending: false,
@@ -14406,7 +14406,7 @@
           0 === i && attemptExplicitHydrationTarget(target);
         }
       };
-      var isomorphicReactPackageVersion$jscomp$inline_2043 = React3.version;
+      var isomorphicReactPackageVersion$jscomp$inline_2043 = React4.version;
       if ("19.3.1" !== isomorphicReactPackageVersion$jscomp$inline_2043)
         throw Error(
           formatProdErrorMessage(
@@ -14583,7 +14583,7 @@
   }
 
   // src/App.tsx
-  var import_react6 = __toESM(require_react());
+  var import_react7 = __toESM(require_react());
 
   // src/photos/hero-portrait.webp
   var hero_portrait_default = "./hero-portrait-DLEEJPTN.webp";
@@ -15988,6 +15988,26 @@
   var import_react2 = __toESM(require_react());
 
   // src/qr.ts
+  var ECC = {
+    1: { ec: 10, blocks: [16] },
+    2: { ec: 16, blocks: [28] },
+    3: { ec: 26, blocks: [44] },
+    4: { ec: 18, blocks: [32, 32] },
+    5: { ec: 24, blocks: [43, 43] },
+    6: { ec: 16, blocks: [27, 27, 27, 27] },
+    7: { ec: 18, blocks: [31, 31, 31, 31] },
+    8: { ec: 22, blocks: [38, 38, 39, 39] }
+  };
+  var ALIGN = {
+    1: [],
+    2: [6, 18],
+    3: [6, 22],
+    4: [6, 26],
+    5: [6, 30],
+    6: [6, 34],
+    7: [6, 22, 38],
+    8: [6, 24, 42]
+  };
   var EXP = new Uint8Array(512);
   var LOG = new Uint8Array(256);
   (() => {
@@ -16000,6 +16020,292 @@
     }
     for (let i = 255; i < 512; i += 1) EXP[i] = EXP[i - 255];
   })();
+  var mul = (a, b) => a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+  function generator(degree) {
+    let poly = [1];
+    for (let i = 0; i < degree; i += 1) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j += 1) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= mul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+  function ecc(data, degree, gen) {
+    const res = new Array(degree).fill(0);
+    for (const byte of data) {
+      const factor = byte ^ res[0];
+      res.shift();
+      res.push(0);
+      for (let i = 0; i < degree; i += 1) res[i] ^= mul(gen[i + 1], factor);
+    }
+    return res;
+  }
+  function utf8(text) {
+    const out = [];
+    const bytes = new TextEncoder().encode(text);
+    for (const byte of bytes) out.push(byte);
+    return out;
+  }
+  function bitsToBytes(bits) {
+    const out = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byte = 0;
+      for (let j = 0; j < 8; j += 1) byte = byte << 1 | (bits[i + j] || 0);
+      out.push(byte);
+    }
+    return out;
+  }
+  function versionFor(length) {
+    for (let version = 1; version <= 8; version += 1) {
+      const capacity = ECC[version].blocks.reduce((sum, value) => sum + value, 0);
+      const countBits = version < 10 ? 8 : 16;
+      if (length + 2 + countBits / 8 <= capacity) return version;
+    }
+    return 8;
+  }
+  function dataCodewords(bytes, version) {
+    const capacity = ECC[version].blocks.reduce((sum, value) => sum + value, 0);
+    const bits = [];
+    const push2 = (value, count) => {
+      for (let i = count - 1; i >= 0; i -= 1) bits.push(value >> i & 1);
+    };
+    push2(4, 4);
+    push2(bytes.length, version < 10 ? 8 : 16);
+    for (const byte of bytes) push2(byte, 8);
+    const max = capacity * 8;
+    for (let i = 0; i < 4 && bits.length < max; i += 1) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const out = bitsToBytes(bits);
+    let pad = true;
+    while (out.length < capacity) {
+      out.push(pad ? 236 : 17);
+      pad = !pad;
+    }
+    return out;
+  }
+  function interleave(data, version) {
+    const { ec, blocks } = ECC[version];
+    const gen = generator(ec);
+    const chunks = [];
+    const ecs = [];
+    let offset = 0;
+    for (const size of blocks) {
+      const chunk = data.slice(offset, offset + size);
+      offset += size;
+      chunks.push(chunk);
+      ecs.push(ecc(chunk, ec, gen));
+    }
+    const out = [];
+    const longest = Math.max(...blocks);
+    for (let i = 0; i < longest; i += 1) {
+      for (const chunk of chunks) if (i < chunk.length) out.push(chunk[i]);
+    }
+    for (let i = 0; i < ec; i += 1) {
+      for (const chunk of ecs) out.push(chunk[i]);
+    }
+    return out;
+  }
+  function bch(value, poly, shift) {
+    let d = value << shift;
+    const top = (x) => 31 - Math.clz32(x);
+    while (top(d) - top(poly) >= 0) d ^= poly << top(d) - top(poly);
+    return d;
+  }
+  function formatBits(mask) {
+    const data = 0 << 3 | mask;
+    const bits = (data << 10 | bch(data, 1335, 10)) ^ 21522;
+    return bits & 32767;
+  }
+  function versionBits(version) {
+    return version << 12 | bch(version, 7973, 12);
+  }
+  function maskAt(mask, row, col) {
+    switch (mask) {
+      case 0:
+        return (row + col) % 2 === 0;
+      case 1:
+        return row % 2 === 0;
+      case 2:
+        return col % 3 === 0;
+      case 3:
+        return (row + col) % 3 === 0;
+      case 4:
+        return (Math.floor(row / 2) + Math.floor(col / 3)) % 2 === 0;
+      case 5:
+        return row * col % 2 + row * col % 3 === 0;
+      case 6:
+        return (row * col % 2 + row * col % 3) % 2 === 0;
+      default:
+        return ((row + col) % 2 + row * col % 3) % 2 === 0;
+    }
+  }
+  function build(bytes, version, mask) {
+    const size = 17 + version * 4;
+    const modules = Array.from({ length: size }, () => new Array(size).fill(false));
+    const fixed = Array.from({ length: size }, () => new Array(size).fill(false));
+    const set = (row, col, dark) => {
+      if (row < 0 || col < 0 || row >= size || col >= size) return;
+      modules[row][col] = dark;
+      fixed[row][col] = true;
+    };
+    for (const [top, left] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
+      for (let r = -1; r <= 7; r += 1) {
+        for (let c = -1; c <= 7; c += 1) {
+          const inside = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const dark = inside && (r === 0 || r === 6 || c === 0 || c === 6 || r >= 2 && r <= 4 && c >= 2 && c <= 4);
+          set(top + r, left + c, dark);
+        }
+      }
+    }
+    for (let i = 8; i < size - 8; i += 1) {
+      set(6, i, i % 2 === 0);
+      set(i, 6, i % 2 === 0);
+    }
+    const centres = ALIGN[version] ?? [];
+    for (const row of centres) {
+      for (const col of centres) {
+        if (row === 6 && col === 6 || row === 6 && col === size - 7 || row === size - 7 && col === 6) continue;
+        for (let r = -2; r <= 2; r += 1) {
+          for (let c = -2; c <= 2; c += 1) {
+            const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+            set(row + r, col + c, dark);
+          }
+        }
+      }
+    }
+    set(size - 8, 8, true);
+    const format = formatBits(mask);
+    for (let i = 0; i < 15; i += 1) {
+      const dark = (format >> 14 - i & 1) === 1;
+      if (i < 6) set(8, i, dark);
+      else if (i === 6) set(8, 7, dark);
+      else if (i === 7) set(8, 8, dark);
+      else if (i === 8) set(7, 8, dark);
+      else set(14 - i, 8, dark);
+      if (i < 7) set(size - 1 - i, 8, dark);
+      else set(8, size - 15 + i, dark);
+    }
+    if (version >= 7) {
+      const bits = versionBits(version);
+      for (let i = 0; i < 18; i += 1) {
+        const dark = (bits >> i & 1) === 1;
+        const row = Math.floor(i / 3);
+        const col = size - 11 + i % 3;
+        set(row, col, dark);
+        set(col, row, dark);
+      }
+    }
+    const stream = interleave(dataCodewords(bytes, version), version);
+    let index = 0;
+    const totalBits = stream.length * 8;
+    const bitAt = (position) => {
+      if (position >= totalBits) return 0;
+      return stream[Math.floor(position / 8)] >> 7 - position % 8 & 1;
+    };
+    let upward = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col -= 1;
+      for (let step = 0; step < size; step += 1) {
+        const row = upward ? size - 1 - step : step;
+        for (let k = 0; k < 2; k += 1) {
+          const c = col - k;
+          if (fixed[row][c]) continue;
+          const bit = bitAt(index) === 1;
+          modules[row][c] = maskAt(mask, row, c) ? !bit : bit;
+          index += 1;
+        }
+      }
+      upward = !upward;
+    }
+    return { size, modules };
+  }
+  function penalty(matrix) {
+    const { size, modules } = matrix;
+    let score = 0;
+    const runs = (get) => {
+      for (let i = 0; i < size; i += 1) {
+        let run = 1;
+        for (let j = 1; j < size; j += 1) {
+          if (get(i, j) === get(i, j - 1)) run += 1;
+          else {
+            if (run >= 5) score += run - 2;
+            run = 1;
+          }
+        }
+        if (run >= 5) score += run - 2;
+      }
+    };
+    runs((i, j) => modules[i][j]);
+    runs((j, i) => modules[i][j]);
+    for (let r = 0; r < size - 1; r += 1) {
+      for (let c = 0; c < size - 1; c += 1) {
+        const v = modules[r][c];
+        if (v === modules[r][c + 1] && v === modules[r + 1][c] && v === modules[r + 1][c + 1]) score += 3;
+      }
+    }
+    const pattern = [true, false, true, true, true, false, true, false, false, false, false];
+    const check = (get) => {
+      for (let i = 0; i < size; i += 1) {
+        for (let j = 0; j + 11 <= size; j += 1) {
+          let hit = true;
+          for (let k = 0; k < 11; k += 1) if (get(i, j + k) !== pattern[k]) {
+            hit = false;
+            break;
+          }
+          if (hit) score += 40;
+          hit = true;
+          for (let k = 0; k < 11; k += 1) if (get(i, j + k) !== pattern[10 - k]) {
+            hit = false;
+            break;
+          }
+          if (hit) score += 40;
+        }
+      }
+    };
+    check((i, j) => modules[i][j]);
+    check((j, i) => modules[i][j]);
+    let dark = 0;
+    for (const row of modules) for (const cell of row) if (cell) dark += 1;
+    const ratio = dark * 100 / (size * size);
+    score += Math.floor(Math.abs(ratio - 50) / 5) * 10;
+    return score;
+  }
+  function qrMatrix(text, forcedMask) {
+    const bytes = utf8(text);
+    const version = versionFor(bytes.length);
+    if (forcedMask !== void 0) return build(bytes, version, forcedMask);
+    let best = null;
+    let bestScore = Infinity;
+    for (let mask = 0; mask < 8; mask += 1) {
+      const candidate = build(bytes, version, mask);
+      const score = penalty(candidate);
+      if (score < bestScore) {
+        bestScore = score;
+        best = candidate;
+      }
+    }
+    return best;
+  }
+  function qrPath(matrix) {
+    const parts = [];
+    for (let row = 0; row < matrix.size; row += 1) {
+      let col = 0;
+      while (col < matrix.size) {
+        if (!matrix.modules[row][col]) {
+          col += 1;
+          continue;
+        }
+        let end = col;
+        while (end < matrix.size && matrix.modules[row][end]) end += 1;
+        parts.push(`M${col} ${row}h${end - col}v1h${-(end - col)}z`);
+        col = end;
+      }
+    }
+    return parts.join("");
+  }
 
   // src/sound.ts
   var ctx = null;
@@ -16125,6 +16431,13 @@
   function fall() {
     [783.99, 659.25, 523.25].forEach((freq, index) => note(freq, 0.34, 0.07, "sine", index * 0.06));
   }
+  function soundWhatsApp() {
+    if (!on) return;
+    unlock();
+    note(587.33, 0.2, 0.11, "sine");
+    note(880, 0.28, 0.09, "sine", 0.11);
+    breath(1200, 1600, 0.22, 0.04, 0.02);
+  }
   function soundTikTok() {
     if (!on) return;
     unlock();
@@ -16170,6 +16483,77 @@
   var push = null;
   function toast(text) {
     if (push) push({ id: Date.now() + Math.random(), text });
+  }
+  function Toasts() {
+    const [items, setItems] = (0, import_react2.useState)([]);
+    (0, import_react2.useEffect)(() => {
+      push = (item) => {
+        setItems((current) => [...current.slice(-2), item]);
+        window.setTimeout(() => setItems((current) => current.filter((entry2) => entry2.id !== item.id)), 2800);
+      };
+      return () => {
+        push = null;
+      };
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-toasts", role: "status", "aria-live": "polite", children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-toast", children: item.text }, item.id)) });
+  }
+  function QRCode({ text, label }) {
+    const matrix = (0, import_react2.useMemo)(() => qrMatrix(text), [text]);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("svg", { className: "pg-qr-svg", viewBox: `-2 -2 ${matrix.size + 4} ${matrix.size + 4}`, role: "img", "aria-label": label, shapeRendering: "crispEdges", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: qrPath(matrix), fill: "#08080a" }) });
+  }
+  function QRCard({ lang }) {
+    const t = copy[lang];
+    const [url, setUrl] = (0, import_react2.useState)("");
+    (0, import_react2.useEffect)(() => {
+      setUrl(siteUrl());
+    }, []);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-qr-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-qr-frame", children: url ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(QRCode, { text: url, label: `${t.qrTitle} \u2014 ${url}` }) : null }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-qr-copy", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-qr-title", children: t.qrTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-qr-body", children: t.qrBody }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-qr-hint", children: t.qrHint })
+      ] })
+    ] });
+  }
+  function Availability({ lang }) {
+    const t = copy[lang];
+    const [now, setNow] = (0, import_react2.useState)(() => /* @__PURE__ */ new Date());
+    (0, import_react2.useEffect)(() => {
+      const timer = window.setInterval(() => setNow(/* @__PURE__ */ new Date()), 3e4);
+      return () => window.clearInterval(timer);
+    }, []);
+    const time = (0, import_react2.useMemo)(() => {
+      try {
+        return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-GB", {
+          timeZone: "Africa/Cairo",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(now);
+      } catch {
+        return "";
+      }
+    }, [now, lang]);
+    const hour = (0, import_react2.useMemo)(() => {
+      try {
+        return Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", hour12: false }).format(now));
+      } catch {
+        return 12;
+      }
+    }, [now]);
+    const awake = hour >= 10 && hour < 25;
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `pg-avail ${awake ? "is-awake" : "is-asleep"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-avail-dot", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-avail-main", children: t.availTitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pg-avail-time", children: [
+        t.availClock,
+        " ",
+        time,
+        " \xB7 ",
+        awake ? t.availOpen : t.availClosed
+      ] })
+    ] });
   }
   function ShareRow({ lang, poster }) {
     const t = copy[lang];
@@ -16220,6 +16604,50 @@
       ] })
     ] });
   }
+  function PrintButton({ lang, wide }) {
+    const t = copy[lang];
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: `pg-share-btn ${wide ? "is-wide" : ""}`, onClick: () => {
+      click();
+      window.print();
+    }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-share-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 16 16", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M4.5 6V2.5h7V6", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("rect", { x: "2.5", y: "6", width: "11", height: "5.5", rx: "1.2", fill: "none", stroke: "currentColor", strokeWidth: "1.3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M4.5 10.5h7v3h-7z", fill: "none", stroke: "currentColor", strokeWidth: "1.3" })
+      ] }) }),
+      t.printLabel
+    ] });
+  }
+  function Stats({ lang }) {
+    const t = copy[lang];
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ul", { className: "pg-stats", children: t.stats.map((stat) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("li", { className: "pg-stat", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-stat-value", children: stat.value }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-stat-label", children: stat.label })
+    ] }, stat.label)) });
+  }
+  function Process({ lang }) {
+    const t = copy[lang];
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("section", { className: "pg-process", id: "process", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-kicker", children: t.processKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Letters, { text: t.processTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-lede", children: t.processBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ol", { className: "pg-steps", children: t.processSteps.map((step, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("li", { className: "pg-step", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-step-n", "aria-hidden": "true", children: String(index + 1).padStart(2, "0") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { className: "pg-step-title", children: step.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-step-body", children: step.body })
+      ] }, step.title)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-deliver", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pg-kicker", children: t.deliverKicker }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { className: "pg-h3", children: t.deliverTitle })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ul", { className: "pg-deliver-list", children: t.deliverItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("svg", { viewBox: "0 0 12 12", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+          item
+        ] }, item)) })
+      ] })
+    ] }) });
+  }
   function Palette({ lang, swatches }) {
     const t = copy[lang];
     if (!swatches.length) return null;
@@ -16246,7 +16674,24 @@
       )) })
     ] });
   }
-  function MobileMenu({ lang, open: open2, onClose, items, theme, setTheme, motion, setMotion, sound, setSound: setSound2 }) {
+  function ChapterRail({ lang, items }) {
+    const [active, setActive] = (0, import_react2.useState)(items[0]?.id ?? "");
+    (0, import_react2.useEffect)(() => {
+      const elements = items.map((item) => document.getElementById(item.id)).filter((element) => Boolean(element));
+      if (!elements.length || !("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry2) => entry2.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      }, { threshold: [0.18, 0.5], rootMargin: "-20% 0px -30% 0px" });
+      elements.forEach((element) => observer.observe(element));
+      return () => observer.disconnect();
+    }, [items]);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("nav", { className: "pg-rail", "aria-label": lang === "ar" ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062D\u0629" : "Sections", children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { href: `#${item.id}`, className: `pg-rail-item ${active === item.id ? "is-on" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-rail-dot", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-rail-label", children: item.label })
+    ] }, item.id)) });
+  }
+  function MobileMenu({ lang, open: open2, onClose, items, theme, setTheme, motion, setMotion, sound, setSound: setSound2, onHelp }) {
     const t = copy[lang];
     const first = (0, import_react2.useRef)(null);
     (0, import_react2.useEffect)(() => {
@@ -16308,10 +16753,168 @@
         }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t.soundLabel }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: sound ? t.soundOn : t.soundOff })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "pg-sheet-row", onClick: () => {
+          tick();
+          onHelp();
+        }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t.helpTitle }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: "?" })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-sheet-foot", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ShareRow, { lang }) })
     ] });
+  }
+  function HelpOverlay({ lang, open: open2, onClose }) {
+    const t = copy[lang];
+    const closeRef = (0, import_react2.useRef)(null);
+    (0, import_react2.useEffect)(() => {
+      if (!open2) return;
+      closeRef.current?.focus();
+      const onKey = (event) => {
+        if (event.key === "Escape") onClose();
+      };
+      document.addEventListener("keydown", onKey);
+      return () => document.removeEventListener("keydown", onKey);
+    }, [open2, onClose]);
+    if (!open2) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-modal", role: "dialog", "aria-modal": "true", "aria-label": t.helpTitle, onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-modal-card", onClick: (event) => event.stopPropagation(), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pg-modal-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-modal-title", children: t.helpTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { ref: closeRef, type: "button", className: "pg-sheet-close", onClick: onClose, "aria-label": t.closeLabel, children: "\u2715" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dl", { className: "pg-keys", children: t.shortcuts.map((shortcut) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dt", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("kbd", { children: shortcut.keys }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("dd", { children: shortcut.what })
+      ] }, shortcut.keys)) })
+    ] }) });
+  }
+  function FloatingWhatsApp({ lang, show }) {
+    const t = copy[lang];
+    const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+      "a",
+      {
+        className: `pg-float ${show ? "is-on" : ""}`,
+        href: `https://wa.me/201279595316?text=${encodeURIComponent(message)}`,
+        target: "_blank",
+        rel: "noreferrer",
+        onClick: soundWhatsApp,
+        "aria-label": t.contactCta,
+        tabIndex: show ? 0 : -1,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M12 3.2a8.6 8.6 0 0 0-7.3 13.1L3.4 21l4.9-1.3A8.6 8.6 0 1 0 12 3.2z", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M9 8.6c.4-.9 1-.9 1.3 0l.5 1.2-.8.9c.6 1.3 1.6 2.2 2.9 2.8l.9-.8 1.2.5c.9.4.9 1 0 1.4-1 .5-2.3.3-3.7-.6-1.5-1-2.6-2.4-3.1-4-.2-.6-.1-1.1.3-1.4z", fill: "currentColor" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t.ctaWhats })
+        ]
+      }
+    );
+  }
+  function BackToTop({ lang, show, progress }) {
+    const t = copy[lang];
+    const circumference = 2 * Math.PI * 15;
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+      "button",
+      {
+        type: "button",
+        className: `pg-top ${show ? "is-on" : ""}`,
+        onClick: () => {
+          tick();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        "aria-label": lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
+        title: lang === "ar" ? "\u0627\u0631\u062C\u0639 \u0644\u0641\u0648\u0642" : "Back to top",
+        tabIndex: show ? 0 : -1,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { viewBox: "0 0 36 36", "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "18", cy: "18", r: "15", fill: "none", stroke: "rgb(255 255 255 / .18)", strokeWidth: "1.4" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "circle",
+              {
+                cx: "18",
+                cy: "18",
+                r: "15",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: "1.4",
+                strokeDasharray: circumference,
+                strokeDashoffset: circumference * (1 - Math.max(0, Math.min(1, progress))),
+                transform: "rotate(-90 18 18)",
+                strokeLinecap: "round"
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-top-arrow", "aria-hidden": "true", children: "\u2191" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-sr", children: t.scroll })
+        ]
+      }
+    );
+  }
+  function useGlass(hostRef, index, selector = "[data-glass]") {
+    const [style, setStyle] = (0, import_react2.useState)({ opacity: 0 });
+    (0, import_react2.useEffect)(() => {
+      const host = hostRef.current;
+      if (!host) return;
+      const place = () => {
+        const items = host.querySelectorAll(selector);
+        const target = items[index];
+        if (!target) {
+          setStyle({ opacity: 0 });
+          return;
+        }
+        setStyle({
+          opacity: 1,
+          width: target.offsetWidth,
+          height: target.offsetHeight,
+          transform: `translate(${target.offsetLeft}px, ${target.offsetTop}px)`
+        });
+      };
+      place();
+      const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+      observer?.observe(host);
+      window.addEventListener("resize", place);
+      return () => {
+        observer?.disconnect();
+        window.removeEventListener("resize", place);
+      };
+    }, [hostRef, index, selector]);
+    return style;
+  }
+  function SideProgress({ progress }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-side", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pg-side-track", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-side-fill", style: { transform: `scaleY(${Math.max(0.02, Math.min(1, progress))})` } }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-side-streak" })
+    ] }) });
+  }
+  function Motes({ count = 54 }) {
+    const items = (0, import_react2.useMemo)(() => Array.from({ length: count }, (_, index) => ({
+      id: index,
+      left: index * 37.7 % 100,
+      top: index * 61.3 % 100,
+      size: 1 + index * 7 % 3,
+      delay: -(index * 1.37 % 18),
+      duration: 16 + index * 3.1 % 14
+    })), [count]);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pg-motes", "aria-hidden": "true", children: items.map((mote) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      "span",
+      {
+        style: {
+          left: `${mote.left}%`,
+          top: `${mote.top}%`,
+          width: `${mote.size}px`,
+          height: `${mote.size}px`,
+          animationDelay: `${mote.delay}s`,
+          animationDuration: `${mote.duration}s`
+        }
+      },
+      mote.id
+    )) });
+  }
+  function Letters({ text, lang }) {
+    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children: text });
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pg-letter", style: { ["--i"]: index }, "aria-hidden": "true", children: char === " " ? "\xA0" : char }, index)) });
   }
 
   // src/Posters.tsx
@@ -16359,6 +16962,9 @@
     const drag = (0, import_react3.useRef)(null);
     const sectionRef = (0, import_react3.useRef)(null);
     const searchRef = (0, import_react3.useRef)(null);
+    const dotsRef = (0, import_react3.useRef)(null);
+    const tagsRef = (0, import_react3.useRef)(null);
+    const coloursRef = (0, import_react3.useRef)(null);
     const tags = (0, import_react3.useMemo)(() => {
       const seen = [];
       for (const poster2 of posters) if (!seen.includes(poster2.tag)) seen.push(poster2.tag);
@@ -16386,7 +16992,13 @@
     (0, import_react3.useEffect)(() => {
       let alive = true;
       samplePoster(poster.src).then((result) => {
-        if (alive) setSampled(result);
+        if (!alive) return;
+        setSampled(result);
+        const root = document.querySelector(".pg-site");
+        if (root && result?.swatches?.length) {
+          root.style.setProperty("--flow-a", result.swatches[0]?.hex ?? result.colour);
+          root.style.setProperty("--flow-b", result.swatches[1]?.hex ?? result.colour);
+        }
       }).catch(() => void 0);
       return () => {
         alive = false;
@@ -16499,6 +17111,13 @@
         text.note && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "pg-world-note", children: text.note })
       ] });
     };
+    const tagList = (0, import_react3.useMemo)(() => ["all", ...tags], [tags]);
+    const tagIndex = tag === "all" ? 0 : tagList.indexOf(tag) + 0;
+    const colourList = ["all", "warm", "cool", "neutral", "dark"];
+    const colourIndex = family === "all" ? 0 : colourList.indexOf(family);
+    const dotGlass = useGlass(dotsRef, index);
+    const tagGlass = useGlass(tagsRef, Math.max(0, tagIndex));
+    const colourGlass = useGlass(coloursRef, Math.max(0, colourIndex));
     const reset = () => {
       tick();
       setTag("all");
@@ -16550,12 +17169,14 @@
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-world-tools", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-filters", role: "group", "aria-label": t.filterLabel, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: `pg-filter ${tag === "all" && family === "all" && !query ? "is-on" : ""}`, onClick: reset, children: t.filterAll }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-filters", role: "group", "aria-label": t.filterLabel, ref: tagsRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-glass", style: tagGlass, "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "data-glass": true, className: `pg-filter ${tag === "all" && family === "all" && !query ? "is-on" : ""}`, onClick: reset, children: t.filterAll }),
                 tags.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                   "button",
                   {
                     type: "button",
+                    "data-glass": true,
                     className: `pg-filter ${tag === item ? "is-on" : ""}`,
                     "aria-pressed": tag === item,
                     onClick: () => {
@@ -16567,23 +17188,31 @@
                   item
                 ))
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-filters pg-filters-colour", role: "group", "aria-label": t.colourLabel, children: ["warm", "cool", "neutral", "dark"].map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: `pg-filter pg-filter-colour is-${item} ${family === item ? "is-on" : ""}`,
-                  "aria-pressed": family === item,
-                  onClick: () => {
-                    tick();
-                    setFamily(family === item ? "all" : item);
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-filters pg-filters-colour", role: "group", "aria-label": t.colourLabel, ref: coloursRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-glass", style: colourGlass, "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "data-glass": true, className: `pg-filter pg-filter-colour ${family === "all" ? "is-on" : ""}`, onClick: () => {
+                  tick();
+                  setFamily("all");
+                }, children: t.filterAll }),
+                ["warm", "cool", "neutral", "dark"].map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    "data-glass": true,
+                    className: `pg-filter pg-filter-colour is-${item} ${family === item ? "is-on" : ""}`,
+                    "aria-pressed": family === item,
+                    onClick: () => {
+                      tick();
+                      setFamily(family === item ? "all" : item);
+                    },
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-filter-dot", "aria-hidden": "true" }),
+                      t[`colour${item[0].toUpperCase()}${item.slice(1)}`]
+                    ]
                   },
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-filter-dot", "aria-hidden": "true" }),
-                    t[`colour${item[0].toUpperCase()}${item.slice(1)}`]
-                  ]
-                },
-                item
-              )) }),
+                  item
+                ))
+              ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "pg-search", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-sr", children: t.searchLabel }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
@@ -16695,19 +17324,23 @@
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-worlds-nav", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pg-world-arrow", onClick: () => go(-1), "aria-label": t.prev, children: "\u2190" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "pg-dots", role: "tablist", "aria-label": t.archiveTitle, children: visible.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                "button",
-                {
-                  type: "button",
-                  role: "tab",
-                  "aria-selected": item.id === poster.id,
-                  "aria-label": item.title,
-                  title: item.title,
-                  className: `pg-dot ${item.id === poster.id ? "is-on" : ""}`,
-                  onClick: () => select(item.id)
-                },
-                item.id
-              )) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "pg-dots", role: "tablist", "aria-label": t.archiveTitle, ref: dotsRef, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pg-glass pg-glass-dot", style: dotGlass, "aria-hidden": "true" }),
+                visible.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    "data-glass": true,
+                    role: "tab",
+                    "aria-selected": item.id === poster.id,
+                    "aria-label": item.title,
+                    title: item.title,
+                    className: `pg-dot ${item.id === poster.id ? "is-on" : ""}`,
+                    onClick: () => select(item.id)
+                  },
+                  item.id
+                ))
+              ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "pg-world-arrow", onClick: () => go(1), "aria-label": t.next, children: "\u2192" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "pg-worlds-foot", children: [
@@ -16919,32 +17552,229 @@
     return lang === "ar" ? `${arabic} ${CURRENCY.ar}` : `${digits} ${CURRENCY.en}`;
   }
 
-  // src/Book.tsx
+  // src/OwnerTools.tsx
   var import_react5 = __toESM(require_react());
   var import_jsx_runtime5 = __toESM(require_jsx_runtime());
+  function OwnerTools({ lang }) {
+    const [settings] = (0, import_react5.useState)(() => loadSettings());
+    const [file, setFile] = (0, import_react5.useState)(null);
+    const [title, setTitle] = (0, import_react5.useState)("");
+    const [tag, setTag] = (0, import_react5.useState)("Identity");
+    const [what, setWhat] = (0, import_react5.useState)("");
+    const [clients, setClients] = (0, import_react5.useState)([]);
+    const [clientName, setClientName] = (0, import_react5.useState)("");
+    const [clientNote, setClientNote] = (0, import_react5.useState)("");
+    const [pack, setPack] = (0, import_react5.useState)(0);
+    const [rush, setRush] = (0, import_react5.useState)(false);
+    const [revisions, setRevisions] = (0, import_react5.useState)(0);
+    const [exportId, setExportId] = (0, import_react5.useState)(posters[0].id);
+    (0, import_react5.useEffect)(() => {
+      try {
+        const raw = window.localStorage.getItem("thomas-clients");
+        if (raw) setClients(JSON.parse(raw));
+      } catch {
+      }
+    }, []);
+    const saveClients = (next) => {
+      setClients(next);
+      try {
+        window.localStorage.setItem("thomas-clients", JSON.stringify(next));
+      } catch {
+      }
+    };
+    const entry2 = (0, import_react5.useMemo)(() => {
+      const id = (title || file?.name || "new-poster").toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "new-poster";
+      return JSON.stringify({
+        id,
+        title: title || "Untitled",
+        tag,
+        what: what || "Written when it goes on the wall",
+        width: file?.width ?? null,
+        height: file?.height ?? null,
+        format: file ? file.width === file.height ? "Square, 1:1" : file.width > file.height ? "Landscape" : "Portrait" : "",
+        made: "",
+        note: ""
+      }, null, 2);
+    }, [title, tag, what, file]);
+    const quote = (0, import_react5.useMemo)(() => {
+      const base = settings.prices[PACKAGES[pack].id] ?? PACKAGES[pack].from;
+      const rushFee = rush ? Math.round(base * 0.35) : 0;
+      const revisionFee = revisions * Math.round(base * 0.1);
+      return { base, rushFee, revisionFee, total: base + rushFee + revisionFee };
+    }, [settings, pack, rush, revisions]);
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-ot", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-ot-title", children: "A poster that writes its own entry" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-ot-file", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "input",
+            {
+              type: "file",
+              accept: "image/*",
+              onChange: (event) => {
+                const picked = event.target.files?.[0];
+                if (!picked) return;
+                const url = URL.createObjectURL(picked);
+                const image = new Image();
+                image.onload = () => {
+                  setFile({ name: picked.name, width: image.naturalWidth, height: image.naturalHeight, url });
+                  if (!title) setTitle(picked.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " "));
+                  tick();
+                };
+                image.src = url;
+              }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: file ? `${file.name} \u2014 ${file.width} \xD7 ${file.height}` : "Choose the poster file" })
+        ] }),
+        file && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { className: "pg-ot-thumb", src: file.url, alt: "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: "Title" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: title, onChange: (event) => setTitle(event.target.value), placeholder: "Lantern" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: "Type" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: tag, onChange: (event) => setTag(event.target.value), placeholder: "Identity" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: "What it is" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: what, onChange: (event) => setWhat(event.target.value), placeholder: "One line a client understands" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+          tick();
+          await copyText(entry2);
+          toast("Entry copied");
+        }, children: "Copy the entry" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-ot-title", children: "Clients" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-ot-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: clientName, onChange: (event) => setClientName(event.target.value), placeholder: "Name or brand" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: clientNote, onChange: (event) => setClientNote(event.target.value), placeholder: "What they asked for" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "pg-share-btn",
+            onClick: () => {
+              if (!clientName.trim()) return;
+              saveClients([{ name: clientName.trim(), note: clientNote.trim() }, ...clients].slice(0, 60));
+              setClientName("");
+              setClientNote("");
+              success();
+            },
+            children: "Save the client"
+          }
+        ),
+        clients.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "pg-ot-clients", children: clients.map((client, index) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: client.name }),
+            client.note ? ` \u2014 ${client.note}` : ""
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", onClick: () => saveClients(clients.filter((_, i) => i !== index)), "aria-label": "Remove", children: "\u2715" })
+        ] }, `${client.name}-${index}`)) }),
+        clients.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+          await copyText(clients.map((client) => `${client.name}${client.note ? ` \u2014 ${client.note}` : ""}`).join("\n"));
+          toast("List copied");
+        }, children: "Copy the list" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-ot-title", children: "A quote that adds itself up" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: "Kind of work" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("select", { value: pack, onChange: (event) => setPack(Number(event.target.value)), children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: index, children: lang === "ar" ? item.label.ar : item.label.en }, item.id)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-ot-check", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked: rush, onChange: (event) => setRush(event.target.checked) }),
+          " Rush, plus 35%"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: "Extra revision rounds" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "number", min: 0, max: 9, value: revisions, onChange: (event) => setRevisions(Math.max(0, Number(event.target.value) || 0)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("ul", { className: "pg-ot-quote", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Base" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: money(quote.base, lang) })
+          ] }),
+          rush && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Rush" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: money(quote.rushFee, lang) })
+          ] }),
+          revisions > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Revisions" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: money(quote.revisionFee, lang) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { className: "is-total", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "Total" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: money(quote.total, lang) })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+          const text = lang === "ar" ? `${PACKAGES[pack].label.ar}: ${money(quote.total, "ar")}${rush ? " (\u0645\u0633\u062A\u0639\u062C\u0644)" : ""}.` : `${PACKAGES[pack].label.en}: ${money(quote.total, "en")}${rush ? " (rush)" : ""}.`;
+          await copyText(text);
+          toast("Quote copied");
+        }, children: "Copy the quote" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-ot-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-ot-title", children: "Poster and caption in one go" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: "Poster" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("select", { value: exportId, onChange: (event) => setExportId(event.target.value), children: posters.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: item.id, children: item.title }, item.id)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+          const poster = posters.find((item) => item.id === exportId) ?? posters[0];
+          try {
+            const response = await fetch(poster.src);
+            const blob = await response.blob();
+            downloadBlob(`thomas-${poster.id}.jpg`, blob);
+            downloadText(`thomas-${poster.id}.txt`, `${poster.title}
+${poster.tag} \xB7 ${poster.width} \xD7 ${poster.height} \xB7 ${poster.format}
+
+${poster.what}
+
+Made from: ${poster.made}
+
+Thomas \u2014 graphic design and motion
++201279595316`);
+            success();
+            toast("Poster and caption downloaded");
+          } catch {
+            toast("Could not fetch that file");
+          }
+        }, children: "Download both" })
+      ] })
+    ] });
+  }
+
+  // src/Book.tsx
+  var import_react6 = __toESM(require_react());
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime());
   function Enquiry({ lang }) {
     const t = copy[lang];
-    const [settings, setSettings] = (0, import_react5.useState)(() => typeof window === "undefined" ? { prices: {}, wallets: {} } : loadSettings());
-    const [pack, setPack] = (0, import_react5.useState)(0);
-    const [wait, setWait] = (0, import_react5.useState)(0);
-    const [budget, setBudget] = (0, import_react5.useState)("");
-    const [name, setName] = (0, import_react5.useState)("");
-    const [note2, setNote] = (0, import_react5.useState)("");
-    const [wallet, setWallet] = (0, import_react5.useState)("orange");
-    (0, import_react5.useEffect)(() => {
+    const [settings, setSettings] = (0, import_react6.useState)(() => typeof window === "undefined" ? { prices: {}, wallets: {} } : loadSettings());
+    const [pack, setPack] = (0, import_react6.useState)(0);
+    const [wait, setWait] = (0, import_react6.useState)(0);
+    const [budget, setBudget] = (0, import_react6.useState)("");
+    const [name, setName] = (0, import_react6.useState)("");
+    const [note2, setNote] = (0, import_react6.useState)("");
+    const [wallet, setWallet] = (0, import_react6.useState)("orange");
+    (0, import_react6.useEffect)(() => {
       const onChange = () => setSettings(loadSettings());
       window.addEventListener(SETTINGS_EVENT, onChange);
       return () => window.removeEventListener(SETTINGS_EVENT, onChange);
     }, []);
     const chosen = PACKAGES[pack];
     const price = settings.prices[chosen.id] ?? chosen.from;
-    const wallets = (0, import_react5.useMemo)(() => [
+    const wallets = (0, import_react6.useMemo)(() => [
       { id: "vodafone", name: "Vodafone Cash", number: settings.wallets.vodafone ?? "" },
       { id: "etisalat", name: "Etisalat Cash", number: settings.wallets.etisalat ?? "" },
       { id: "orange", name: "Orange Cash", number: settings.wallets.orange ?? "" }
     ], [settings]);
     const active = wallets.find((item) => item.id === wallet) ?? wallets[2];
-    const message = (0, import_react5.useMemo)(() => {
+    const message = (0, import_react6.useMemo)(() => {
       const lines = lang === "ar" ? [
         `\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0623\u0646\u0627 ${name.trim() || "\u2014"}.`,
         `\u0645\u062D\u062A\u0627\u062C: ${chosen.label.ar} (\u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ${money(price, "ar")}).`,
@@ -16966,15 +17796,15 @@
       click();
       window.open(waLink(message), "_blank", "noreferrer");
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("section", { className: "pg-request", id: "request", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-kicker", children: t.requestKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "pg-h2", children: t.requestTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-lede", children: t.requestBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-enquiry", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-enquiry-main", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: t.kindLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-packs", role: "group", "aria-label": t.kindLabel, children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "pg-request", id: "request", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-kicker", children: t.requestKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "pg-h2", children: t.requestTitle }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-lede", children: t.requestBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-enquiry", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-enquiry-main", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.kindLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-packs", role: "group", "aria-label": t.kindLabel, children: PACKAGES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
               "button",
               {
                 type: "button",
@@ -16985,35 +17815,35 @@
                   setPack(index);
                 },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-pack-name", children: lang === "ar" ? item.label.ar : item.label.en }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "pg-pack-price", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-pack-name", children: lang === "ar" ? item.label.ar : item.label.en }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "pg-pack-price", children: [
                     t.fromLabel,
                     " ",
                     money(settings.prices[item.id] ?? item.from, lang)
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-pack-time", children: lang === "ar" ? item.turnaround.ar : item.turnaround.en })
                 ]
               },
               item.id
             )) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "pg-pack-includes", children: (lang === "ar" ? chosen.includes.ar : chosen.includes.en).map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("li", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 12 12", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "pg-pack-includes", children: (lang === "ar" ? chosen.includes.ar : chosen.includes.en).map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("li", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-tick", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("svg", { viewBox: "0 0 12 12", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M2.4 6.3l2.4 2.4 4.8-5", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }) }),
             item
           ] }, item)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-field-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: t.nameLabel }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: name, onChange: (event) => setName(event.target.value), placeholder: t.namePlaceholder })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-field-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.nameLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: name, onChange: (event) => setName(event.target.value), placeholder: t.namePlaceholder })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: t.priceLabel }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: budget, onChange: (event) => setBudget(event.target.value), placeholder: t.pricePlaceholder })
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.priceLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: budget, onChange: (event) => setBudget(event.target.value), placeholder: t.pricePlaceholder })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: t.waitLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-chips", children: t.waits.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.waitLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-chips", children: t.waits.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
               "button",
               {
                 type: "button",
@@ -17028,21 +17858,21 @@
               item
             )) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: t.noteLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("textarea", { value: note2, onChange: (event) => setNote(event.target.value), placeholder: t.notePlaceholder, rows: 3 })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.noteLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { value: note2, onChange: (event) => setNote(event.target.value), placeholder: t.notePlaceholder, rows: 3 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-field", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-field-label", children: t.payLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-wallets", children: wallets.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `pg-wallet ${item.number ? "is-set" : "is-unset"} ${wallet === item.id ? "is-on" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pg-wallet-pick", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: t.payLabel }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-wallets", children: wallets.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pg-wallet ${item.number ? "is-set" : "is-unset"} ${wallet === item.id ? "is-on" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "pg-wallet-pick", onClick: () => {
                 tick();
                 setWallet(item.id);
               }, "aria-pressed": wallet === item.id, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-wallet-dot", "aria-hidden": "true" }),
-                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-wallet-name", children: item.name })
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-wallet-dot", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-wallet-name", children: item.name })
               ] }),
-              item.number ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              item.number ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -17054,48 +17884,48 @@
                   },
                   title: t.copyNumber,
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { dir: "ltr", children: item.number }),
-                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("rect", { x: "5.5", y: "2.5", width: "8", height: "9", rx: "1.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M10.5 13.5H3.5a1 1 0 0 1-1-1v-7", fill: "none", stroke: "currentColor", strokeWidth: "1.2" })
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { dir: "ltr", children: item.number }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("rect", { x: "5.5", y: "2.5", width: "8", height: "9", rx: "1.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M10.5 13.5H3.5a1 1 0 0 1-1-1v-7", fill: "none", stroke: "currentColor", strokeWidth: "1.2" })
                     ] })
                   ]
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pg-wallet-unset", children: t.notSet })
+              ) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-wallet-unset", children: t.notSet })
             ] }, item.id)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-enquiry-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "pg-btn pg-btn-solid", onClick: send, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-enquiry-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "pg-btn pg-btn-solid", onClick: send, children: [
               t.requestCta,
               " ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-share-btn", onClick: async () => {
               tick();
               await copyText(message);
               toast(t.messageCopied);
               success();
             }, children: t.copyMessage })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-hint", children: t.requestHint })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-hint", children: t.requestHint })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "pg-enquiry-side", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-side-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-side-title", children: t.sendTitle }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "pg-side-list", children: t.sendItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { children: item }, item)) })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("aside", { className: "pg-enquiry-side", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-side-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-side-title", children: t.sendTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "pg-side-list", children: t.sendItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: item }, item)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pg-side-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "pg-side-title", children: t.nextTitle }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ol", { className: "pg-side-list pg-side-steps", children: t.nextItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { children: item }, item)) })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-side-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-side-title", children: t.nextTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ol", { className: "pg-side-list pg-side-steps", children: t.nextItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: item }, item)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "pg-side-note", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: t.payNote }) })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-side-note", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: t.payNote }) })
         ] })
       ] })
     ] }) });
   }
 
   // src/App.tsx
-  var import_jsx_runtime6 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime7 = __toESM(require_jsx_runtime());
   var MASKED = false;
   var PORTRAITS = [
     { src: print_night_default, mask: null, slot: "main", alt: "Thomas at night in front of a lit tower, looking up" },
@@ -17121,7 +17951,7 @@
   ];
   var OWNER_CODE = "TOMMY-2026";
   function App() {
-    const [lang, setLang] = (0, import_react6.useState)(() => {
+    const [lang, setLang] = (0, import_react7.useState)(() => {
       try {
         const saved = window.localStorage.getItem("thomas-lang");
         return saved === "ar" ? "ar" : "en";
@@ -17130,7 +17960,7 @@
       }
     });
     const t = copy[lang];
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       const root = document.documentElement;
       root.lang = lang;
       root.dir = t.dir;
@@ -17139,19 +17969,56 @@
       } catch {
       }
     }, [lang, t.dir]);
-    const [sound, setSoundState] = (0, import_react6.useState)(true);
-    const [entered, setEntered] = (0, import_react6.useState)(false);
-    const [calm, setCalm] = (0, import_react6.useState)(false);
-    const [progress, setProgress] = (0, import_react6.useState)(6);
-    const [menu, setMenu] = (0, import_react6.useState)(false);
+    const [sound, setSoundState] = (0, import_react7.useState)(true);
+    const [entered, setEntered] = (0, import_react7.useState)(false);
+    const [calm, setCalm] = (0, import_react7.useState)(() => {
+      try {
+        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch {
+        return false;
+      }
+    });
+    const [progress, setProgress] = (0, import_react7.useState)(6);
+    const [menu, setMenu] = (0, import_react7.useState)(false);
+    const [theme, setTheme] = (0, import_react7.useState)("dark");
     useMotion(lang, sound);
+    const [help, setHelp] = (0, import_react7.useState)(false);
+    const [scrollY, setScrollY] = (0, import_react7.useState)(0);
     const sections = [
       { id: "work", label: t.navWork },
       { id: "about", label: t.navAbout },
       { id: "motion", label: t.navVideo },
+      { id: "process", label: t.navProcess },
       { id: "contact", label: t.navContact }
     ];
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
+      const onScroll = () => setScrollY(window.scrollY);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+    (0, import_react7.useEffect)(() => {
+      const onKey = (event) => {
+        const target = event.target;
+        if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+        if (event.key === "?") {
+          setHelp((value) => !value);
+        }
+        if (event.key === "/") {
+          event.preventDefault();
+          document.querySelector(".pg-search input")?.focus();
+        }
+        if (event.key.toLowerCase() === "l") setLang((value) => value === "ar" ? "en" : "ar");
+        if (event.key.toLowerCase() === "m") setSoundState((value) => !value);
+        if (event.key.toLowerCase() === "p") {
+          event.preventDefault();
+          window.print();
+        }
+      };
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }, []);
+    (0, import_react7.useEffect)(() => {
       const urls = [hero_portrait_default, c1_default2, c2_default2, c3_default2, c4_default2, c5_default2, c6_default2];
       let done = 0;
       const step = () => {
@@ -17165,48 +18032,65 @@
         image.src = url;
       });
     }, []);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       document.body.style.overflow = entered ? "" : "hidden";
       return () => {
         document.body.style.overflow = "";
       };
     }, [entered]);
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "th-site pg-site", dir: t.dir, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-progress", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(TopBar, { lang, setLang, sound, setSound: setSoundState, onMenu: () => setMenu(true) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Hero, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(About, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Archive, { lang, calm }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Motion, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Enquiry, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Contact, { lang }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: `th-site pg-site ${theme === "light" ? "pg-light" : ""} ${calm ? "pg-calm" : ""}`, dir: t.dir, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { className: "pg-skip", href: "#work", children: t.skipToContent }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-grain", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-flow", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-press", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SideProgress, { progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-halo", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-progress", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TopBar, { lang, setLang, sound, setSound: setSoundState, onMenu: () => setMenu(true), theme, setTheme, calm, setCalm }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Hero, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(About, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Archive, { lang, calm }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Motes, { count: 110 }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Motion, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Process, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Enquiry, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Contact, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Toasts, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ChapterRail, { lang, items: sections }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(HelpOverlay, { lang, open: help, onClose: () => setHelp(false) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FloatingWhatsApp, { lang, show: entered && scrollY > 700 }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BackToTop, { lang, show: scrollY > 900, progress: scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         MobileMenu,
         {
           lang,
           open: menu,
           onClose: () => setMenu(false),
           items: sections,
-          theme: "dark",
-          setTheme: () => void 0,
+          theme,
+          setTheme,
           motion: calm ? "calm" : "full",
           setMotion: (value) => setCalm(value === "calm"),
           sound,
-          setSound: setSoundState
+          setSound: setSoundState,
+          onHelp: () => {
+            setMenu(false);
+            setHelp(true);
+          }
         }
       ),
-      !entered && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Intro, { lang, progress, calm, onDone: () => setEntered(true) })
+      !entered && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Intro, { lang, progress, calm, onDone: () => setEntered(true) })
     ] });
   }
   function PullWord({ text, lang }) {
-    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-pull", "aria-label": text, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: 0 }, children: text }) });
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-pull", "aria-label": text, children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: index }, children: char === " " ? "\xA0" : char }, index)) });
+    if (lang === "ar") return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-pull", "aria-label": text, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: 0 }, children: text }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-pull", "aria-label": text, children: Array.from(text).map((char, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", style: { ["--i"]: index }, children: char === " " ? "\xA0" : char }, index)) });
   }
   function useMotion(lang, sound) {
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       setSound(sound);
     }, [sound]);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       const list = ".pg-kicker,.pg-h2,.pg-h3,.pg-lede,.pg-dock,.pg-clips,.pg-motion-note,.pg-foot,.pg-tools,.pg-form,.pg-preview,.pg-hero-inner > *, .pg-worlds-head";
       const nodes = Array.from(document.querySelectorAll(list));
       nodes.forEach((node, index) => {
@@ -17230,7 +18114,7 @@
       });
       return () => io.disconnect();
     }, [lang]);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       const root = document.querySelector(".pg-site");
       if (!root) return;
       let tx = 0, ty = 0, x = 0, y = 0, frame = 0, running = false;
@@ -17271,7 +18155,7 @@
         if (frame) window.cancelAnimationFrame(frame);
       };
     }, []);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       const bar = document.querySelector(".pg-progress");
       const media = document.querySelector(".pg-hero-media");
       let frame = 0;
@@ -17292,7 +18176,7 @@
         if (frame) window.cancelAnimationFrame(frame);
       };
     }, []);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       let frame = 0;
       const ease = (t) => t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
       const travel2 = (target) => {
@@ -17325,7 +18209,7 @@
         if (frame) window.cancelAnimationFrame(frame);
       };
     }, []);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       const onDown = (event) => {
         const el = event.target;
         if (!el || !el.closest) return;
@@ -17345,41 +18229,53 @@
         if (from && host.contains(from)) return;
         hover();
       };
+      const press = document.querySelector(".pg-press");
+      const onPress = (event) => {
+        const root = document.querySelector(".pg-site");
+        if (!root || !press) return;
+        root.style.setProperty("--touch-x", `${event.clientX}px`);
+        root.style.setProperty("--touch-y", `${event.clientY}px`);
+        press.classList.remove("is-on");
+        void press.offsetWidth;
+        press.classList.add("is-on");
+      };
+      document.addEventListener("pointerdown", onPress, { passive: true });
       document.addEventListener("pointerdown", onDown, { passive: true });
       document.addEventListener("pointerover", onOver, { passive: true });
       return () => {
         document.removeEventListener("pointerdown", onDown);
+        document.removeEventListener("pointerdown", onPress);
         document.removeEventListener("pointerover", onOver);
       };
     }, []);
   }
   var SOCIAL_MARKS = {
-    Instagram: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("rect", { x: "2.2", y: "2.2", width: "11.6", height: "11.6", rx: "3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("circle", { cx: "8", cy: "8", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("circle", { cx: "11.7", cy: "4.4", r: ".95", fill: "currentColor" })
+    Instagram: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("rect", { x: "2.2", y: "2.2", width: "11.6", height: "11.6", rx: "3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("circle", { cx: "8", cy: "8", r: "2.9", fill: "none", stroke: "currentColor", strokeWidth: "1.2" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("circle", { cx: "11.7", cy: "4.4", r: ".95", fill: "currentColor" })
     ] }),
-    TikTok: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M9.4 2.2v7.1a2.4 2.4 0 1 1-2.4-2.4", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M9.4 3.1c.5 1.5 1.7 2.4 3.3 2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" })
+    TikTok: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M9.4 2.2v7.1a2.4 2.4 0 1 1-2.4-2.4", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M9.4 3.1c.5 1.5 1.7 2.4 3.3 2.5", fill: "none", stroke: "currentColor", strokeWidth: "1.25", strokeLinecap: "round" })
     ] }),
-    Facebook: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M9.6 14V8.6h1.9l.3-2.2H9.6V5.1c0-.6.2-1 1-1h1.2V2.2c-.5-.1-1.2-.15-1.9-.15-1.9 0-3.1 1.1-3.1 3.1v1.25H4.9v2.2h1.9V14z", fill: "currentColor" }) })
+    Facebook: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M9.6 14V8.6h1.9l.3-2.2H9.6V5.1c0-.6.2-1 1-1h1.2V2.2c-.5-.1-1.2-.15-1.9-.15-1.9 0-3.1 1.1-3.1 3.1v1.25H4.9v2.2h1.9V14z", fill: "currentColor" }) })
   };
-  function TopBar({ lang, setLang, sound, setSound: setSound2, onMenu }) {
+  function TopBar({ lang, setLang, sound, setSound: setSound2, onMenu, theme, setTheme, calm, setCalm }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("header", { className: "pg-bar", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "pg-mark", href: "#top", "aria-label": "THOMAS", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-mark-1", children: "THOMAS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-mark-2", children: "DESIGNS" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "pg-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { className: "pg-mark", href: "#top", "aria-label": "THOMAS", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-mark-1", children: "THOMAS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-mark-2", children: "DESIGNS" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("nav", { className: "pg-nav", "aria-label": "Sections", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { href: "#work", children: t.navWork }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { href: "#about", children: t.navAbout }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { href: "#motion", children: t.navVideo }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { href: "#contact", children: t.navContact })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("nav", { className: "pg-nav", "aria-label": "Sections", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: "#work", children: t.navWork }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: "#about", children: t.navAbout }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: "#motion", children: t.navVideo }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: "#contact", children: t.navContact })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-bar-right", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-bar-right", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           "button",
           {
             type: "button",
@@ -17392,20 +18288,22 @@
             "aria-pressed": sound,
             "aria-label": sound ? t.soundOn : t.soundOff,
             title: sound ? t.soundOn : t.soundOff,
-            children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M2 6h2.4L7.6 3.4v9.2L4.4 10H2z", fill: "currentColor" }),
-              sound ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("g", { fill: "none", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M10 5.6a3.4 3.4 0 0 1 0 4.8" }),
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M12 3.6a6.2 6.2 0 0 1 0 8.8" })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("path", { d: "M10.4 6.2l3.4 3.4M13.8 6.2l-3.4 3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round" })
+            children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M2 6h2.4L7.6 3.4v9.2L4.4 10H2z", fill: "currentColor" }),
+              sound ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("g", { fill: "none", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M10 5.6a3.4 3.4 0 0 1 0 4.8" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M12 3.6a6.2 6.2 0 0 1 0 8.8" })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("path", { d: "M10.4 6.2l3.4 3.4M13.8 6.2l-3.4 3.4", fill: "none", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round" })
             ] })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-pill pg-pill-menu", onClick: onMenu, "aria-label": t.menuLabel, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "pg-menu-lines", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("i", {})
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-pill pg-pill-theme", onClick: () => setTheme(theme === "dark" ? "light" : "dark"), "aria-label": theme === "dark" ? t.themeLight : t.themeDark, title: theme === "dark" ? t.themeLight : t.themeDark, children: theme === "dark" ? "\u263E" : "\u2600" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: `pg-pill pg-pill-motion ${calm ? "" : "is-on"}`, onClick: () => setCalm(!calm), "aria-pressed": !calm, "aria-label": calm ? t.motionFull : t.motionCalm, title: calm ? t.motionFull : t.motionCalm, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: calm ? "\u2248" : "\u224B" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-pill pg-pill-menu", onClick: onMenu, "aria-label": t.menuLabel, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-menu-lines", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", {})
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           "button",
           {
             type: "button",
@@ -17426,33 +18324,34 @@
   function Hero({ lang }) {
     const t = copy[lang];
     const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0634\u0641\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I saw your site and I would like to talk about work.";
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "pg-hero", id: "top", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-hero-media", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { src: hero_portrait_default, alt: lang === "ar" ? "\u062A\u0648\u0645\u0627\u0633 \u0648\u0627\u0642\u0641 \u062C\u0646\u0628 \u0628\u0648\u0633\u062A\u0631 \u0623\u0641\u0646\u062C\u0631\u0632" : "Thomas standing beside an Avengers poster" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-hero-shade", "aria-hidden": "true" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "pg-hero", id: "top", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-hero-media", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: hero_portrait_default, alt: lang === "ar" ? "\u062A\u0648\u0645\u0627\u0633 \u0648\u0627\u0642\u0641 \u062C\u0646\u0628 \u0628\u0648\u0633\u062A\u0631 \u0623\u0641\u0646\u062C\u0631\u0632" : "Thomas standing beside an Avengers poster" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-hero-shade", "aria-hidden": "true" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-props", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(TimelineProp, { className: "pg-prop pg-prop-timeline" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LayersProp, { className: "pg-prop pg-prop-layers" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PenProp, { className: "pg-prop pg-prop-pen" })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-props", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(TimelineProp, { className: "pg-prop pg-prop-timeline" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LayersProp, { className: "pg-prop pg-prop-layers" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PenProp, { className: "pg-prop pg-prop-pen" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-hero-inner", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-eyebrow", children: t.eyebrow }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { className: "pg-name", children: t.heroName }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-hero-line", children: t.heroLine }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-hero-cta", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "pg-btn pg-btn-solid", href: "#work", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-hero-inner", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-eyebrow", children: t.eyebrow }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { className: "pg-name", children: t.heroName }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-hero-line", children: t.heroLine }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-hero-cta", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { className: "pg-btn pg-btn-solid", href: "#work", children: [
             t.ctaWork,
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "pg-btn pg-btn-glass", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PullWord, { text: t.ctaWhats, lang }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { className: "pg-btn pg-btn-glass", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PullWord, { text: t.ctaWhats, lang }),
             " ",
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-socials", children: SOCIALS.map((social, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Availability, { lang }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-socials", children: SOCIALS.map((social, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
           "a",
           {
             className: `pg-social pg-social-${social.key}`,
@@ -17466,61 +18365,62 @@
               if (social.key === "fb") soundFacebook();
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-s-mark", "aria-hidden": "true", children: SOCIAL_MARKS[social.name] }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "pg-s-label", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-s-a", children: social.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: social.name })
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-s-mark", "aria-hidden": "true", children: SOCIAL_MARKS[social.name] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "pg-s-label", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-s-a", children: social.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-s-b", "aria-hidden": "true", children: social.name })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-s-arrow", "aria-hidden": "true", children: "\u2197" })
             ]
           },
           social.name
         )) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-scroll", "aria-hidden": "true", children: t.scroll })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-scroll", "aria-hidden": "true", children: t.scroll })
     ] });
   }
   function About({ lang }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "pg-about", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-kicker", children: t.aboutKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "pg-h2", children: t.aboutTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-lede", children: t.aboutLede }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-about-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-about-text", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: t.aboutP1 }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: t.aboutP2 }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: t.aboutP3 }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("dl", { className: "pg-facts", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: t.factBased }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dd", { children: t.factBasedValue })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: "pg-about", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-kicker", children: t.aboutKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Letters, { text: t.aboutTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-lede", children: t.aboutLede }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Stats, { lang }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-about-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-about-text", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: t.aboutP1 }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: t.aboutP2 }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: t.aboutP3 }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { className: "pg-facts", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: t.factBased }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dd", { children: t.factBasedValue })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: t.factWorking }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dd", { children: t.factWorkingValue })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: t.factWorking }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dd", { children: t.factWorkingValue })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: t.factStarted }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dd", { children: t.factStartedValue })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: t.factStarted }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dd", { children: t.factStartedValue })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: t.factLanguages }),
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dd", { children: t.factLanguagesValue })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: t.factLanguages }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dd", { children: t.factLanguagesValue })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-portraits", children: [
-          PORTRAITS.map((portrait) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("figure", { className: `pg-print pg-print-${portrait.slot} ${MASKED && portrait.mask ? "is-cutout" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("img", { src: MASKED && portrait.mask ? portrait.mask : portrait.src, alt: portrait.alt, loading: "lazy" }) }, portrait.slot)),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-print-tag", "aria-hidden": "true", children: "THOMAS \u2014 2026" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-portraits", children: [
+          PORTRAITS.map((portrait) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("figure", { className: `pg-print pg-print-${portrait.slot} ${MASKED && portrait.mask ? "is-cutout" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: MASKED && portrait.mask ? portrait.mask : portrait.src, alt: portrait.alt, loading: "lazy" }) }, portrait.slot)),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-print-tag", "aria-hidden": "true", children: "THOMAS \u2014 2026" })
         ] })
       ] })
     ] }) });
   }
   function Clip({ clip, index, lang, labels }) {
-    const ref = (0, import_react6.useRef)(null);
-    const [loud, setLoud] = (0, import_react6.useState)(false);
-    (0, import_react6.useEffect)(() => {
+    const ref = (0, import_react7.useRef)(null);
+    const [loud, setLoud] = (0, import_react7.useState)(false);
+    (0, import_react7.useEffect)(() => {
       const element = ref.current;
       if (!element) return;
       element.muted = !loud;
@@ -17529,7 +18429,7 @@
         if (play && typeof play.catch === "function") play.catch(() => void 0);
       }
     }, [loud]);
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
       "figure",
       {
         className: `pg-clip ${loud ? "is-loud" : ""}`,
@@ -17544,64 +18444,89 @@
         },
         "aria-label": `${labels[loud ? 0 : 1]} ${index + 1}`,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-clip-index", children: String(index + 1).padStart(2, "0") }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: loud ? labels[0] : labels[1] })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("video", { ref, src: clip.src, poster: clip.poster, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-clip-index", children: String(index + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-clip-sound", "aria-hidden": "true", children: loud ? labels[0] : labels[1] })
         ]
       }
     );
   }
   function Archive({ lang, calm }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "pg-archive", id: "archive", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Posters, { lang, calm }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-tools", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-kicker", children: t.toolsKicker }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "pg-h3", children: t.toolsTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-tools-note", children: t.toolsNote }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "pg-dock", children: TOOLS.map((tool, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("li", { className: "pg-tool", style: { ["--tool"]: tool.colour, ["--d"]: `${(index * 0.85).toFixed(2)}s` }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-tool-mono", "aria-hidden": "true", children: tool.mono }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-tool-name", children: tool.name })
-        ] }, tool.mono)) })
+    const dockRef = (0, import_react7.useRef)(null);
+    const [tool, setTool] = (0, import_react7.useState)(-1);
+    const dockGlass = useGlass(dockRef, tool < 0 ? 0 : tool);
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "pg-archive", id: "archive", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Posters, { lang, calm }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-tools", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-kicker", children: t.toolsKicker }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "pg-h3", children: t.toolsTitle }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-tools-note", children: t.toolsNote }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-dock-wrap", ref: dockRef, onPointerLeave: () => setTool(-1), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-glass pg-glass-tool", style: { ...dockGlass, opacity: tool < 0 ? 0 : 1 }, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { className: "pg-dock", children: TOOLS.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+            "li",
+            {
+              "data-glass": true,
+              className: "pg-tool",
+              onPointerEnter: () => setTool(index),
+              style: { ["--tool"]: item.colour, ["--d"]: `${(index * 0.85).toFixed(2)}s` },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-tool-mono", "aria-hidden": "true", children: item.mono }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-tool-name", children: item.name })
+              ]
+            },
+            item.mono
+          )) })
+        ] })
       ] }) })
     ] });
   }
   function Motion({ lang }) {
     const t = copy[lang];
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "pg-motion", id: "motion", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-kicker", children: t.motionKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "pg-h2", children: t.motionTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-lede", children: t.motionBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-clip-rail pg-clip-grid", children: CLIPS.map((clip, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Clip, { clip, index, lang, labels: [t.soundOn, t.soundOff] }, index)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-motion-note", children: t.motionNote })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: "pg-motion", id: "motion", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-kicker", children: t.motionKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Letters, { text: t.motionTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-lede", children: t.motionBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-clip-rail pg-clip-grid", children: CLIPS.map((clip, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Clip, { clip, index, lang, labels: [t.soundOn, t.soundOff] }, index)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-motion-note", children: t.motionNote })
     ] }) });
   }
   function Contact({ lang }) {
     const t = copy[lang];
     const message = lang === "ar" ? "\u0623\u0647\u0644\u0627\u064B \u062A\u0648\u0645\u0627\u0633\u060C \u0639\u0627\u064A\u0632 \u0623\u062A\u0643\u0644\u0645 \u0639\u0646 \u0634\u063A\u0644." : "Hi Thomas, I would like to talk about work.";
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("footer", { className: "pg-contact", id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-kicker", children: t.contactKicker }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "pg-h2", children: t.contactTitle }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-lede", children: t.contactBody }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "pg-btn pg-btn-solid", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("footer", { className: "pg-contact", id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-kicker", children: t.contactKicker }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "pg-h2", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Letters, { text: t.contactTitle, lang }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-lede", children: t.contactBody }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { className: "pg-btn pg-btn-solid", href: waLink(message), target: "_blank", rel: "noreferrer", children: [
         t.contactCta,
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-foot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "THOMAS \xB7 DESIGNS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Owner, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\xA9 2026" })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-contact-tools", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(QRCard, { lang }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-contact-share", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-contact-share-title", children: t.shareTitle }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ShareRow, { lang }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PrintButton, { lang, wide: true }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-contact-print-hint", children: t.printHint })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-foot", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "THOMAS \xB7 DESIGNS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Owner, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "\xA9 2026" })
       ] })
     ] }) });
   }
   function Owner() {
-    const [open2, setOpen] = (0, import_react6.useState)(false);
-    const [code, setCode] = (0, import_react6.useState)("");
-    const [unlocked, setUnlocked] = (0, import_react6.useState)(false);
-    const [error, setError] = (0, import_react6.useState)("");
-    const [draft, setDraft] = (0, import_react6.useState)({ title: "", tag: "", width: "", height: "", format: "", made: "", what: "", note: "" });
-    const [settings, setSettings] = (0, import_react6.useState)(() => loadSettings());
+    const [open2, setOpen] = (0, import_react7.useState)(false);
+    const [code, setCode] = (0, import_react7.useState)("");
+    const [unlocked, setUnlocked] = (0, import_react7.useState)(false);
+    const [error, setError] = (0, import_react7.useState)("");
+    const [draft, setDraft] = (0, import_react7.useState)({ title: "", tag: "", width: "", height: "", format: "", made: "", what: "", note: "" });
+    const [settings, setSettings] = (0, import_react7.useState)(() => loadSettings());
     const update = (next) => {
       setSettings(next);
       saveSettings(next);
@@ -17629,31 +18554,32 @@
         note: draft.note || ""
       }
     }, null, 2);
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pg-owner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-owner-open", onClick: () => setOpen((value) => !value), children: "Owner" }),
-      open2 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pg-owner-panel", children: !unlocked ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: "Code" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: code, onChange: (event) => setCode(event.target.value), placeholder: "Your code" })
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "pg-owner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-owner-open", onClick: () => setOpen((value) => !value), children: "Owner" }),
+      open2 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "pg-owner-panel", children: !unlocked ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-field-label", children: "Code" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: code, onChange: (event) => setCode(event.target.value), placeholder: "Your code" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "pg-chip is-on", onClick: () => {
           if (code.trim().toUpperCase() === OWNER_CODE) {
             setUnlocked(true);
             setError("");
           } else setError("That code does not open it.");
         }, children: "Unlock" }),
-        error && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-owner-error", children: error })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-owner-note", children: "Fill this in for a new poster, then send me the block below. I add it to the wall." }),
-        fields.map(([key, label, hint]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: draft[key], placeholder: hint, onChange: (event) => setDraft({ ...draft, [key]: event.target.value }) })
+        error && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-owner-error", children: error })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-owner-note", children: "Fill this in for a new poster, then send me the block below. I add it to the wall." }),
+        fields.map(([key, label, hint]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-field-label", children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: draft[key], placeholder: hint, onChange: (event) => setDraft({ ...draft, [key]: event.target.value }) })
         ] }, key)),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-owner-note", children: "Prices, in Egyptian pounds. These show in the enquiry and change on the page at once." }),
-        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: pack.label.en }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("pre", { className: "pg-owner-code", children: entry2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(OwnerTools, { lang: "en" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-owner-note", children: "Prices, in Egyptian pounds. These show in the enquiry and change on the page at once." }),
+        PACKAGES.map((pack) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-field-label", children: pack.label.en }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "input",
             {
               type: "number",
@@ -17663,10 +18589,10 @@
             }
           )
         ] }, pack.id)),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set." }),
-        [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "pg-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "pg-field-label", children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-owner-note", children: "Wallet numbers. Leave one blank and it reads as not set." }),
+        [["orange", "Orange Cash"], ["vodafone", "Vodafone Cash"], ["etisalat", "Etisalat Cash"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "pg-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "pg-field-label", children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "input",
             {
               inputMode: "numeric",
@@ -17675,14 +18601,14 @@
             }
           )
         ] }, id)),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "pg-owner-note", children: "The six clips in About and the three photos live in the project files; changing one is a single file swap." })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "pg-owner-note", children: "The six clips in About and the three photos live in the project files; changing one is a single file swap." })
       ] }) })
     ] });
   }
 
   // src/main.tsx
-  var import_jsx_runtime7 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(App, {}) }));
+  var import_jsx_runtime8 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
