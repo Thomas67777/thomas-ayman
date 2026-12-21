@@ -8626,6 +8626,41 @@ body:has(.pg-owner-panel) .pg-compass {
 .th-site {
   overflow: clip !important;
 }
+@keyframes pg-drift {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(1.05) rotate(-0.4deg);
+  }
+  100% {
+    transform: translate3d(0, -14px, 0) scale(1.085) rotate(0.4deg);
+  }
+}
+.pg-world-img.is-in,
+.pg-world-stage.is-back .pg-world-img.is-in,
+.pg-site[dir=rtl] .pg-world-img.is-in {
+  animation-duration: 900ms, 16s !important;
+  animation-timing-function: cubic-bezier(.16, 1, .3, 1), ease-in-out !important;
+  animation-iteration-count: 1, infinite !important;
+  animation-direction: normal, alternate !important;
+  animation-fill-mode: both, both !important;
+  animation-delay: 0ms, 1.15s !important;
+}
+.pg-calm .pg-world-img.is-in,
+.pg-calm .pg-world-stage.is-back .pg-world-img.is-in,
+.pg-calm .pg-site[dir=rtl] .pg-world-img.is-in,
+.pg-calm .pg-world-img.is-out {
+  animation-duration: .001ms, .001ms !important;
+  animation-iteration-count: 1, 1 !important;
+  animation-delay: 0ms, 0ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-world-img.is-in,
+  .pg-world-stage.is-back .pg-world-img.is-in,
+  .pg-site[dir=rtl] .pg-world-img.is-in {
+    animation-duration: .001ms, .001ms !important;
+    animation-iteration-count: 1, 1 !important;
+    animation-delay: 0ms, 0ms !important;
+  }
+}
 
 /* src/style.css */
 .th-site {
