@@ -3456,6 +3456,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 6px;
   gap: 10px;
   padding: 10px 12px;
   border: 1px solid rgb(255 255 255 / .1);
@@ -3480,6 +3482,13 @@
   font-size: 12.5px;
   cursor: pointer;
   padding: 0;
+  text-align: start;
+}
+.pg-wallet-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 .pg-wallet-dot {
   width: 8px;
@@ -3513,6 +3522,14 @@
 }
 .pg-wallet-number:hover {
   background: rgb(255 255 255 / .1);
+}
+.pg-wallet-holder {
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  color: rgb(246 242 238 / .55);
+  min-width: 0;
+  unicode-bidi: isolate;
 }
 .pg-wallet-unset {
   font-size: 10.5px;
@@ -4478,6 +4495,9 @@ body {
   background: #111;
   border-color: #111;
   box-shadow: none;
+}
+.pg-light .pg-wallet-holder {
+  color: rgb(17 17 17 / .55);
 }
 .pg-light .pg-wallet-unset {
   color: rgb(17 17 17 / .4);

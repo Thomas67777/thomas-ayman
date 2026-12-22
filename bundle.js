@@ -19650,9 +19650,9 @@ Thomas \u2014 graphic design and motion
     const rawPrice = settings.prices[chosen.id] ?? chosen.from;
     const price = rawPrice > 0 ? rawPrice : 0;
     const wallets = (0, import_react10.useMemo)(() => [
-      { id: "vodafone", name: "Vodafone Cash", number: settings.wallets.vodafone ?? "" },
-      { id: "etisalat", name: "Etisalat Cash", number: settings.wallets.etisalat ?? "" },
-      { id: "orange", name: "Orange Cash", number: settings.wallets.orange ?? "" }
+      { id: "vodafone", name: "Vodafone Cash", holder: "\u062A\u0648\u0645\u0627\u0633 \u0627\u064A\u0645\u0646 \u0633\u0639\u062F", number: settings.wallets.vodafone ?? "" },
+      { id: "etisalat", name: "Etisalat Cash", holder: "\u062A\u0648\u0645\u0627\u0633 \u0627\u064A\u0645\u0646 \u0633\u0639\u062F", number: settings.wallets.etisalat ?? "" },
+      { id: "orange", name: "Orange Cash", holder: "\u062A\u0648\u0645\u0627\u0633 \u0627\u064A\u0645\u0646 \u0633\u0639\u062F", number: settings.wallets.orange ?? "" }
     ].filter((item) => item.number.trim().length > 0), [settings]);
     const active = wallets.find((item) => item.id === wallet) ?? null;
     const digits = (value) => lang === "ar" ? String(value).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[Number(d)]) : String(value);
@@ -19757,7 +19757,10 @@ Thomas \u2014 graphic design and motion
                 setWallet(item.id);
               }, "aria-pressed": wallet === item.id, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-dot", "aria-hidden": "true" }),
-                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-name", children: item.name })
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "pg-wallet-text", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-name", children: item.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "pg-wallet-holder", dir: "rtl", lang: "ar", children: item.holder })
+                ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
                 "button",
