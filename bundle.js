@@ -15555,8 +15555,8 @@
       fromLabel: "from",
       priceAgreed: "Price agreed per job",
       priceAgreedLong: "The price is agreed per job, after I see the brief",
-      payLabel: "How you can pay",
-      payNote: "The transfer and the brief travel together: send both on WhatsApp and we agree the start when I have the brief.",
+      payLabel: "Payment, after we agree the price",
+      payNote: "You send the brief first. I send the price and the date. Payment comes after we agree.",
       notSet: "Not set yet",
       numberCopied: "Number copied",
       copyNumber: "Copy the number",
@@ -15738,8 +15738,8 @@
       fromLabel: "\u0628\u064A\u0628\u062F\u0623 \u0645\u0646",
       priceAgreed: "\u0627\u0644\u0633\u0639\u0631 \u0628\u064A\u062A\u0641\u0642 \u0639\u0644\u064A\u0647 \u062D\u0633\u0628 \u0627\u0644\u0634\u063A\u0644",
       priceAgreedLong: "\u0627\u0644\u0633\u0639\u0631 \u0628\u064A\u062A\u0651\u0641\u0642 \u0639\u0644\u064A\u0647 \u0628\u0639\u062F \u0645\u0627 \u0623\u0634\u0648\u0641 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644",
-      payLabel: "\u062A\u0642\u062F\u0631 \u062A\u062F\u0641\u0639 \u0625\u0632\u0627\u064A",
-      payNote: "\u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0628\u064A\u0645\u0634\u0648\u0627 \u0645\u0639 \u0628\u0639\u0636: \u0627\u0628\u0639\u062A\u0647\u0645 \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628 \u0648\u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u0628\u062F\u0627\u064A\u0629 \u0644\u0645\u0627 \u0623\u0634\u0648\u0641 \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644.",
+      payLabel: "\u0627\u0644\u062F\u0641\u0639 \u0628\u0639\u062F \u0645\u0627 \u0646\u062A\u0641\u0642 \u0639\u0644\u0649 \u0627\u0644\u0633\u0639\u0631",
+      payNote: "\u062A\u0628\u0639\u062A \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0623\u0648\u0644. \u0623\u0628\u0639\u062A\u0644\u0643 \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u064A\u0639\u0627\u062F. \u0648\u0627\u0644\u062F\u0641\u0639 \u0628\u0639\u062F \u0645\u0627 \u0646\u062A\u0641\u0642.",
       notSet: "\u0644\u0633\u0647 \u0645\u0634 \u0645\u062A\u0638\u0628\u0651\u0637",
       numberCopied: "\u0627\u0644\u0631\u0642\u0645 \u0627\u062A\u0646\u0633\u062E",
       copyNumber: "\u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0642\u0645",
@@ -19173,7 +19173,7 @@ BY: Thomas \u2014 graphic design and motion`);
       { n: 71, group: "Money", label: "A retainer line", note: "For a monthly client", run: async () => {
         const poster = current();
         const ar = posterAr[poster.id];
-        const text = "Six posts a month, one video, priority turnaround. Tell me the month you want to start and I will send the monthly number.";
+        const text = "A monthly retainer. Tell me the month you want to start and I will send the scope and the number.";
         await copyText(text);
         toast("Copied");
       } },
